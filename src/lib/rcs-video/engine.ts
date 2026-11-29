@@ -107,7 +107,7 @@ export const RCSV_CSS = `
   .rcsv button.cbtn:focus-visible,.rcsv button.chip:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
   .rcsv .card .cimg{display:grid;place-items:center;background:#d3e3fd}
   .rcsv .clinks{padding:0 12px 4px}
-  .rcsv .clinks div{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;font-size:14px;font-weight:500;color:#0b57d0}
+  .rcsv .clinks div{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 8px;font-size:14px;line-height:20px;font-weight:500;color:#0b57d0}
   .rcsv .clinks div + div{border-top:1px solid #c4c7c5}
   /* website: messages without the phone, laid over a photo; the bubbles and cards keep their own colours */
   .rcsv.snippet{height:auto;overflow:visible;background:transparent}
@@ -231,15 +231,15 @@ export const RCSV_CSS = `
   .rcsv.ios .iacts div{padding:9px 14px;font-size:14.5px;color:var(--iblue)}
   .rcsv.ios .iacts div + div{border-top:.5px solid var(--isep)}
   /* stacked carousel (Dotgo, Postscript): the current card in front with a soft shadow and the next
-     one behind it, a little smaller, showing only at the right edge; "1 av 3" above */
-  .rcsv.ios .istack{position:relative;width:254px;margin-left:14px;padding-top:22px}
+     next two behind it, each a little smaller, showing at the right edge; "1 av 3" above */
+  .rcsv.ios .istack{position:relative;width:262px;margin-left:14px;padding-top:22px}
   .rcsv.ios .istack .icount{position:absolute;left:2px;top:0;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
   .rcsv.ios .istack .icard{width:240px}
-  .rcsv.ios .istack .iprev,.rcsv.ios .istack .inext{position:absolute;top:22px;bottom:0;transform:scale(.93);filter:brightness(.97)}
-  .rcsv.ios .istack .iprev{left:0;transform-origin:left center}
-  .rcsv.ios .istack .inext{right:0;transform-origin:right center}
-  .rcsv.ios .istack .iprev > *,.rcsv.ios .istack .inext > *{visibility:hidden}
-  .rcsv.ios .istack .iprev,.rcsv.ios .istack .inext{background-image:linear-gradient(#8fb4f0 0 110px,transparent 110px)}
+  .rcsv.ios .istack .inext,.rcsv.ios .istack .inext2{position:absolute;top:22px;bottom:0;transform-origin:right center}
+  .rcsv.ios .istack .inext{z-index:1;right:8px;transform:scale(.94);filter:brightness(.96)}
+  .rcsv.ios .istack .inext2{z-index:0;right:0;transform:scale(.88);filter:brightness(.92)}
+  .rcsv.ios .istack .inext > *,.rcsv.ios .istack .inext2 > *{visibility:hidden}
+  .rcsv.ios .istack .inext,.rcsv.ios .istack .inext2{background-image:linear-gradient(#8fb4f0 0 110px,transparent 110px);box-shadow:0 2px 10px -4px rgba(0,0,0,.25)}
   .rcsv.ios .istack .ifront{position:relative;z-index:2;margin:0;box-shadow:0 6px 22px -6px rgba(0,0,0,.35)}
   .rcsv.ios .istack .iopts{margin:0 10px 10px}
   /* the bubble tail at the bottom left of incoming messages, cards and the actions bubble */

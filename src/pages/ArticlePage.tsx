@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { PhoneIcon, RcsSnippet, VerifiedMark } from "@/components/RcsPhone";
+import { DateLabel, IncomingRow, PhoneIcon, RcsPhone, Timestamp } from "@/components/RcsPhone";
 import { rcsDirektSender } from "@/data/rcs-sender";
 import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
 
@@ -30,54 +30,39 @@ const FIGURE_SECTIONS: Record<string, string[]> = {
   "rcs-iphone-android-skillnader": ["knappar", "bilder", "avsandaren"],
 };
 
-/**
- * The picture at the top when the CMS has none: the article itself as an RCS message from
- * rcsdirekt.se, built with the phone's own code, on the brand's lavender surface.
- */
 /** The first sentence of the summary, so the card in the cover stays short. */
 const firstSentence = (text: string) => /^.+?[.!?](?=\s|$)/.exec(text.trim())?.[0] ?? text;
 
+/**
+ * The picture at the top when the CMS has none: the article as an RCS message from rcsdirekt.se
+ * in Google Messages, on the same phone as the rest of the site, rising from the lower edge of the
+ * brand's lavender surface.
+ */
 function ArticleCover({ article }: { article: Article }) {
   return (
-    <div
-      aria-hidden
-      className="flex w-full items-center justify-center overflow-hidden rounded-2xl bg-primary-soft px-4 py-10 sm:aspect-[16/9] sm:py-0"
-    >
-      <RcsSnippet width={300} scale={1.05}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            fontSize: 13,
-            fontWeight: 500,
-            color: "#444746",
-            marginBottom: 6,
-          }}
-        >
-          <img
-            src={rcsDirektSender.logo}
-            alt=""
-            width={20}
-            height={20}
-            style={{ borderRadius: 6, background: "#fff" }}
-          />
-          {rcsDirektSender.sender}
-          <VerifiedMark size={15} />
+    <div aria-hidden className="relative h-[400px] w-full overflow-hidden rounded-2xl bg-primary-soft sm:h-auto sm:aspect-[16/9]">
+      <div className="pointer-events-none absolute inset-x-0 top-8 flex justify-center sm:top-10">
+        <div className="w-[320px]">
+          <RcsPhone sender={rcsDirektSender.sender} logo={rcsDirektSender.logo} clock="13:12" maxScale={0.86}>
+            <DateLabel>{formatDate(article.published)}</DateLabel>
+            <IncomingRow>
+              <div className="card">
+                <div className="ct">{article.title}</div>
+                <div className="cb">{firstSentence(article.description)}</div>
+                <div className="cbtns">
+                  <div className="cbtn">
+                    <span className="ci">
+                      <PhoneIcon name="open" size={18} />
+                    </span>
+                    Läs artikeln
+                  </div>
+                </div>
+              </div>
+            </IncomingRow>
+            <Timestamp>13:12</Timestamp>
+          </RcsPhone>
         </div>
-        <div className="card">
-          <div className="ct">{article.title}</div>
-          <div className="cb">{firstSentence(article.description)}</div>
-          <div className="cbtns">
-            <div className="cbtn">
-              <span className="ci">
-                <PhoneIcon name="open" size={18} />
-              </span>
-              Läs artikeln
-            </div>
-          </div>
-        </div>
-      </RcsSnippet>
+      </div>
     </div>
   );
 }

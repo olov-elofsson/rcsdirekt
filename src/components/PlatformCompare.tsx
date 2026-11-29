@@ -276,6 +276,7 @@ export function CarouselCompare() {
           <IosHead />
           <div className="istack">
             <span className="icount"><PhoneIcon name="layers" size={13} color="#8a8a8e" />1 av 3</span>
+            {card(CAROUSEL[2]!, "inext2")}
             {card(CAROUSEL[1]!, "inext")}
             {card(CAROUSEL[0]!, "ifront")}
           </div>
