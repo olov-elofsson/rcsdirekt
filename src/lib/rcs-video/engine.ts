@@ -106,6 +106,9 @@ export const RCSV_CSS = `
   .rcsv button.cbtn:disabled:active{background:inherit}
   .rcsv button.cbtn:focus-visible,.rcsv button.chip:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
   .rcsv .card .cimg{display:grid;place-items:center;background:#d3e3fd}
+  .rcsv .clinks{padding:0 12px 4px}
+  .rcsv .clinks div{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;font-size:14px;font-weight:500;color:#0b57d0}
+  .rcsv .clinks div + div{border-top:1px solid #c4c7c5}
   /* website: messages without the phone, laid over a photo; the bubbles and cards keep their own colours */
   .rcsv.snippet{height:auto;overflow:visible;background:transparent}
   .rcsv.snippet .inrow{padding:0}
@@ -200,38 +203,38 @@ export const RCSV_CSS = `
      bubble or under Options, stacked carousel, contact card). See .claude/skills/rcs-phone. */
   .rcsv.ios{--in:#e9e9eb;--in2:#d9d9de;--text:#000;--muted:#8a8a8e;--iblue:#007aff;--isep:rgba(60,60,67,.18);--igroup:#f2f2f7;
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--text);background:#fff}
-  .rcsv.ios .ihead{position:relative;padding:10px 0 8px;text-align:center;border-bottom:.5px solid rgba(60,60,67,.2)}
+  .rcsv.ios .ihead{position:relative;padding:8px 0 6px;text-align:center;background:#f6f6f6;border-bottom:.5px solid rgba(60,60,67,.2)}
   .rcsv.ios .ihead .imore,.rcsv.ios .iprof .imore{position:absolute;right:12px;top:16px}
-  .rcsv.ios .ihead .iback{position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--in);display:flex;align-items:center;justify-content:center}
-  .rcsv.ios .ihead img{display:block;width:46px;height:46px;margin:0 auto;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
-  .rcsv.ios .ihead .ipname{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:13px;font-weight:600}
+  .rcsv.ios .ihead .iback{position:absolute;left:6px;top:18px;display:flex}
+  .rcsv.ios .ihead img{display:block;width:48px;height:48px;margin:0 auto;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+  .rcsv.ios .ihead .ipname{display:inline-flex;align-items:center;gap:3px;margin-top:3px;font-size:11.5px;font-weight:400}
   .rcsv.ios .ihead .ipname i{font-style:normal;color:var(--muted);font-weight:400}
   .rcsv.ios .ichan{text-align:center;font-size:11px;line-height:14px;color:var(--muted);margin:6px 0 8px}
   .rcsv.ios .irow{padding:0 14px}
-  .rcsv.ios .ibub{display:inline-block;max-width:236px;padding:8px 12px;border-radius:18px;background:var(--in);font-size:15px;line-height:20px;color:var(--text)}
+  .rcsv.ios .ibub{display:inline-block;max-width:260px;padding:8px 12px;border-radius:18px;background:var(--in);font-size:15px;line-height:20px;color:var(--text)}
   .rcsv.ios .inote{padding:5px 14px 10px;font-size:10.5px;color:var(--muted)}
   /* Options, in the bubble: a darker row with a chevron; opened, a floating menu */
   .rcsv.ios .iopts{display:flex;align-items:center;justify-content:space-between;margin:8px -4px 0;padding:7px 10px;border-radius:9px;background:var(--in2);font-size:14px}
-  .rcsv.ios .imenu{width:210px;margin-top:4px;padding:4px 0;border-radius:14px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 10px 30px -6px rgba(0,0,0,.3)}
+  .rcsv.ios .imenu{width:230px;margin-top:4px;border-radius:12px;overflow:hidden;background:#f2f2f7;box-shadow:0 8px 24px -8px rgba(0,0,0,.25)}
   .rcsv.ios .imenu div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;font-size:15px}
   .rcsv.ios .imenu div + div{border-top:.5px solid var(--isep)}
   /* rich card: image, title, three lines of text with a chevron, the primary action as a pill */
-  .rcsv.ios .icard{width:236px;border-radius:18px;overflow:hidden;background:var(--in)}
-  .rcsv.ios .icard .cimg{display:grid;place-items:center;height:160px;background:#d3e3fd}
+  .rcsv.ios .icard{width:260px;border-radius:18px;overflow:hidden;background:var(--in)}
+  .rcsv.ios .icard .cimg{display:grid;place-items:center;height:170px;background:#d3e3fd}
   .rcsv.ios .icard .ibody{position:relative;padding:9px 12px 10px}
   .rcsv.ios .icard .it{font-size:15px;font-weight:600;line-height:19px}
   .rcsv.ios .icard .id{margin-top:2px;font-size:13px;line-height:17px;color:#3c3c43;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    .rcsv.ios .ipillbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 10px 10px;padding:7px 10px 7px 12px;border-radius:12px;background:var(--in2);font-size:15px}
+    .rcsv.ios .ipillbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 10px 10px;padding:8px 10px 8px 12px;border-radius:10px;background:var(--in2);font-size:15.5px}
   .rcsv.ios .icompass{flex:none;display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#8a8a8e}
   /* actions in a bubble of their own under the card, blue text in rows */
-  .rcsv.ios .iacts{width:236px;margin-top:4px;border-radius:16px;background:var(--in)}
+  .rcsv.ios .iacts{width:240px;margin-top:4px;border-radius:16px;background:var(--in)}
   .rcsv.ios .iacts div{padding:9px 14px;font-size:14.5px;color:var(--iblue)}
   .rcsv.ios .iacts div + div{border-top:.5px solid var(--isep)}
   /* stacked carousel (Dotgo, Postscript): the current card in front with a soft shadow and the next
      one behind it, a little smaller, showing only at the right edge; "1 av 3" above */
-  .rcsv.ios .istack{position:relative;width:240px;margin-left:14px;padding-top:22px}
+  .rcsv.ios .istack{position:relative;width:254px;margin-left:14px;padding-top:22px}
   .rcsv.ios .istack .icount{position:absolute;left:2px;top:0;display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
-  .rcsv.ios .istack .icard{width:226px}
+  .rcsv.ios .istack .icard{width:240px}
   .rcsv.ios .istack .iprev,.rcsv.ios .istack .inext{position:absolute;top:22px;bottom:0;transform:scale(.93);filter:brightness(.97)}
   .rcsv.ios .istack .iprev{left:0;transform-origin:left center}
   .rcsv.ios .istack .inext{right:0;transform-origin:right center}

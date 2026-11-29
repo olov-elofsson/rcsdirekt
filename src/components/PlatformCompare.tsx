@@ -80,13 +80,13 @@ function Svg({ d, size = 16, color = "#8a8a8e" }: { d: string; size?: number; co
   );
 }
 
-/* iPhone: header with the logo and the name in a pill, and the channel line under it. */
+/* iPhone (as in Dotgo's iOS 18 screenshots): a blue back chevron, the logo as a tile with the
+   name small under it, and the channel line in the conversation. */
 function IosHead() {
   return (
     <>
       <div className="ihead">
-        <div className="iback"><Svg d={ICON_PATHS.chevronLeft} size={20} color="#000" /></div>
-        <span className="imore"><Svg d={ICON_PATHS.more} size={20} color="#8a8a8e" /></span>
+        <div className="iback"><Svg d={ICON_PATHS.chevronLeft} size={28} color="#007aff" /></div>
         <img src={logo} alt="" />
         <div className="ipname">{sender}<i>›</i></div>
       </div>
@@ -240,9 +240,7 @@ export function CardCompare() {
                 <CardImage height={220} />
                 <div className="ct">{WEBINAR.title}</div>
                 <div className="cb">{WEBINAR.body}</div>
-                <div className="cbtns">
-                  <div className="cbtn"><span className="ci"><PhoneIcon name="open" size={18} /></span>Anmäl dig</div>
-                </div>
+                <div className="clinks"><div><PhoneIcon name="globe" size={16} color="#0b57d0" />Anmäl dig</div></div>
               </div>
             </div>
           </AndroidSheet>
@@ -296,9 +294,7 @@ export function CarouselCompare() {
                     <div className="cimg"><PhoneIcon name={item.icon} size={36} color="#0b57d0" /></div>
                     <div className="ct">{item.title}</div>
                     <div className="cb">{item.body}</div>
-                    <div className="cbtns">
-                      <div className="cbtn"><span className="ci"><PhoneIcon name="open" size={18} /></span>Läs mer</div>
-                    </div>
+                    <div className="clinks"><div><PhoneIcon name="globe" size={16} color="#0b57d0" />Läs mer</div></div>
                   </div>
                 ))}
               </div>
@@ -341,9 +337,9 @@ export function ButtonsCompare() {
               <div className="card">
                 <div className="ct">{WEBINAR.title}</div>
                 <div className="cb">Torsdag kl. 10.00, digitalt.</div>
-                <div className="cbtns">
-                  <div className="cbtn"><span className="ci"><PhoneIcon name="open" size={18} /></span>Anmäl dig</div>
-                  {actions.map((label) => <div key={label} className="cbtn">{label}</div>)}
+                <div className="clinks">
+                  {actions.map((label) => <div key={label}>{label}</div>)}
+                  <div><PhoneIcon name="globe" size={16} color="#0b57d0" />Anmäl dig</div>
                 </div>
               </div>
             </div>
@@ -431,7 +427,8 @@ export function LinkCompare() {
                 <div style={{ padding: "10px 16px", fontSize: 15.5, lineHeight: "21px" }}>{text} <span style={{ color: "#0b57d0", textDecoration: "underline", wordBreak: "break-all" }}>{url}</span></div>
                 <div className="cimg" style={{ display: "grid", placeItems: "center", height: 140, background: "#d3e3fd" }}><PhoneIcon name="wallet" size={40} color="#0b57d0" /></div>
                 <div style={{ padding: "10px 16px 12px" }}>
-                  <div style={{ fontSize: 15.5, fontWeight: 500, lineHeight: "21px" }}>{title}</div>
+                  <div style={{ fontSize: 14, fontWeight: 500, lineHeight: "19px" }}>{title}</div>
+                  <div style={{ marginTop: 2, fontSize: 13, lineHeight: "18px", color: "var(--muted)" }}>Listpris per meddelande för Basic, Single och Conversation.</div>
                   <div style={{ marginTop: 2, fontSize: 12.5, color: "var(--muted)" }}>rcsdirekt.se</div>
                 </div>
               </div>
