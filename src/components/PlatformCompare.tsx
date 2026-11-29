@@ -9,7 +9,8 @@ import { rcsDirektSender } from "@/data/rcs-sender";
  * Android, for the article rcs-iphone-android-skillnader. Android is drawn with the site's phone
  * classes (RCSV_CSS); iPhone with its `.rcsv.ios` variant. Each picture is a slice of the screen,
  * 360 px wide in the screen's own pixels and zoomed as a whole to fit its column.
- * Based on Voxtelesys' and Klaviyo's descriptions of iOS rendering (sources in the article).
+ * Based on Voxtelesys' and Klaviyo's descriptions of iOS rendering and on Dotgo's, Text-Em-All's
+ * and Postscript's screenshots (sources in the article).
  */
 
 const SCREEN_W = 360;
@@ -99,6 +100,15 @@ function IosComposer() {
     <div className="icomp">
       <div className="iplus"><Svg d={ICON_PATHS.plus} size={18} /></div>
       <div className="ipill">Textmeddelande • RCS<Svg d={ICON_PATHS.mic} size={17} /></div>
+    </div>
+  );
+}
+/* A single card button on iPhone: a grey pill, text to the left and a compass for links (Dotgo). */
+function IosPill({ label }: { label: string }) {
+  return (
+    <div className="ipillbtn">
+      {label}
+      <span className="icompass"><Svg d="M6.5 17.5l7.5-3.5 3.5-7.5-7.5 3.5z" size={12} color="#fff" /></span>
     </div>
   );
 }
@@ -215,9 +225,8 @@ export function CardCompare() {
               <div className="ibody">
                 <div className="it">{WEBINAR.title}</div>
                 <div className="id">{WEBINAR.body}</div>
-                <span className="ichev">›</span>
               </div>
-              <div className="ipillbtn">Anmäl dig<PhoneIcon name="open" size={16} color="#3c3c43" /></div>
+              <IosPill label="Anmäl dig" />
             </div></div>
           </div>
         </div>
@@ -249,7 +258,7 @@ const CAROUSEL = [
   { icon: "sparkles", title: "Conversation", body: "Svar fram och tillbaka i 24 timmar." },
 ];
 
-/** Carousel: a stack with Options on each card on iPhone, a horizontal row on Android. */
+/** Carousel: a stack with a counter on iPhone, a horizontal row on Android. */
 export function CarouselCompare() {
   const card = (item: (typeof CAROUSEL)[number], className: string) => (
     <div className={`icard ${className}`}>
@@ -258,20 +267,19 @@ export function CarouselCompare() {
         <div className="it">{item.title}</div>
         <div className="id">{item.body}</div>
       </div>
-      <IosOptions />
+      <IosPill label="Läs mer" />
     </div>
   );
   return (
     <Figure
-      caption="En karusell med tre kort. Android visar korten i en rad som går att svepa åt sidan, med knapparna synliga. iPhone visar korten som en hög, ett i taget, och knapparna ligger under Alternativ på varje kort."
+      caption="En karusell med tre kort. Android visar korten i en rad som går att svepa åt sidan. iPhone visar korten som en hög, ett i taget med en räknare ovanför, och knappen som en grå kapsel i kortet. Har kortet flera knappar samlas de under Alternativ."
       ios={
         <div style={{ paddingBottom: 12 }}>
           <IosHead />
           <div className="istack">
-            <span className="icount"><PhoneIcon name="layers" size={13} color="#8a8a8e" />2 av 3</span>
-            {card(CAROUSEL[0]!, "iprev")}
-            {card(CAROUSEL[2]!, "inext")}
-            {card(CAROUSEL[1]!, "ifront")}
+            <span className="icount"><PhoneIcon name="layers" size={13} color="#8a8a8e" />1 av 3</span>
+            {card(CAROUSEL[1]!, "inext")}
+            {card(CAROUSEL[0]!, "ifront")}
           </div>
           <IosNote />
         </div>
@@ -280,9 +288,9 @@ export function CarouselCompare() {
         <>
           <AndroidHead />
           <AndroidSheet>
-            {/* swiped to the second card, as "2 av 3" on the iPhone */}
+            {/* the first card, with the next one showing at the edge */}
             <div className="inrow" style={{ overflow: "hidden" }}>
-              <div style={{ display: "flex", gap: 8, marginLeft: -226 }}>
+              <div style={{ display: "flex", gap: 8 }}>
                 {CAROUSEL.map((item) => (
                   <div key={item.title} className="card narrow" style={{ flex: "none" }}>
                     <div className="cimg"><PhoneIcon name={item.icon} size={36} color="#0b57d0" /></div>
@@ -316,9 +324,8 @@ export function ButtonsCompare() {
               <div className="ibody">
                 <div className="it">{WEBINAR.title}</div>
                 <div className="id">Torsdag kl. 10.00, digitalt.</div>
-                <span className="ichev">›</span>
               </div>
-              <div className="ipillbtn">Anmäl dig<PhoneIcon name="open" size={16} color="#3c3c43" /></div>
+              <IosPill label="Anmäl dig" />
             </div></div>
             <div><div className="itail"><div className="iacts">{actions.map((label) => <div key={label}>{label}</div>)}</div></div></div>
           </div>
@@ -367,7 +374,7 @@ export function TextActionsCompare() {
             <div className="itail"><div className="ibub">{text}<IosOptions /></div></div>
             <div className="imenu">
               {actions.map((action) => (
-                <div key={action.label}><PhoneIcon name={action.icon} size={18} color="#000" />{action.label}</div>
+                <div key={action.label}>{action.label}<PhoneIcon name={action.icon} size={18} color="#000" /></div>
               ))}
             </div>
           </div>
@@ -394,23 +401,23 @@ export function TextActionsCompare() {
   );
 }
 
-/** A link last in the text: Android shows the preview in the bubble, iPhone as a bubble of its own. */
+/** A link last in the text: Android shows the preview in the bubble, iPhone a tap-to-load tile of its own. */
 export function LinkCompare() {
   const text = "Här är våra priser per meddelande.";
   const url = "https://rcsdirekt.se/priser";
   const title = "RCS-priser i Sverige: betala per meddelande";
   return (
     <Figure
-      caption="Ett meddelande med en länk sist i texten. Android visar förhandsvisningen i samma bubbla som texten. iPhone visar den som en egen bubbla, och bara när länken står sist, utan text efter."
+      caption="Ett meddelande med en länk sist i texten. Android visar länken och förhandsvisningen i samma bubbla som texten. iPhone ersätter länken med en egen bubbla, och bara när länken står sist, utan text efter. Där kan kunden behöva trycka för att förhandsvisningen ska läsas in."
       ios={
         <div style={{ paddingBottom: 12 }}>
           <IosHead />
           <div className="irow">
-            <div className="itail"><div className="ibub">{text} <span className="ilink">{url}</span></div></div>
+            <div className="itail"><div className="ibub">{text}</div></div>
             <div style={{ height: 4 }} />
-            <div className="itail"><div className="iprev-link">
-              <div className="cimg"><PhoneIcon name="wallet" size={36} color="#0b57d0" /></div>
-              <div className="cap">{title}<br />rcsdirekt.se</div>
+            <div className="itail"><div className="iload">
+              <div className="tap">Tryck för att läsa in förhandsvisning</div>
+              <div className="dom">rcsdirekt.se<span>›</span></div>
             </div></div>
           </div>
         </div>
