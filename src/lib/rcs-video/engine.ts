@@ -203,16 +203,24 @@ export const RCSV_CSS = `
      bubble or under Options, stacked carousel, contact card). See .claude/skills/rcs-phone. */
   .rcsv.ios{--in:#e9e9eb;--in2:#d9d9de;--text:#000;--muted:#8a8a8e;--iblue:#007aff;--isep:rgba(60,60,67,.18);--igroup:#f2f2f7;
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--text);background:#fff}
-  .rcsv.ios .ihead{position:relative;padding:8px 0 6px;text-align:center;background:#f6f6f6;border-bottom:.5px solid rgba(60,60,67,.2)}
+  .rcsv.ios .ihead{position:relative;padding:10px 0 4px;text-align:center;background:#fff}
   .rcsv.ios .ihead .imore,.rcsv.ios .iprof .imore{position:absolute;right:12px;top:16px}
-  .rcsv.ios .ihead .iback{position:absolute;left:6px;top:18px;display:flex}
-  .rcsv.ios .ihead img{display:block;width:48px;height:48px;margin:0 auto;border-radius:12px;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
-  .rcsv.ios .ihead .ipname{display:inline-flex;align-items:center;gap:3px;margin-top:3px;font-size:11.5px;font-weight:400}
+  .rcsv.ios .iback{position:absolute;left:12px;top:12px;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 2px 6px -2px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+  .rcsv.ios .ihead img{display:block;width:54px;height:54px;margin:0 auto;border-radius:14px;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+  .rcsv.ios .ihead .ipname{position:relative;display:inline-flex;align-items:center;gap:4px;margin-top:-6px;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 6px -2px rgba(0,0,0,.18);font-size:15px;font-weight:600}
   .rcsv.ios .ihead .ipname i{font-style:normal;color:var(--muted);font-weight:400}
   .rcsv.ios .ichan{text-align:center;font-size:11px;line-height:14px;color:var(--muted);margin:6px 0 8px}
   .rcsv.ios .irow{padding:0 14px}
   .rcsv.ios .ibub{display:inline-block;max-width:260px;padding:8px 12px;border-radius:18px;background:var(--in);font-size:15px;line-height:20px;color:var(--text)}
-  .rcsv.ios .inote{padding:5px 14px 10px;font-size:10.5px;color:var(--muted)}
+  .rcsv.ios .inote{padding:5px 14px 10px;font-size:11px;font-weight:500;color:var(--muted)}
+  /* the recipient's chosen suggestion: a grey bubble on the right with "Markerat alternativ" under the label */
+  .rcsv.ios .iout{display:flex;flex-direction:column;align-items:flex-end;padding:2px 14px 0}
+  .rcsv.ios .iout .itail{text-align:left}
+  .rcsv.ios .iout .itail::before{left:auto;right:-6px;border-bottom-right-radius:0;border-bottom-left-radius:14px}
+  .rcsv.ios .iout .itail::after{left:auto;right:-10px;border-bottom-right-radius:0;border-bottom-left-radius:10px}
+  .rcsv.ios .iout .ibub{min-width:180px;font-weight:600}
+  .rcsv.ios .iout .ibub span{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+  .rcsv.ios .iout .idel{margin-top:3px;font-size:11px;font-weight:500;color:var(--muted)}
   /* Options, in the bubble: a darker row with a chevron; opened, a floating menu */
   .rcsv.ios .iopts{display:flex;align-items:center;justify-content:space-between;margin:8px -4px 0;padding:7px 10px;border-radius:9px;background:var(--in2);font-size:14px}
   .rcsv.ios .imenu{width:230px;margin-top:4px;border-radius:12px;overflow:hidden;background:#f2f2f7;box-shadow:0 8px 24px -8px rgba(0,0,0,.25)}
@@ -221,14 +229,15 @@ export const RCSV_CSS = `
   /* rich card: image, title, three lines of text with a chevron, the primary action as a pill */
   .rcsv.ios .icard{width:260px;border-radius:18px;overflow:hidden;background:var(--in)}
   .rcsv.ios .icard .cimg{display:grid;place-items:center;height:170px;background:#d3e3fd}
-  .rcsv.ios .icard .ibody{position:relative;padding:9px 12px 10px}
+  .rcsv.ios .icard .ibody{position:relative;padding:9px 28px 10px 12px}
+  .rcsv.ios .icard .ibody::after{content:'›';position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;color:var(--muted)}
   .rcsv.ios .icard .it{font-size:15px;font-weight:600;line-height:19px}
   .rcsv.ios .icard .id{margin-top:2px;font-size:13px;line-height:17px;color:#3c3c43;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
     .rcsv.ios .ipillbtn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 10px 10px;padding:8px 10px 8px 12px;border-radius:10px;background:var(--in2);font-size:15.5px}
   .rcsv.ios .icompass{flex:none;display:flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#8a8a8e}
   /* actions in a bubble of their own under the card, blue text in rows */
   .rcsv.ios .iacts{width:240px;margin-top:4px;border-radius:16px;background:var(--in)}
-  .rcsv.ios .iacts div{padding:9px 14px;font-size:14.5px;color:var(--iblue)}
+  .rcsv.ios .iacts div{padding:11px 14px;font-size:15px;color:var(--iblue)}
   .rcsv.ios .iacts div + div{border-top:.5px solid var(--isep)}
   /* stacked carousel (Dotgo, Postscript): the current card in front with a soft shadow and the next
      next two behind it, each a little smaller, showing at the right edge; "1 av 3" above */
@@ -257,23 +266,24 @@ export const RCSV_CSS = `
   .rcsv.ios .iprev-link .cimg{display:grid;place-items:center;height:120px;background:#d3e3fd}
   .rcsv.ios .iprev-link .cap{padding:7px 12px 9px;font-size:11px;line-height:14px;color:#3c3c43}
   /* composer */
-  .rcsv.ios .icomp{display:flex;align-items:center;gap:8px;padding:8px 12px 10px}
-  .rcsv.ios .iplus{flex:none;width:32px;height:32px;border-radius:50%;background:var(--in);display:flex;align-items:center;justify-content:center}
-  .rcsv.ios .ipill{flex:1;display:flex;align-items:center;justify-content:space-between;height:34px;border:1px solid #d1d1d6;border-radius:17px;padding:0 10px 0 12px;color:var(--muted);font-size:15px;white-space:nowrap}
+  .rcsv.ios .icomp{display:flex;align-items:center;gap:8px;padding:10px 12px 12px}
+  .rcsv.ios .iplus{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.16);display:flex;align-items:center;justify-content:center}
+  .rcsv.ios .ipill{flex:1;display:flex;align-items:center;justify-content:space-between;height:36px;border:1px solid #d1d1d6;border-radius:18px;padding:0 10px 0 12px;color:var(--muted);font-size:15px;white-space:nowrap}
   /* contact card: grouped grey page, logo tile, toggles, About and Details, no banner */
-  .rcsv.ios .iprof{position:relative;background:var(--igroup);padding:12px 16px 16px}
-  .rcsv.ios .iprof .iback{width:34px;height:34px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
-  .rcsv.ios .iprof .logo{display:block;width:72px;height:72px;margin:0 auto;border-radius:18px;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+  .rcsv.ios .iprof{position:relative;background:#fff;padding:14px 16px 16px}
+    .rcsv.ios .iprof .logo{display:block;width:76px;height:76px;margin:28px auto 0;border-radius:19px;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
   .rcsv.ios .iprof .name{margin-top:8px;text-align:center;font-size:22px;font-weight:700}
-  .rcsv.ios .iprof .ver{text-align:center;font-size:12px;color:var(--muted)}
-  .rcsv.ios .iprof .grp{margin-top:14px;border-radius:12px;background:#fff}
-  .rcsv.ios .iprof .grp > div{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:15px}
-  .rcsv.ios .iprof .grp > div + div{border-top:.5px solid var(--isep)}
+  .rcsv.ios .iprof .ver{margin-top:2px;text-align:center;font-size:14px;color:var(--muted)}
+  .rcsv.ios .iprof .grp{margin-top:14px;border-radius:22px;background:var(--igroup)}
+  .rcsv.ios .iprof .grp > div{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;font-size:15px}
+  .rcsv.ios .iprof .grp .ilinkrow{color:var(--iblue)}
+  .rcsv.ios .iprof .grp .iblock{color:#ff3b30}
+  .rcsv.ios .iprof .grp > div + div{border-top:.5px solid var(--isep);margin:0 16px;padding-left:0;padding-right:0}
   .rcsv.ios .iprof .h{margin:16px 0 6px 4px;font-size:15px;font-weight:700}
   .rcsv.ios .iprof .grp .l{display:block;font-size:12px;color:var(--muted)}
   .rcsv.ios .iprof .grp .v{display:block;font-size:15px;color:var(--iblue)}
-  .rcsv.ios .itog{width:44px;height:26px;border-radius:13px;background:#e9e9ea;position:relative}
-  .rcsv.ios .itog::after{content:'';position:absolute;left:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .rcsv.ios .itog{flex:none;width:50px;height:28px;border-radius:14px;background:#d6d6db;position:relative}
+  .rcsv.ios .itog::after{content:'';position:absolute;left:2px;top:2px;width:30px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 `;
 
 const FPS = 30;

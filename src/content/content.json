@@ -1202,12 +1202,145 @@
         "url": "https://developers.google.com/business-communications/rcs-business-messaging/guides/get-started/register-partner",
         "finding": "För att skicka RCS för företag måste man vara registrerad partner hos Google. En partner skapar avsändare för de varumärken den sköter. Partnerns namn står i de debiteringsrapporter som operatörerna får och ska stämma med namnet i partnerns avtal med operatörerna.",
         "implication": "Ett företag som inte själv är partner skickar genom en partner, och det är partnern som operatörerna debiterar."
+      },
+      {
+        "id": "google-telia-2017",
+        "title": "Google: RCS messaging now available to Telia subscribers in Sweden",
+        "url": "https://blog.google/products/rcs/rcs-messaging-now-available-telia-subscribers-sweden",
+        "finding": "Google och Telia lanserade RCS för Telias privatkunder i Sverige i december 2017. Tjänsten gällde Android och fungerade i appen som i dag heter Google Meddelanden.",
+        "implication": "Telias kunder med Android har haft RCS länge. Stödet för iPhone är en separat fråga."
+      },
+      {
+        "id": "m3-telenor-rcs",
+        "title": "M3: Vad är RCS och hur skiljer det sig från iMessage?",
+        "url": "https://www.m3.se/article/2151014/vad-ar-rcs-och-hur-skiljer-det-sig-fran-imessage.html",
+        "finding": "Telenor uppgav att nästan alla Android-telefoner använder Google Meddelanden som standardapp, och att merparten av operatörens Android-kunder därför redan använder RCS.",
+        "implication": "Hos Telenor fungerar RCS på Android. Uppgiften säger inget om iPhone."
+      },
+      {
+        "id": "apple-unknown-senders",
+        "title": "Apple: Visa konversationer från okända avsändare i Meddelanden på iPhone",
+        "url": "https://support.apple.com/en-us/125068",
+        "finding": "I iOS 26 kan meddelanden från okända avsändare hamna i ett eget filter. Inställningen Granska okända avsändare är avstängd som standard i iOS 26, men den är påslagen om användaren hade Filtrera okända avsändare påslaget i iOS 18.",
+        "implication": "En del iPhone-användare ser inte ett första företagsmeddelande i den vanliga listan och får ingen avisering förrän avsändaren räknas som känd."
+      },
+      {
+        "id": "apple-filter-messages",
+        "title": "Apple: Granska och filtrera textmeddelanden på iPhone",
+        "url": "https://support.apple.com/guide/iphone/screen-and-filter-texts-iph203ab0be4/ios",
+        "finding": "På iPhone kan användaren granska meddelanden från okända avsändare, välja vilka kategorier som får avisera, och låta SMS, MMS och RCS från okända avsändare sorteras i mapparna Transaktioner och Kampanjer. Användaren kan också stänga av aviseringar från företag.",
+        "implication": "Var ett företagsmeddelande hamnar på iPhone beror på mottagarens egna inställningar."
+      },
+      {
+        "id": "klaviyo-ios-rcs",
+        "title": "Klaviyo: RCS på iOS, kända begränsningar och vad du kan förvänta dig",
+        "url": "https://help.klaviyo.com/hc/sv-se/articles/45972883876891",
+        "finding": "Klaviyo listade i februari 2026 kända skillnader för RCS från företag på iPhone: avsändarens id kan visas i stället för namnet, bannern visas inte i profilen, bildens höjd anpassas efter texten, knappar är grå och flera knappar samlas i en lista, svarsknappar hamnar i en egen bubbla under kortet, GIF-bilder visas stillastående och en länk sist i meddelandet blir en egen bubbla. Skillnaderna varierar mellan enheter, iOS-versioner och operatörer.",
+        "implication": "Listan kommer från en leverantör och gäller iOS-versionerna då. Testa på aktuella telefoner, eftersom Apple kan ha ändrat visningen sedan dess."
+      },
+      {
+        "id": "iis-whatsapp-2025",
+        "title": "Internetstiftelsen: Svenskarna och internet 2025, Sociala medier",
+        "url": "https://svenskarnaochinternet.se/rapporter/svenskarna-och-internet-2025/sociala-medier/",
+        "finding": "49 procent av svenskarna hade använt Whatsapp minst en gång under de senaste tolv månaderna, och 19 procent använde appen dagligen.",
+        "implication": "Ungefär hälften av svenskarna kan nås på Whatsapp, och en mindre del använder appen varje dag."
+      },
+      {
+        "id": "meta-whatsapp-pricing",
+        "title": "Meta: Pricing on the WhatsApp Business Platform",
+        "url": "https://developers.facebook.com/docs/whatsapp/pricing",
+        "finding": "Sedan den 1 juli 2025 tar Meta betalt per meddelande. Priset beror på mallens kategori (marknadsföring, nytta eller autentisering), mottagarens landsnummer och för vissa kategorier volym. Mallar är den enda sortens meddelande som kan skickas utanför ett öppet kundtjänstfönster. Inom fönstret är meddelanden som inte är mallar gratis, liksom nyttomallar, medan marknadsförings- och autentiseringsmallar kostar. Meddelanden från kunden till företaget kostar inget.",
+        "implication": "Kostnaden för Whatsapp beror på vad som skickas och om kunden nyligen har skrivit till företaget. Kontrollera Metas aktuella prislista."
+      },
+      {
+        "id": "meta-whatsapp-opt-in",
+        "title": "Meta: Get opt-in for WhatsApp",
+        "url": "https://developers.facebook.com/docs/whatsapp/overview/getting-opt-in",
+        "finding": "Företag måste ha mottagarens samtycke innan de på eget initiativ skickar meddelanden utanför 24-timmarsfönstret. Samtycket kan samlas in på olika sätt, på och utanför Whatsapp, och ska uppfylla gällande lag.",
+        "implication": "Metas regler ersätter inte svensk lag. Marknadsföringslagen och GDPR gäller som för andra kanaler."
+      },
+      {
+        "id": "voxtelesys-ios-android",
+        "title": "Voxtelesys: RCS Platform Behavior Differences (Android vs. iOS)",
+        "url": "https://voxtelesys.com/tutorial/rcs-platform-behavior-differences",
+        "finding": "Android visar avsändarens banner, kortens alla höjder och både stående och liggande kort. iOS visar ingen banner, har en fast korthöjd och bara stående kort, där liggande kort kan visas fel. Karuseller staplas på iOS med knapparna under Alternativ på varje kort, medan Android visar dem i en rad. På iOS kan knappar visas i fel ordning, ytterligare åtgärder samlas under Alternativ och förslag på svar ligger kvar efter att kunden tryckt, medan Android tar bort förslagen. GIF-bilder visas stillastående på iOS. Rekommendationen är högst tre rader rubrik och text, en knapp och tre förslag per meddelande, och stående, höga kort.",
+        "implication": "Beskrivningen kommer från en leverantör och gäller iOS-versionerna då. Testa på aktuella telefoner innan ett stort utskick."
+      },
+      {
+        "id": "mfl-avgift",
+        "title": "Riksdagen: Marknadsföringslag (2008:486), 29 och 31 §§",
+        "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/marknadsforingslag-2008486_sfs-2008-486/",
+        "finding": "En näringsidkare som uppsåtligen eller av oaktsamhet bryter mot en bestämmelse i lagen kan åläggas marknadsstörningsavgift (29 §). Avgiften är lägst 10 000 kronor och högst fyra procent av omsättningen året innan överträdelsen upphörde, och högst två miljoner euro om omsättningen inte går att fastställa (31 §, i lydelse från den 1 september 2022).",
+        "implication": "Att skicka reklam utan samtycke kan leda till en avgift som räknas på hela företagets omsättning."
+      },
+      {
+        "id": "edpb-consent",
+        "title": "Europeiska dataskyddsstyrelsen: Riktlinjer 05/2020 om samtycke",
+        "url": "https://edpb.europa.eu/sites/edpb/files/files/file1/edpb_guidelines_202005_consent_sv.pdf",
+        "finding": "För att ett samtycke ska vara informerat måste den registrerade bland annat få veta den personuppgiftsansvariges identitet (punkt 64). Ska samtycket åberopas av flera, eller av andra personuppgiftsansvariga som uppgifterna lämnas till, ska alla dessa organisationer namnges (punkt 65).",
+        "implication": "Ett samtycke till \"utvalda partner\" utan namn räcker normalt inte för ett företag som köper uppgifterna."
+      },
+      {
+        "id": "gdpr-art14",
+        "title": "IMY: Dataskyddsförordningen i fulltext, artikel 14",
+        "url": "https://www.imy.se/verksamhet/dataskydd/det-har-galler-enligt-gdpr/introduktion-till-gdpr/dataskyddsforordningen-i-fulltext/",
+        "finding": "När personuppgifter inte har samlats in från den registrerade själv ska den personuppgiftsansvarige informera om bland annat vem den är, ändamålen, den rättsliga grunden och varifrån uppgifterna kommer. Ska uppgifterna användas för att kontakta personen ska informationen lämnas senast vid den första kontakten.",
+        "implication": "Den som köper nummer måste kunna berätta för varje mottagare varifrån numret kommer och varför det används."
+      },
+      {
+        "id": "google-aup",
+        "title": "Google: Acceptable Use Policy för RCS for Business",
+        "url": "https://developers.google.com/business-communications/rcs-business-messaging/terms-and-policies/aup",
+        "finding": "Google kräver att företaget ger användaren information och får ett uttryckligt, informerat samtycke med en enkel väg att säga nej innan det söker upp användaren. Samtycket ska vara frivilligt, gälla ett bestämt syfte och gå att återkalla, och avsändaren ska följa användarens avregistrering.",
+        "implication": "Googles villkor gäller ovanpå svensk lag. En avsändare som skickar utan samtycke riskerar att stängas av."
+      },
+      {
+        "id": "imy-bonnier-2023",
+        "title": "IMY: Beslut efter tillsyn av Bonnier News (2023)",
+        "url": "https://www.imy.se/globalassets/dokument/beslut/2023/beslut-tillsyn-bonnier-news.pdf",
+        "finding": "Ärendet gällde ett företag som tillgängliggjorde personuppgifter till anslutna bolag för telefonförsäljning och postal direktmarknadsföring, med berättigat intresse som rättslig grund och med profilering av de registrerade.",
+        "implication": "Listor som säljs för post och telefon bedöms efter sina egna regler. Det säger inget om att samma nummer får användas för SMS eller RCS."
+      },
+      {
+        "id": "ny-juridik-elektronisk-post",
+        "title": "Ny Juridik 3:09: Marknadsföring med hjälp av elektroniska meddelanden",
+        "url": "https://www.delphi.se/uploads/2018/07/09marknadsforing-med-hjalp-av-elektroniska-meddelanden-ny-juridik-nr-3-09-thomson-reutershenrik-bengtsson.pdf",
+        "finding": "Enligt huvudregeln i 19 § marknadsföringslagen är det förbjudet att skicka marknadsföring med elektronisk post till fysiska personer utan samtycke i förväg. En fysisk person som driver enskild firma omfattas enligt förarbetena av samtyckeskravet.",
+        "implication": "Reklam till en enskild firma behandlas som reklam till en privatperson."
+      },
+      {
+        "id": "pmod-2020-13",
+        "title": "Patent- och marknadsöverdomstolen: PMÖD 2020:13",
+        "url": "https://lagen.nu/dom/pmod/2020:13",
+        "finding": "Domstolen ålade ett företag att betala fyra miljoner kronor i marknadsstörningsavgift för otillbörlig marknadsföring, efter talan av Konsumentombudsmannen.",
+        "implication": "Domstolarna dömer ut avgifter i miljonklassen. Målet gällde inte reklam via elektronisk post, men visar hur stora avgifterna kan bli."
+      },
+      {
+        "id": "textemall-ios-android",
+        "title": "Text-Em-All: RCS on iPhone and Android, what differs and how to use it",
+        "url": "https://www.text-em-all.com/blog/rcs-on-iphone-vs-android",
+        "finding": "Skärmdumpar visar att iPhone har avsändarens logotyp och namn överst med en meny till höger, ett kontaktkort utan banner med reglage, Om och Detaljer, och att en länkförhandsvisning visas som en egen bubbla bara när länken står sist i texten. Android visar förhandsvisningen i samma bubbla och profilen med banner och knappar med etiketter.",
+        "implication": "Skärmdumparna är från en leverantör och visar en viss version av iOS och Google Meddelanden."
+      },
+      {
+        "id": "postscript-ios-carousel",
+        "title": "Postscript: Guide to Media in RCS Cards and Carousels",
+        "url": "https://help.postscript.io/en/articles/14426697-guide-to-media-in-rcs-cards-and-carousels",
+        "finding": "På iOS ser mottagaren ett kort i taget i en hög, med en räknare som \"1 av N\" ovanför, och sveper åt sidan mellan korten.",
+        "implication": "Karusellen fungerar på iPhone, men bara ett kort syns i taget."
+      },
+      {
+        "id": "dotgo-ios-android",
+        "title": "Dotgo: Bridging the RCS iOS-Android Divide",
+        "url": "https://www.dotgo.com/blog/bridging-the-rcs-ios-android-divide-how-to-deliver-consistent-rcs-messaging-experiences-across-platforms/",
+        "finding": "Skärmdumpar från iOS 18 och Google Meddelanden visar att iPhone kortar kortets rubrik och text, visar knappen som en grå kapsel och förslagen på svar i en egen bubbla under kortet, staplar karusellens kort med en räknare ovanför och ersätter en länk sist i texten med en förhandsvisning som kunden behöver trycka på för att läsa in. Android visar hela texten, knapparna i kortet och korten i en rad.",
+        "implication": "Skärmdumparna är från en leverantör och visar en viss version av iOS och Google Meddelanden. Dotgo rekommenderar högst tre rader text och en knapp per kort."
       }
     ],
     "articles": [
       {
         "slug": "vad-ar-rcs",
-        "title": "Vad är RCS?",
+        "title": "Vad är RCS och vad betyder RCS-meddelande?",
         "description": "RCS är en meddelandestandard som låter dig skicka text, bilder och filer via internet i telefonens vanliga meddelandeapp. Namnet står för Rich Communication Services, och du behöver ingen särskild app för att använda det.",
         "category": "Grunder",
         "keywords": [
@@ -1215,7 +1348,18 @@
           "rcs meddelande",
           "vad är rcs meddelande",
           "vad betyder rcs meddelande",
-          "rcs chatt"
+          "rcs chatt",
+          "vad betyder rcs",
+          "rcs betyder",
+          "rcs meddelande betyder",
+          "vad menas med rcs meddelande",
+          "vad är ett rcs meddelande",
+          "rcs chatt vad är det",
+          "vad är rcs chatt",
+          "vad betyder rcs chatt",
+          "rcs-chatt",
+          "rcs chattar",
+          "rcs meddelanden"
         ],
         "published": "2026-11-01",
         "author": "Olov Elofsson",
@@ -1236,6 +1380,20 @@
               "tele2-rcs",
               "comviq-rcs",
               "business"
+            ]
+          },
+          {
+            "id": "rcs-chatt",
+            "title": "Vad betyder RCS-chatt och RCS-meddelande?",
+            "paragraphs": [
+              "Det är samma sak med olika namn. I Google Meddelanden på Android heter funktionen RCS-chattar, och på iPhone heter inställningen RCS-meddelanden. Båda betyder att meddelandet skickas med RCS över internet i stället för som SMS eller MMS genom mobilnätet.",
+              "Står det RCS-meddelande i skrivfältet går samtalet som RCS. Står det Textmeddelande (SMS) går det som ett vanligt SMS, till exempel för att mottagaren saknar RCS eller har stängt av det."
+            ],
+            "points": [],
+            "sources": [
+              "chat",
+              "apple",
+              "apple-channels"
             ]
           },
           {
@@ -1491,7 +1649,10 @@
           "rcs business messaging",
           "rbm",
           "skicka rcs",
-          "rcs utskick"
+          "rcs utskick",
+          "rcs kampanj",
+          "rcs marknadsföring",
+          "rcs meddelande företag"
         ],
         "published": "2026-11-01",
         "author": "Olov Elofsson",
@@ -1881,7 +2042,13 @@
         "keywords": [
           "rcs iphone",
           "rcs ios",
-          "aktivera rcs iphone"
+          "aktivera rcs iphone",
+          "rcs på iphone",
+          "iphone rcs",
+          "rcs meddelande iphone",
+          "rcs chatt iphone",
+          "rcs iphone support",
+          "apple rcs"
         ],
         "published": "2026-11-01",
         "author": "Olov Elofsson",
@@ -2364,7 +2531,15 @@
         "description": "Hos Tele2 och Comviq fungerar RCS på både iPhone och Android. Hos andra svenska operatörer behöver du fråga om stödet för ditt abonnemang och din telefon.",
         "category": "Mobil & operatörer",
         "keywords": [
-          "rcs operatörer sverige tillgänglighet"
+          "rcs operatörer sverige tillgänglighet",
+          "rcs sverige",
+          "rcs telia",
+          "rcs tele2",
+          "rcs telenor",
+          "rcs comviq",
+          "tre rcs",
+          "hallon rcs",
+          "rcs sweden"
         ],
         "published": "2026-11-01",
         "author": "Olov Elofsson",
@@ -2498,7 +2673,23 @@
           "rcs iphone comviq",
           "rcs iphone tre",
           "rcs iphone hallon",
-          "rcs ios 27.3"
+          "rcs ios 27.3",
+          "iphone rcs sverige",
+          "rcs sverige",
+          "rcs ios sverige",
+          "tele2 rcs iphone",
+          "tele2 rcs",
+          "comviq rcs",
+          "comviq rcs iphone",
+          "telia rcs iphone",
+          "telia rcs",
+          "telenor rcs iphone",
+          "telenor rcs",
+          "tre rcs",
+          "hallon rcs",
+          "vimla rcs",
+          "halebop rcs",
+          "fello rcs"
         ],
         "published": "2026-11-22",
         "author": "Olov Elofsson",
@@ -2538,6 +2729,44 @@
               "tele2-rcs",
               "comviq-rcs",
               "tre-hallon-ios-27-3"
+            ]
+          },
+          {
+            "id": "telia",
+            "title": "Har Telia RCS på iPhone?",
+            "paragraphs": [
+              "Inte i november 2026. Telia har inte bekräftat när RCS kommer till iPhone, och Apples operatörslista har ingen RCS-markering för Telia i Sverige. Telias kunder med Android har däremot haft RCS sedan december 2017, då Telia och Google lanserade tjänsten här.",
+              "Har du Telia och iPhone går dina samtal med Android-användare alltså fortfarande som SMS och MMS. Samtal med andra iPhone-användare går via iMessage precis som tidigare."
+            ],
+            "points": [],
+            "sources": [
+              "apple-carriers",
+              "google-telia-2017"
+            ]
+          },
+          {
+            "id": "telenor",
+            "title": "Har Telenor RCS på iPhone?",
+            "paragraphs": [
+              "Inte heller Telenor har öppnat RCS för iPhone i Sverige i november 2026, och något datum har operatören inte gett. På Android fungerar RCS däremot. Telenor har uppgett att merparten av operatörens Android-kunder redan använder RCS, eftersom Google Meddelanden är standardappen i de flesta Android-telefoner."
+            ],
+            "points": [],
+            "sources": [
+              "apple-carriers",
+              "m3-telenor-rcs"
+            ]
+          },
+          {
+            "id": "mindre-operatorer",
+            "title": "Gäller det också mindre operatörer?",
+            "paragraphs": [
+              "Många mindre mobilvarumärken använder en av de stora operatörernas nät, men de får inte automatiskt samma RCS-stöd. Hallon har till exempel testats för sig, skilt från Tre. Har du ett abonnemang hos till exempel Vimla, Halebop eller Fello är det deras egen supportsida som ger beskedet.",
+              "Det snabbaste svaret för din egen linje finns i telefonen. Finns valet RCS-meddelanden under Inställningar, Appar och Meddelanden har operatören öppnat för RCS på ditt abonnemang."
+            ],
+            "points": [],
+            "sources": [
+              "tre-hallon-ios-27-3",
+              "apple"
             ]
           },
           {
@@ -2898,6 +3127,523 @@
             "sources": [
               "how-it-works",
               "business"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "rcs-iphone-android-skillnader",
+        "title": "Vad skiljer RCS från företag på iPhone och Android?",
+        "description": "Ett RCS-meddelande från ett företag ser inte likadant ut på iPhone som på Android. Vem som kan ta emot det, hur knappar och bilder visas och var meddelandet hamnar skiljer sig. Här går vi igenom skillnaderna och hur du utformar ett meddelande som fungerar på båda.",
+        "category": "Meddelandedesign",
+        "keywords": [
+          "rcs iphone android skillnad",
+          "rcs iphone vs android",
+          "rcs för företag iphone",
+          "rcs business messaging iphone",
+          "rcs knappar iphone",
+          "rcs karusell iphone",
+          "rcs okända avsändare",
+          "rcs meddelande ser konstigt ut iphone",
+          "rbm ios"
+        ],
+        "published": "2026-11-28",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "oversikt",
+            "title": "",
+            "paragraphs": [
+              "På Android visas RCS från företag oftast i Google Meddelanden, som Google bygger tjänsten kring. På iPhone är det Apples Meddelanden som visar meddelandet, från iOS 18 och om operatören har öppnat för RCS. Apple bestämmer själv hur kort, knappar och avsändarprofil ritas upp, och därför kan samma utskick se olika ut i de två telefonerna.",
+              "Skillnaderna i korthet:"
+            ],
+            "points": [
+              "Mottagare: på Android kan Google sköta RCS även där operatören inte gör det, medan iPhone kräver att operatören har öppnat för RCS. I Sverige gäller det Tele2 och Comviq i november 2026.",
+              "Knappar: på iPhone kan knapparna hamna i fel ordning, och fler åtgärder och förslag på svar samlas under Alternativ.",
+              "Kort: iPhone har en fast bildhöjd, visar bara stående kort och kortar texten.",
+              "Karuseller: Android visar korten i en rad, iPhone staplar dem.",
+              "GIF: på iPhone visas GIF-bilder stillastående.",
+              "Avsändarprofil: bannern och extra kontaktuppgifter visas bara i Google Meddelanden.",
+              "Sortering: på iPhone kan ett första meddelande hamna under okända avsändare utan avisering.",
+              "Engångskoder: iPhone känner igen koden och föreslår den automatiskt."
+            ],
+            "sources": [
+              "apple",
+              "chat",
+              "tele2-rcs",
+              "comviq-rcs",
+              "send",
+              "klaviyo-ios-rcs",
+              "voxtelesys-ios-android",
+              "agent-info",
+              "apple-unknown-senders"
+            ]
+          },
+          {
+            "id": "mottagare",
+            "title": "Vem kan ta emot meddelandet?",
+            "paragraphs": [
+              "På Android tillhandahålls RCS-chattar antingen av operatören eller av Google, och de flesta telefoner har Google Meddelanden som standardapp. På iPhone krävs iOS 18 eller senare och en operatör som har öppnat för RCS på iPhone, och i november 2026 är det Tele2 och Comviq i Sverige. Tre fungerar i testversionen av iOS 27.3.",
+              "För ett företagsutskick finns ett villkor till på båda plattformarna. Avsändaren måste vara lanserad hos kundens operatör. Saknas RCS, eller är avsändaren inte lanserad där, svarar plattformen med ett fel och kunden kan få ett SMS i stället. En kapabilitetskontroll före utskicket visar om ett visst nummer kan nås."
+            ],
+            "points": [],
+            "sources": [
+              "chat",
+              "apple",
+              "tele2-rcs",
+              "comviq-rcs",
+              "tre-hallon-ios-27-3",
+              "launch-approval",
+              "capabilities"
+            ]
+          },
+          {
+            "id": "knappar",
+            "title": "Knappar och svar",
+            "paragraphs": [
+              "Google har två sorters knappar. De tillfälliga visas under meddelandet och försvinner när kunden svarar, och de fungerar på båda plattformarna. De som ligger kvar inne i meddelandebubblan stöds bara i Google Meddelanden från version 20260225.00, och inte på iPhone eller i Samsung Messages.",
+              "På Android ligger knapparna som rader i kortet och förslagen på svar ovanför skrivfältet, där de försvinner när kunden har tryckt på ett. På iPhone kan knapparna visas i fel ordning eller hamna utanför kortet. Fler åtgärder och förslagen samlas i en lista som heter Alternativ under meddelandet, och förslagen ligger kvar där även efter att kunden har svarat. Knapparna är dessutom grå på iPhone.",
+              "Lägg därför den viktigaste åtgärden först. Voxtelesys rekommenderar högst en knapp i kortet och tre förslag per meddelande, så att kunden ser vad som går att göra utan att öppna listan."
+            ],
+            "points": [],
+            "sources": [
+              "send",
+              "voxtelesys-ios-android",
+              "klaviyo-ios-rcs",
+              "dotgo-ios-android"
+            ]
+          },
+          {
+            "id": "bilder",
+            "title": "Bilder, kort och länkar",
+            "paragraphs": [
+              "Android visar kortets bild i den höjd avsändaren har valt, kort, mellan eller hög, och kan visa både stående och liggande kort. iPhone visar bilden i en fast höjd och bara stående kort, och ett liggande kort kan visas fel eller beskära bilden. Google rekommenderar hög bild för att korten ska fungera på iPhone, och Voxtelesys rekommenderar stående kort.",
+              "På iPhone kortas rubriken och texten i ett kort, så håll dem till tre rader. En karusell visas på Android som en rad kort som går att svepa åt sidan. På iPhone staplas korten, ett i taget med en räknare ovanför. En knapp visas som en grå kapsel i kortet, och fler knappar samlas under Alternativ. Med större textstorlek i telefonen kan bilderna dessutom beskäras.",
+              "GIF-bilder visas stillastående på iPhone, så budskapet får inte hänga på animationen. Länkar i kortets text går inte att trycka på, så lägg länken på en knapp. En länk som står sist i ett vanligt meddelande, utan text efter, kan på iPhone bli en egen bubbla med en förhandsvisning, som kunden kan behöva trycka på för att läsa in. Klaviyo föreslår att du sätter en punkt efter länken för att undvika det."
+            ],
+            "points": [],
+            "sources": [
+              "send",
+              "voxtelesys-ios-android",
+              "klaviyo-ios-rcs",
+              "textemall-ios-android",
+              "postscript-ios-carousel",
+              "dotgo-ios-android"
+            ]
+          },
+          {
+            "id": "avsandaren",
+            "title": "Hur avsändaren visas",
+            "paragraphs": [
+              "I Google Meddelanden visas företagets namn och logotyp överst i samtalet och en verifieringsbock efter namnet, och i profilen finns bannerbild, beskrivning och kontaktuppgifter. Extra kontaktuppgifter och egna etiketter, som Kundtjänst i stället för Telefon, visas bara där. Andra appar visar den primära telefonen, webbplatsen och e-postadressen.",
+              "På iPhone visas bannern inte i profilen, och avsändarens id kan i vissa fall stå i stället för namnet. Lägg därför de viktigaste kontaktvägarna i de primära fälten och gör logotypen tydlig, eftersom det är den som syns på båda plattformarna."
+            ],
+            "points": [],
+            "sources": [
+              "business",
+              "verification",
+              "agent-info",
+              "klaviyo-ios-rcs",
+              "voxtelesys-ios-android",
+              "textemall-ios-android"
+            ]
+          },
+          {
+            "id": "okanda-avsandare",
+            "title": "Okända avsändare och filter på iPhone",
+            "paragraphs": [
+              "I iOS 26 kan iPhone-användare låta meddelanden från okända avsändare hamna i ett eget filter i stället för i den vanliga listan. Inställningen är avstängd som standard, men den är påslagen hos den som hade Filtrera okända avsändare påslaget i iOS 18. Användaren kan också låta SMS, MMS och RCS från okända avsändare sorteras i mapparna Transaktioner och Kampanjer, och stänga av aviseringar från företag.",
+              "Ett första meddelande från ett företag kan alltså komma fram utan att kunden märker det. När kunden har svarat eller markerat avsändaren som känd hamnar följande meddelanden i den vanliga listan. På iPhone kan kunden dessutom stänga av RCS-meddelanden från företag helt, och på båda plattformarna kan kunden blockera avsändaren och rapportera den som skräp."
+            ],
+            "points": [],
+            "sources": [
+              "apple-unknown-senders",
+              "apple-filter-messages",
+              "apple",
+              "business"
+            ]
+          },
+          {
+            "id": "utforma",
+            "title": "Så utformar du ett meddelande som fungerar på båda",
+            "paragraphs": [
+              "Utgå från det som visas likadant och lägg till det andra som en bonus. Skillnaderna ändras med nya versioner av iOS och Google Meddelanden, så testa på riktiga telefoner innan ett stort utskick. Den här listan är en bra start:"
+            ],
+            "points": [
+              "Skriv texten så att den går att förstå utan bilden och utan knapparna.",
+              "Använd stående kort och sätt mediehöjden till hög.",
+              "Håll rubrik och text i kort till tre rader.",
+              "Lägg den viktigaste knappen först, med högst en knapp i kortet och tre förslag.",
+              "Lägg länkar på en knapp i stället för i kortets text.",
+              "Låt inte budskapet bero på att en GIF rör sig.",
+              "Lägg telefon, webbplats och e-post i profilens primära fält.",
+              "Skicka ett test till en iPhone och en Android-telefon från den registrerade avsändaren."
+            ],
+            "sources": [
+              "send",
+              "klaviyo-ios-rcs",
+              "voxtelesys-ios-android",
+              "agent-info",
+              "test-devices"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "rcs-eller-whatsapp",
+        "title": "RCS eller WhatsApp för företag?",
+        "description": "Både RCS och WhatsApp kan skicka bilder, knappar och svar från ett företag. Skillnaden ligger i var meddelandet hamnar, vem som kan ta emot det, hur du betalar och vilka regler som gäller. Här jämför vi kanalerna för svenska förhållanden.",
+        "category": "Företag",
+        "keywords": [
+          "rcs eller whatsapp",
+          "rcs vs whatsapp",
+          "whatsapp business eller rcs",
+          "whatsapp för företag",
+          "whatsapp business api pris",
+          "rcs eller whatsapp e-handel",
+          "kundkommunikation whatsapp sms rcs"
+        ],
+        "published": "2026-11-28",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "oversikt",
+            "title": "",
+            "paragraphs": [
+              "RCS hamnar i telefonens vanliga meddelandeapp och skickas till kundens mobilnummer. Kunden behöver ingen egen app, men telefonen och operatören måste ha stöd för RCS, och den som saknar det kan få ett SMS i stället. Whatsapp kräver att kunden har installerat appen.",
+              "Skillnaderna i korthet:"
+            ],
+            "points": [
+              "Var meddelandet syns: RCS i meddelandeappen bland SMS, Whatsapp i en egen app.",
+              "Vem du når: RCS når telefoner med RCS och resten med SMS, Whatsapp bara den som har appen.",
+              "Pris: RCS kostar per meddelande efter typ och mottagarens nät, Whatsapp per meddelande efter kategori och land, med vissa meddelanden gratis när kunden nyligen har skrivit.",
+              "Regler: båda kräver samtycke för marknadsföring enligt svensk lag, och Meta kräver dessutom samtycke innan företaget skriver först."
+            ],
+            "sources": [
+              "chat",
+              "apple",
+              "capabilities",
+              "iis-whatsapp-2025",
+              "rcsdirekt-prices",
+              "meta-whatsapp-pricing",
+              "meta-whatsapp-opt-in",
+              "mfl-law"
+            ]
+          },
+          {
+            "id": "rackvidd",
+            "title": "Vem når du?",
+            "paragraphs": [
+              "Enligt Internetstiftelsen hade 49 procent av svenskarna använt Whatsapp minst en gång under det senaste året, och 19 procent använde appen dagligen. Ett företag som bara skickar på Whatsapp når alltså ungefär hälften av sina kunder, och färre av dem ser meddelandet samma dag.",
+              "RCS når Android-telefoner med RCS och iPhone hos operatörer som har öppnat för det, i november 2026 Tele2 och Comviq. Avsändaren måste också vara lanserad hos kundens operatör. Resten kan få samma besked som SMS, så alla med ett mobilnummer nås, även om inte alla får knappar och bilder. En masskontroll på ett urval av kundernas nummer ger en uppskattning av hur många som kan få RCS."
+            ],
+            "points": [],
+            "sources": [
+              "iis-whatsapp-2025",
+              "chat",
+              "tele2-rcs",
+              "comviq-rcs",
+              "launch-approval",
+              "capabilities"
+            ]
+          },
+          {
+            "id": "pris",
+            "title": "Vad kostar det?",
+            "paragraphs": [
+              "RCS kostar per meddelande, och priset beror på vad meddelandet innehåller och vilket nät mottagaren har. I rcsdirekt.se:s prislista börjar Basic, som är text upp till 160 tecken, på 0,316 kr, Single med bild eller knappar på 0,462 kr och Conversation, en dialog i 24 timmar, på 0,641 kr, exklusive moms. Får kunden ett SMS i stället kostar det SMS-priset.",
+              "Whatsapp kostar också per meddelande sedan den 1 juli 2025. Priset beror på mallens kategori och mottagarens landsnummer, och för nytto- och autentiseringsmallar finns volymrabatter. Har kunden skrivit till företaget öppnas ett kundtjänstfönster. Inom det är vanliga meddelanden och nyttomallar gratis, medan marknadsföring och engångskoder kostar. Meta publicerar aktuella priser per land i sin prislista, och en leverantör tar ofta en avgift ovanpå."
+            ],
+            "points": [],
+            "sources": [
+              "rcsdirekt-prices",
+              "billing-faq",
+              "meta-whatsapp-pricing"
+            ]
+          },
+          {
+            "id": "regler",
+            "title": "Samtycke och regler",
+            "paragraphs": [
+              "Svensk lag gäller lika för båda kanalerna. Marknadsföringslagen kräver samtycke i förväg för reklam till privatpersoner, med ett undantag för befintliga kunder som har tre villkor, och telefonnumren behöver en rättslig grund enligt GDPR för varje ändamål.",
+              "Plattformarna har egna regler ovanpå lagen. För RCS granskar Google och operatörerna avsändaren och användningsfallet innan den får skicka, och avregistrering med STOP ska fungera. Meta kräver att företaget har mottagarens samtycke innan det skriver först på Whatsapp utanför 24-timmarsfönstret."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-law",
+              "imy-legal-basis",
+              "launch-approval",
+              "use-cases",
+              "meta-whatsapp-opt-in"
+            ]
+          },
+          {
+            "id": "dialog",
+            "title": "När kunden svarar",
+            "paragraphs": [
+              "På RCS kan kunden svara med text, bild eller sin plats, och svaren skickas till företagets system via en webhook. Svarar kunden inom 24 timmar på ett meddelande från en avsändare som är registrerad för samtal, startar en Conversation som omfattar meddelandena under 24 timmar efter svaret.",
+              "På Whatsapp öppnar kundens meddelande ett fönster där företaget kan svara fritt. Utanför fönstret får företaget bara skicka godkända mallar. Det passar när kunden själv väljer att kontakta er på Whatsapp, till exempel med frågor om en beställning."
+            ],
+            "points": [],
+            "sources": [
+              "receive",
+              "webhooks",
+              "billing-faq",
+              "meta-whatsapp-pricing",
+              "meta-whatsapp-opt-in"
+            ]
+          },
+          {
+            "id": "val",
+            "title": "Välj efter uppgiften",
+            "paragraphs": [
+              "Kanalerna utesluter inte varandra. RCS passar för besked som alla med ett mobilnummer ska få, som leveransbesked och bokningspåminnelser, eftersom kunder utan RCS kan få samma besked som SMS. Whatsapp passar när kunderna redan skriver till er där. Ställ några frågor innan du väljer:"
+            ],
+            "points": [
+              "Hur stor andel av kunderna når du i varje kanal?",
+              "Vem tar initiativet, ni eller kunden?",
+              "Vad kostar ett vanligt utskick med den andel som får SMS i stället?",
+              "Vilket samtycke har ni, och för vilka ändamål?",
+              "Var hamnar kundens svar i era egna system?"
+            ],
+            "sources": [
+              "capabilities",
+              "rcsdirekt-prices",
+              "meta-whatsapp-pricing",
+              "mfl-law",
+              "webhooks"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "rcs-kopta-telefonnummer",
+        "title": "Får du köpa telefonnummer och skicka RCS-reklam?",
+        "description": "Kort svar: inte till privatpersoner, om inte varje mottagare i förväg har sagt ja till reklam från just ditt företag. En köpt lista har nästan aldrig ett sådant samtycke. Här går vi igenom vad marknadsföringslagen, GDPR och Googles regler säger, vad det kan kosta och hur du bygger en lista du får använda.",
+        "category": "Företag",
+        "keywords": [
+          "köpa telefonnummer sms reklam",
+          "köpa lista sms utskick",
+          "köpt lista rcs",
+          "får man skicka sms reklam utan samtycke",
+          "sms reklam lag",
+          "rcs reklam samtycke",
+          "köpa mobilnummer marknadsföring",
+          "marknadsföringslagen sms",
+          "gdpr köpt lista",
+          "samtycke partner"
+        ],
+        "published": "2026-11-28",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "kort-svar",
+            "title": "",
+            "paragraphs": [
+              "Ett RCS-meddelande med reklam räknas som elektronisk post enligt marknadsföringslagen, på samma sätt som ett SMS. Till en privatperson får du bara skicka det om personen har samtyckt i förväg. Samtycket ska gälla reklam från ditt företag, och det kan du inte köpa till en lista i efterhand.",
+              "Undantaget för befintliga kunder hjälper inte heller. Det gäller bara nummer som du själv har fått när du sålde något till personen. Ett nummer som kommer från en listsäljare uppfyller inte det villkoret.",
+              "Genomgången ger en översikt och ersätter inte juridisk rådgivning. Låt en jurist bedöma ert upplägg innan ni skickar till nummer som ni inte har samlat in själva."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-law",
+              "marketing-law"
+            ]
+          },
+          {
+            "id": "lagen",
+            "title": "Vad säger marknadsföringslagen?",
+            "paragraphs": [
+              "Enligt 19 § får ett företag använda elektronisk post vid marknadsföring till en fysisk person bara om personen har samtyckt till det på förhand. Lagen definierar elektronisk post som ett individualiserat elektroniskt meddelande i form av text, röst, ljud eller bild som skickas via ett allmänt elektroniskt kommunikationsnät och kan lagras tills mottagaren hämtar det. Konsumentverket sammanfattar det som att företag bara får kontakta dig med reklam via e-post eller SMS om du har godkänt det.",
+              "RCS nämns inte vid namn i lagen, men ett RCS-meddelande är ett individuellt meddelande som lagras tills mottagaren hämtar det, precis som ett SMS. Utgå därför från att samma regler gäller.",
+              "Undantaget i 19 § gäller bara när du har fått numret i samband med att du sålde något till personen, och då måste alla tre villkoren vara uppfyllda:"
+            ],
+            "points": [
+              "Personen har inte sagt nej till att numret används för marknadsföring.",
+              "Reklamen gäller dina egna, likartade produkter.",
+              "Personen får klart, tydligt, enkelt och kostnadsfritt säga nej både när numret samlas in och i varje följande reklammeddelande."
+            ],
+            "sources": [
+              "mfl-law",
+              "marketing-law"
+            ]
+          },
+          {
+            "id": "kopt-samtycke",
+            "title": "Räcker det att listsäljaren har samtycke?",
+            "paragraphs": [
+              "Listsäljare skriver ibland att personerna har samtyckt till erbjudanden från \"utvalda partner\". Ett sådant samtycke räcker normalt inte för dig som köpare. Enligt Europeiska dataskyddsstyrelsens riktlinjer måste den som ger samtycke få veta vem den personuppgiftsansvarige är, och om flera ska använda samtycket ska alla organisationerna namnges. Ett samtycke som inte nämner ditt företag ger alltså inte dig rätt att skicka.",
+              "Googles regler för RCS från företag pekar åt samma håll. Företaget ska få ett uttryckligt och informerat samtycke för ett bestämt syfte innan det skriver till användaren, och användaren ska enkelt kunna säga nej. Det är ditt företag, som avsändare, som ska ha samtycket.",
+              "Begär därför alltid att få se exakt hur samtycket samlades in, med texten personen godkände, datum och vilka företag som nämndes. Står ditt företag inte med, utgå från att listan inte kan användas för SMS eller RCS."
+            ],
+            "points": [],
+            "sources": [
+              "edpb-consent",
+              "google-aup",
+              "mfl-law"
+            ]
+          },
+          {
+            "id": "gdpr",
+            "title": "Vad kräver GDPR när du köper nummer?",
+            "paragraphs": [
+              "Telefonnummer till privatpersoner är personuppgifter. Köper du dem blir ditt företag personuppgiftsansvarigt för din användning och behöver en rättslig grund för den, bestämd och dokumenterad innan du börjar.",
+              "Eftersom uppgifterna inte kommer från personen själv gäller artikel 14. Du måste berätta vem du är, varför du använder numret, vilken rättslig grund du har och varifrån numret kommer. Ska numret användas för att kontakta personen ska informationen lämnas senast i den första kontakten. Personen har dessutom alltid rätt att invända mot direktmarknadsföring, och då måste utskicken till numret upphöra.",
+              "GDPR och marknadsföringslagen gäller samtidigt. Även om du har en rättslig grund enligt GDPR för att behandla numret, krävs fortfarande samtycke enligt marknadsföringslagen för att skicka reklam till det."
+            ],
+            "points": [],
+            "sources": [
+              "imy-legal-basis",
+              "gdpr-art14",
+              "imy-objection",
+              "mfl-law"
+            ]
+          },
+          {
+            "id": "andra-kanaler",
+            "title": "Varför säljs då listor med telefonnummer?",
+            "paragraphs": [
+              "Listor säljs främst för post och telefonförsäljning, där andra regler gäller än för elektronisk post. IMY har till exempel granskat ett företag som tillhandahöll personuppgifter till andra bolag just för telefonförsäljning och postal direktmarknadsföring. Att ett nummer får användas för ett samtal eller ett brev betyder inte att det får användas för ett SMS eller ett RCS-meddelande med reklam.",
+              "Meddelanden som inte är reklam, som en leveransavisering eller en bokningsbekräftelse, omfattas inte av samtyckeskravet i 19 §. De förutsätter ändå att personen är din kund, och då har du redan numret från kunden själv."
+            ],
+            "points": [],
+            "sources": [
+              "imy-bonnier-2023",
+              "mfl-law",
+              "use-cases"
+            ]
+          },
+          {
+            "id": "risker",
+            "title": "Vad kan det kosta?",
+            "paragraphs": [
+              "Konsumentombudsmannen kan begära att domstolen ålägger ett företag som bryter mot marknadsföringslagen att betala marknadsstörningsavgift. Avgiften är lägst 10 000 kronor och högst fyra procent av omsättningen året innan överträdelsen upphörde. Domstolarna har dömt ut avgifter i miljonklassen, till exempel fyra miljoner kronor i PMÖD 2020:13, även om det målet gällde en annan sorts marknadsföring.",
+              "Till det kommer GDPR, där IMY kan ingripa mot behandling som saknar rättslig grund eller information, och Googles villkor. En RCS-avsändare som skickar utan samtycke bryter mot Googles regler för användning och riskerar att stängas av."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-avgift",
+              "pmod-2020-13",
+              "imy-legal-basis",
+              "google-aup"
+            ]
+          },
+          {
+            "id": "egen-lista",
+            "title": "Så bygger du en lista du får använda",
+            "paragraphs": [
+              "Den säkra vägen är att samla in numren själv, där kunden redan möter ditt företag: i kassan på webben, vid en bokning eller i butiken. Be om samtycket separat från köpet och spara hur det gavs. Det här bör finnas med:"
+            ],
+            "points": [
+              "En egen ruta för reklam via SMS och RCS som inte är ikryssad från början.",
+              "Ditt företags namn och vad kunden får, till exempel erbjudanden ungefär en gång i månaden.",
+              "Hur kunden säger nej, till exempel genom att svara STOP.",
+              "En länk till integritetspolicyn.",
+              "En logg med datum, tid, kanal och texten kunden godkände.",
+              "En rutin som stoppar alla reklamutskick när någon säger nej."
+            ],
+            "sources": [
+              "mfl-law",
+              "edpb-consent",
+              "google-aup",
+              "imy-objection",
+              "launch-approval"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "rcs-reklam-till-foretag",
+        "title": "Får du skicka RCS-reklam till företag?",
+        "description": "Reglerna för reklam via SMS och RCS skiljer sig beroende på vem som tar emot den. Till ett aktiebolag krävs inget samtycke enligt marknadsföringslagen, men till en enskild firma gäller samma krav som till en privatperson. Här reder vi ut vad som gäller för aktiebolag, enskilda firmor och anställda.",
+        "category": "Företag",
+        "keywords": [
+          "b2b sms reklam",
+          "sms reklam till företag",
+          "rcs reklam företag",
+          "samtycke enskild firma reklam",
+          "e-post reklam till företag lag",
+          "marknadsföringslagen 20 §",
+          "reklam till anställda mobilnummer"
+        ],
+        "published": "2026-11-28",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "kort-svar",
+            "title": "",
+            "paragraphs": [
+              "Samtyckeskravet i 19 § marknadsföringslagen gäller marknadsföring till fysiska personer. Ett aktiebolag, en förening eller en myndighet är juridiska personer, och till dem får du skicka reklam via SMS och RCS utan samtycke i förväg. Varje reklammeddelande måste ändå innehålla en giltig adress dit mottagaren kan begära att utskicken upphör, enligt 20 §.",
+              "Genomgången ger en översikt och ersätter inte juridisk rådgivning."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-law",
+              "ny-juridik-elektronisk-post"
+            ]
+          },
+          {
+            "id": "enskild-firma",
+            "title": "Enskild firma räknas som privatperson",
+            "paragraphs": [
+              "Den som driver enskild firma är en fysisk person. Enligt förarbetena till lagen omfattas en enskild näringsidkare därför av samtyckeskravet, på samma sätt som en konsument. En lista med \"företagsnummer\" kan därför innehålla nummer som du inte får skicka reklam till utan samtycke.",
+              "Kontrollera bolagsformen innan ett utskick till företag. Går det inte att skilja ut de enskilda firmorna, hantera hela listan som om den gällde privatpersoner."
+            ],
+            "points": [],
+            "sources": [
+              "ny-juridik-elektronisk-post",
+              "mfl-law"
+            ]
+          },
+          {
+            "id": "anstallda",
+            "title": "Nummer till anställda",
+            "paragraphs": [
+              "Ett mobilnummer till en namngiven anställd är en personuppgift, även när numret betalas av arbetsgivaren. Då gäller GDPR. Du behöver en rättslig grund för att använda numret, till exempel berättigat intresse efter en dokumenterad intresseavvägning, och personen har rätt att få information och att invända mot direktmarknadsföring.",
+              "Håll därför reklamen relevant för personens roll, berätta varifrån du har numret, och sluta skicka när någon säger nej."
+            ],
+            "points": [],
+            "sources": [
+              "imy-legal-basis",
+              "gdpr-art14",
+              "imy-objection"
+            ]
+          },
+          {
+            "id": "google",
+            "title": "Googles regler gäller alla mottagare",
+            "paragraphs": [
+              "För RCS kommer Googles villkor ovanpå lagen, och de skiljer inte på privatpersoner och företag. En avsändare ska ha ett uttryckligt och informerat samtycke innan den söker upp en användare, och den ska följa avregistreringar. Även om lagen tillåter reklam till ett aktiebolag utan samtycke, kräver Google alltså ett ja från mottagaren innan ett RCS-meddelande med reklam skickas."
+            ],
+            "points": [],
+            "sources": [
+              "google-aup",
+              "launch-approval"
+            ]
+          },
+          {
+            "id": "checklista",
+            "title": "Innan du skickar till företag",
+            "paragraphs": [
+              "Gå igenom listan innan första utskicket:"
+            ],
+            "points": [
+              "Vilka mottagare är aktiebolag, och vilka är enskilda firmor?",
+              "Vilka nummer går till namngivna personer, och vilken rättslig grund har du för dem?",
+              "Har mottagarna sagt ja, som Googles regler kräver för RCS?",
+              "Finns en giltig adress för att stoppa utskicken i varje meddelande?",
+              "Slår ett nej igenom i alla system som skickar reklam?"
+            ],
+            "sources": [
+              "mfl-law",
+              "ny-juridik-elektronisk-post",
+              "imy-legal-basis",
+              "google-aup",
+              "imy-objection"
             ]
           }
         ]

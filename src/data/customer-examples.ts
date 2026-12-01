@@ -94,27 +94,22 @@ const bookWorkshop: Choice = {
   },
 };
 
-/* Nercia: a welcome with a picture, what to bring, and a question. */
-const courseInfo: Step = {
-  text: "Toppen! Här är det du behöver inför första dagen.",
-  carousel: [
-    { title: "Schema", body: "Vecka 1 och 2", actions: [{ label: "Öppna schemat", icon: "open", opens: "schemat" }] },
-    { title: "Ta med", body: "Legitimation och dator", actions: [{ label: "Läs mer", icon: "open", opens: "nercia.se" }] },
-    { title: "Hitta hit", body: "Ingång från parkeringen", actions: [map] },
-  ],
-  chips: [
-    {
-      label: "Jag har en fråga",
-      next: {
-        text: "Välj en vanlig fråga eller skriv din egen, så svarar en lärare före kursstart.",
-        chips: [
-          { label: "Finns det parkering?", next: { text: "Ja, det finns gratis parkering vid entrén.", chips: [map] } },
-          { label: "Kan jag äta lunch där?", next: { text: "Ja, det finns en restaurang i huset. Lunchen ingår första dagen." } },
-        ],
-      },
-    },
-    { label: "Allt klart", next: { text: "Vi ses på måndag kl. 9.00!" } },
-  ],
+/* Nercia: a real campaign (December 2026). A customer story as a card, with suggestions to get a
+   similar set-up, see similar courses, be contacted or unsubscribe. The texts are Nercia's, except
+   the replies to "Kontakta mig" and "Avregistrera", which the screenshots did not show. */
+const nerciaUnsubscribe: Choice = { label: "Avregistrera", next: { text: "Du är avregistrerad och får inga fler meddelanden från Nercia." } };
+const nerciaFollowUp: Choice[] = [
+  { label: "Vill ha liknande upplägg", next: { text: "Vad roligt! Vi hör av oss inom en arbetsdag och berättar hur ett liknande upplägg kan se ut hos er." } },
+  { label: "Kontakta mig", next: { text: "Tack! Vi hör av oss inom en arbetsdag." } },
+  nerciaUnsubscribe,
+];
+const similarCourses: Step = {
+  card: {
+    title: "SAM för chefer och ledare",
+    body: "En dag om arbetsmiljölagen och hur du bygger upp och följer upp ett systematiskt arbetsmiljöarbete.",
+    actions: [{ label: "Läs mer", icon: "open", opens: "nercia.se" }],
+  },
+  chips: nerciaFollowUp,
 };
 
 /* Bilia: an invitation with a photo, sign-up, and a test drive. */
@@ -153,15 +148,16 @@ export const scenarios: Scenario[] = [
   },
   {
     customer: "Nercia",
-    title: "Välkomstbesked inför kursstart",
-    copy: "Tid och plats, en knapp för att tacka ja, och det deltagaren behöver inför första dagen som kort att svepa mellan.",
+    title: "Kundcase med liknande kurser",
+    copy: "Ett kundcase som kort, och knappar för att få ett liknande upplägg, se liknande kurser eller bli kontaktad. Den som inte vill ha fler meddelanden avregistrerar sig direkt i tråden.",
     photo: { src: courseUrl, small: courseUrlSmall, alt: "Nercias namn tryckt i blått på strukturerat papper", position: "50% 50%", messageAt: "right" },
     start: {
       card: {
-        title: "Välkommen till kursen!",
-        body: "Vi börjar måndag kl. 9.00. Välkomstfika från 8.30.",
-        actions: [{ label: "Jag kommer", next: courseInfo }, map],
+        title: "En tryggare arbetsplats börjar med människorna",
+        body: "Hej Anna! Euromaint utbildar hela organisationen i arbetsmiljö och bemötande.",
+        actions: [{ label: "Läs caset", icon: "open", opens: "nercia.se" }],
       },
+      chips: [nerciaFollowUp[0]!, { label: "Se liknande kurser", next: similarCourses }, ...nerciaFollowUp.slice(1)],
     },
   },
   {

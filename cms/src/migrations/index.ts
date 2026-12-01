@@ -69,6 +69,7 @@ import * as migration_20261128_210000_iphone_android_figures from './20261128_21
 import * as migration_20261128_220000_legal_lists_b2b from './20261128_220000_legal_lists_b2b';
 import * as migration_20261128_230000_platform_sources from './20261128_230000_platform_sources';
 import * as migration_20261129_100000_dotgo_figures from './20261129_100000_dotgo_figures';
+import * as migration_20261201_100000_ios_screenshots from './20261201_100000_ios_screenshots';
 
 export const migrations = [
   {
@@ -427,5 +428,10 @@ export const migrations = [
     up: migration_20261129_100000_dotgo_figures.up,
     down: migration_20261129_100000_dotgo_figures.down,
     name: '20261129_100000_dotgo_figures',
+  },
+  {
+    up: migration_20261201_100000_ios_screenshots.up,
+    down: migration_20261201_100000_ios_screenshots.down,
+    name: '20261201_100000_ios_screenshots',
   },
 ];
