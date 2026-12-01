@@ -154,7 +154,7 @@ export const scenarios: Scenario[] = [
     start: {
       card: {
         title: "En tryggare arbetsplats börjar med människorna",
-        body: "Hej Anna! Euromaint utbildar hela organisationen i arbetsmiljö och bemötande.",
+        body: "Hej Anna! Se hur ett företag utbildade hela organisationen i arbetsmiljö och bemötande.",
         actions: [{ label: "Läs caset", icon: "open", opens: "nercia.se" }],
       },
       chips: [nerciaFollowUp[0]!, { label: "Se liknande kurser", next: similarCourses }, ...nerciaFollowUp.slice(1)],
