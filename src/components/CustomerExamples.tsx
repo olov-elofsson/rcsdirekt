@@ -86,6 +86,7 @@ function CardView({
 }) {
   return (
     <div className={cn("card", narrow && "narrow")} style={{ flex: "none" }}>
+      {card.image ? <img src={card.image.src} alt={card.image.alt} loading="lazy" /> : null}
       <div className="ct">{card.title}</div>
       <div className="cb">{card.body}</div>
       <div className={cn("cbtns", active && "invite")}>

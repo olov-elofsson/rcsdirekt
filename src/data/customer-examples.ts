@@ -1,7 +1,7 @@
 // Illustrative RCS conversations for our customer cases, laid over the cases' photos on the start
 // page. They are possible set-ups, not measured customer results, and the section labels each one
 // "Exempel för …". Keep them in line with the case descriptions in the CMS. The messages have no
-// pictures of their own; the case photo they sit on carries the image.
+// pictures of their own, except Nercia's real campaign, whose cards carry the images it was sent with.
 import workshopUrl from "@/assets/foto-verkstad.webp";
 import workshopUrlSmall from "@/assets/foto-verkstad-800.webp";
 import courseUrl from "@/assets/foto-utbildning.webp";
@@ -12,6 +12,8 @@ import bowlingUrl from "@/assets/foto-bowling.webp";
 import bowlingUrlSmall from "@/assets/foto-bowling-800.webp";
 import restaurantUrl from "@/assets/foto-restaurang.webp";
 import restaurantUrlSmall from "@/assets/foto-restaurang-800.webp";
+import nerciaCaseUrl from "@/assets/nercia-case.webp";
+import nerciaSamUrl from "@/assets/nercia-sam.webp";
 
 /** The photo a case's conversation is laid over. */
 /** `messageAt` moves the conversation off the people in the photo: "right" for a subject on the left, "center" for people on both sides. */
@@ -24,7 +26,8 @@ export type Picture = { src: string; /** An 800 px wide copy for phones and narr
  */
 export type Choice = { label: string; icon?: string; opens?: string; next?: Step };
 
-export type Card = { title: string; body: string; actions: Choice[] };
+/** `image`: a picture at the top of the card, as in a real send; most examples leave it out. */
+export type Card = { title: string; body: string; image?: { src: string; alt: string }; actions: Choice[] };
 
 /** One message from the business: a photo, text, a rich card or a carousel, with suggestions under it. */
 export type Step = { text?: string; card?: Card; carousel?: Card[]; chips?: Choice[] };
@@ -106,6 +109,7 @@ const nerciaFollowUp: Choice[] = [
 const similarCourses: Step = {
   card: {
     title: "SAM för chefer och ledare",
+    image: { src: nerciaSamUrl, alt: "En man i grå pikétröja i en verkstad med maskiner" },
     body: "En dag om arbetsmiljölagen och hur du bygger upp och följer upp ett systematiskt arbetsmiljöarbete.",
     actions: [{ label: "Läs mer", icon: "open", opens: "nercia.se" }],
   },
@@ -154,6 +158,7 @@ export const scenarios: Scenario[] = [
     start: {
       card: {
         title: "En tryggare arbetsplats börjar med människorna",
+        image: { src: nerciaCaseUrl, alt: "En leende kvinna lutar sig mot ett trappräcke i ett kontor" },
         body: "Hej Anna! Se hur ett företag utbildade hela organisationen i arbetsmiljö och bemötande.",
         actions: [{ label: "Läs caset", icon: "open", opens: "nercia.se" }],
       },
