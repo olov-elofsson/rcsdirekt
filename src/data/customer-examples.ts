@@ -14,6 +14,8 @@ import restaurantUrl from "@/assets/foto-restaurang.webp";
 import restaurantUrlSmall from "@/assets/foto-restaurang-800.webp";
 import nerciaCaseUrl from "@/assets/nercia-case.webp";
 import nerciaSamUrl from "@/assets/nercia-sam.webp";
+import nerciaBamUrl from "@/assets/nercia-bam.webp";
+import nerciaLawUrl from "@/assets/nercia-arbetsratt.webp";
 
 /** The photo a case's conversation is laid over. */
 /** `messageAt` moves the conversation off the people in the photo: "right" for a subject on the left, "center" for people on both sides. */
@@ -108,13 +110,30 @@ const nerciaFollowUp: Choice[] = [
   { label: "Kontakta mig", next: { text: "Tack! Vi hör av oss inom en arbetsdag." } },
   nerciaUnsubscribe,
 ];
+// Step two is a carousel of courses, as in the send. SAM was in it; BAM and labour law are
+// Nercia's other courses in the same category on nercia.se, with their pictures and texts.
+const courseLink = { label: "Läs mer", icon: "open", opens: "nercia.se" } as const;
 const similarCourses: Step = {
-  card: {
-    title: "SAM för chefer och ledare",
-    image: { src: nerciaSamUrl, alt: "En man i grå pikétröja i en verkstad med maskiner" },
-    body: "En dag om arbetsmiljölagen och hur du bygger upp och följer upp ett systematiskt arbetsmiljöarbete.",
-    actions: [{ label: "Läs mer", icon: "open", opens: "nercia.se" }],
-  },
+  carousel: [
+    {
+      title: "Bättre arbetsmiljö (BAM)",
+      body: "Förebygg olyckor och ohälsa med ett systematiskt arbetsmiljöarbete.",
+      image: { src: nerciaBamUrl, alt: "En man och en kvinna samtalar i en ljus industrilokal" },
+      actions: [{ ...courseLink }],
+    },
+    {
+      title: "Arbetsrätt med förhandlingsteknik",
+      body: "Hantera frågor inom arbetsrätt och förstå arbetsgivarrollen.",
+      image: { src: nerciaLawUrl, alt: "Två personer går igenom ett avtal vid ett bord" },
+      actions: [{ ...courseLink }],
+    },
+    {
+      title: "SAM för chefer och ledare",
+      body: "En dag om arbetsmiljölagen och systematiskt arbetsmiljöarbete.",
+      image: { src: nerciaSamUrl, alt: "En man i grå pikétröja i en verkstad med maskiner" },
+      actions: [{ ...courseLink }],
+    },
+  ],
   chips: nerciaFollowUp,
 };
 
