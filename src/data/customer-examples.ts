@@ -39,6 +39,8 @@ export type Scenario = {
   copy: string;
   photo: Picture & { alt: string };
   start: Step;
+  /** Labels the demo taps in turn when the case comes into view; without it, the first reply. */
+  demo?: string[];
 };
 
 const calendar: Choice = { label: "Lägg i kalendern", icon: "event", opens: "kalendern" };
@@ -137,6 +139,22 @@ const signedUp: Step = {
 
 export const scenarios: Scenario[] = [
   {
+    customer: "Nercia",
+    title: "Kundcase med liknande kurser",
+    copy: "Ett kundcase som kort, och knappar för att få ett liknande upplägg, se liknande kurser eller bli kontaktad. Den som inte vill ha fler meddelanden avregistrerar sig direkt i tråden.",
+    photo: { src: courseUrl, small: courseUrlSmall, alt: "Nercias namn tryckt i blått på strukturerat papper", position: "50% 50%", messageAt: "right" },
+    demo: ["Se liknande kurser", "Vill ha liknande upplägg"],
+    start: {
+      card: {
+        title: "En tryggare arbetsplats börjar med människorna",
+        image: { src: nerciaCaseUrl, alt: "En leende kvinna lutar sig mot ett trappräcke i ett kontor" },
+        body: "Hej Anna! Se hur ett företag utbildade hela organisationen i arbetsmiljö och bemötande.",
+        actions: [{ label: "Läs caset", icon: "open", opens: "nercia.se" }],
+      },
+      chips: [nerciaFollowUp[0]!, { label: "Se liknande kurser", next: similarCourses }, ...nerciaFollowUp.slice(1)],
+    },
+  },
+  {
     customer: "Maptun",
     title: "Tjänster att svepa mellan",
     copy: "En karusell med en knapp per tjänst. Tiden bokas i samma konversation, med vägbeskrivning och påminnelse.",
@@ -148,21 +166,6 @@ export const scenarios: Scenario[] = [
         { title: "Effektmätning", body: "Se kraften på vår bänk.", actions: [bookWorkshop, { label: "Läs mer", icon: "open", opens: "maptun.se" }] },
         { title: "Felsökning", body: "Vi läser av bilens fel.", actions: [bookWorkshop, { label: "Läs mer", icon: "open", opens: "maptun.se" }] },
       ],
-    },
-  },
-  {
-    customer: "Nercia",
-    title: "Kundcase med liknande kurser",
-    copy: "Ett kundcase som kort, och knappar för att få ett liknande upplägg, se liknande kurser eller bli kontaktad. Den som inte vill ha fler meddelanden avregistrerar sig direkt i tråden.",
-    photo: { src: courseUrl, small: courseUrlSmall, alt: "Nercias namn tryckt i blått på strukturerat papper", position: "50% 50%", messageAt: "right" },
-    start: {
-      card: {
-        title: "En tryggare arbetsplats börjar med människorna",
-        image: { src: nerciaCaseUrl, alt: "En leende kvinna lutar sig mot ett trappräcke i ett kontor" },
-        body: "Hej Anna! Se hur ett företag utbildade hela organisationen i arbetsmiljö och bemötande.",
-        actions: [{ label: "Läs caset", icon: "open", opens: "nercia.se" }],
-      },
-      chips: [nerciaFollowUp[0]!, { label: "Se liknande kurser", next: similarCourses }, ...nerciaFollowUp.slice(1)],
     },
   },
   {

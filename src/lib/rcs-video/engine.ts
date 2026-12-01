@@ -120,7 +120,7 @@ export const RCSV_CSS = `
   .rcsv .photo{display:block;width:240px;border-radius:20px}
   .rcsv.snippet .photo{box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px -12px rgba(0,0,0,.35)}
   .rcsv.snippet .card .cbtns .cbtn{background:var(--surf)}
-  .rcsv.snippet .chips{padding:0;margin:8px 0 0}
+  .rcsv.snippet .chips{padding:6px 0;margin:2px 0 -6px;overflow-x:auto;scrollbar-width:none}
   .rcsv.snippet .chip{background:rgba(255,255,255,.94)}
   .rcsv.snippet .outrow{padding:0}
   .rcsv.snippet .outrow .bubble{background:var(--out)}

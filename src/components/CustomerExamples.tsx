@@ -143,6 +143,12 @@ function ConversationView({
         behavior: reducedMotion() ? "auto" : "smooth",
       });
   }, [entries.length, typing]);
+  // Bring the button the demo is about to press into view in its sideways-scrolling row.
+  useEffect(() => {
+    const button = scroller.current?.querySelector<HTMLElement>(".tap-hint");
+    const row = button?.parentElement;
+    if (button && row && row.scrollWidth > row.clientWidth) row.scrollTo({ left: button.offsetLeft - row.offsetLeft - 8, behavior: "smooth" });
+  }, [hint]);
 
   return (
     <div
@@ -327,6 +333,9 @@ function CaseRow({ scenario, onSwipe }: { scenario: Scenario; onSwipe: (step: 1 
   const features = featuresOf(scenario.start);
   const [hint, setHint] = useState<Choice | undefined>(undefined);
   const touched = useRef(false);
+  // The demo's timers fire after later renders, so they press through the latest conversation.
+  const latest = useRef(conversation);
+  latest.current = conversation;
   const box = useRef<HTMLElement>(null);
   const swipeFrom = useRef<{ x: number; y: number } | null>(null);
 
@@ -337,7 +346,7 @@ function CaseRow({ scenario, onSwipe }: { scenario: Scenario; onSwipe: (step: 1 
     conversation.choose(choice);
   };
 
-  // When the case comes into view: ring the first reply, then press it, once.
+  // When the case comes into view: mark each button in the case's demo, then press it, once.
   useEffect(() => {
     const element = box.current;
     if (!element || reducedMotion()) return;
@@ -345,14 +354,23 @@ function CaseRow({ scenario, onSwipe }: { scenario: Scenario; onSwipe: (step: 1 
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
       observer.disconnect();
-      const first = choicesIn(scenario.start).find((choice) => choice.next) ?? choicesIn(scenario.start)[0];
-      if (!first) return;
-      timers.push(window.setTimeout(() => !touched.current && setHint(first), 1200));
-      timers.push(window.setTimeout(() => {
-        if (touched.current) return;
-        setHint(undefined);
-        conversation.choose(first);
-      }, 2900));
+      let step = scenario.start;
+      let at = 1200;
+      const labels = scenario.demo ?? [(choicesIn(step).find((choice) => choice.next) ?? choicesIn(step)[0])?.label];
+      for (const label of labels) {
+        const choice = choicesIn(step).find((item) => item.label === label);
+        if (!choice) break;
+        timers.push(window.setTimeout(() => !touched.current && setHint(choice), at));
+        timers.push(window.setTimeout(() => {
+          if (touched.current) return;
+          setHint(undefined);
+          latest.current.choose(choice);
+        }, at + 1700));
+        if (!choice.next) break;
+        // Time to read the answer before the next tap.
+        at += 1700 + typingTime(choice.next) + 2200;
+        step = choice.next;
+      }
     }, { threshold: 0.5 });
     observer.observe(element);
     return () => {

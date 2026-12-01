@@ -237,6 +237,15 @@
   0% { box-shadow: 0 0 0 0 rgb(47 123 255 / 0.55); }
   100% { box-shadow: 0 0 0 10px rgb(47 123 255 / 0); }
 }
+/* A fingertip lands on the button just before the demo presses it, so the viewer sees what is tapped. */
+.rcsv .tap-hint::after { content: ""; position: absolute; right: 14px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: rgb(21 17 95 / 0.32); box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); pointer-events: none; animation: tap-touch 1.7s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes tap-touch {
+  0% { opacity: 0; transform: translate(10px, 12px) scale(1.15); }
+  45% { opacity: 1; transform: translate(0, 0) scale(1); }
+  70% { transform: scale(0.82); }
+  100% { opacity: 1; transform: scale(0.9); }
+}
 @media (prefers-reduced-motion: reduce) {
   .rcsv .tap-hint { animation: none; box-shadow: 0 0 0 2px rgb(47 123 255); }
+  .rcsv .tap-hint::after { animation: none; }
 }
