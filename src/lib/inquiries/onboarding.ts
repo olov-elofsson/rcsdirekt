@@ -4,7 +4,8 @@
 import { z } from "zod";
 
 export const ONBOARDING_LIMITS = { files: 8, fileBytes: 20 * 1024 * 1024, totalBytes: 28 * 1024 * 1024 };
-export const ONBOARDING_FILE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "video/mp4", "video/quicktime"];
+// PDF for briefs and drafts; never spreadsheets or text files, so no recipient lists come this way.
+export const ONBOARDING_FILE_TYPES = ["image/png", "image/jpeg", "image/webp", "image/gif", "video/mp4", "video/quicktime", "application/pdf"];
 export const LOGO_SIZE = { width: 224, height: 224 };
 export const BANNER_SIZE = { width: 1440, height: 448 };
 
@@ -13,6 +14,8 @@ export const FALLBACKS = ["SMS i stället", "Inget"] as const;
 export const MEASURES = ["Klick", "Köp", "Bokningar"] as const;
 
 export type Answers = {
+  fillerName: string;
+  fillerEmail: string;
   company: string;
   senderName: string;
   description: string;
@@ -41,9 +44,15 @@ export type Answers = {
   invoiceTo: string;
   invoiceRef: string;
   logins: string;
+  /** Free text per block, for what the customer is unsure of or wants to add. */
+  notesAgent: string;
+  notesLists: string;
+  notesCampaign: string;
+  notesAgreement: string;
 };
 
 export const emptyAnswers = (): Answers => ({
+  fillerName: "", fillerEmail: "", notesAgent: "", notesLists: "", notesCampaign: "", notesAgreement: "",
   company: "", senderName: "", description: "", color: "#15115F", website: "", phone: "", email: "",
   privacyUrl: "", termsUrl: "", approverName: "", approverEmail: "", testNumbers: ["", "", "", "", ""],
   recipients: "", consent: false, numbersFrom: "", goal: "", offer: "", buttonUrl: "", sendAt: "",
@@ -83,8 +92,11 @@ export function missing(answers: Answers, files: { logo: boolean; banner: boolea
   const empty = (value: string) => !value.trim();
   const list = (pairs: [boolean, string][]) => pairs.filter(([isMissing]) => isMissing).map(([, label]) => label);
   return {
-    Agent: list([
+    "Om er": list([
       [empty(answers.company), "Företagsnamn"],
+      [!/\S+@\S+\.\S+/.test(answers.fillerEmail), "Er e-post"],
+    ]),
+    Agent: list([
       [empty(answers.senderName), "Avsändarnamn"],
       [empty(answers.description), "Beskrivning"],
       [!files.logo, "Logotyp"],
@@ -125,8 +137,11 @@ export function answersToMessage(answers: Answers, files: FileNote[]): string {
     return `${label}: ${text || "–"}`;
   };
   return [
-    "AGENT",
+    "OM ER",
     line("Företagsnamn", answers.company),
+    line("Ifyllt av", `${answers.fillerName} ${answers.fillerEmail}`),
+    "",
+    "AGENT",
     line("Avsändarnamn", answers.senderName),
     line("Beskrivning", answers.description),
     line("Profilfärg", answers.color),
@@ -137,11 +152,13 @@ export function answersToMessage(answers: Answers, files: FileNote[]): string {
     line("Villkor", answers.termsUrl),
     line("Godkänner", `${answers.approverName} ${answers.approverEmail}`),
     line("Testnummer", answers.testNumbers),
+    line("Övrigt", answers.notesAgent),
     "",
     "LISTOR",
     line("Antal mottagare", answers.recipients),
     line("Mottagarna har sagt ja", answers.consent),
     line("Numren kommer från", answers.numbersFrom),
+    line("Övrigt", answers.notesLists),
     "",
     "KAMPANJ",
     line("Mål", answers.goal),
@@ -152,12 +169,14 @@ export function answersToMessage(answers: Answers, files: FileNote[]): string {
     line("Svarar på svar", answers.replyTo),
     line("Mäta", answers.measure),
     line("Godkänner utskicket", `${answers.campaignApproverName} ${answers.campaignApproverEmail}`),
+    line("Övrigt", answers.notesCampaign),
     "",
     "PRIS OCH AVTAL",
     line("Organisationsnummer", answers.orgNumber),
     line("Faktura till", answers.invoiceTo),
     line("Fakturareferens", answers.invoiceRef),
     line("Inloggningar", answers.logins.split("\n").map((row) => row.trim()).filter(Boolean).join("; ")),
+    line("Övrigt", answers.notesAgreement),
     "",
     "FILER",
     ...(files.length ? files.map((file) => `${file.purpose}: ${file.name}`) : ["–"]),

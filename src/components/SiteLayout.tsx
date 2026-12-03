@@ -324,7 +324,7 @@ function MobileSignupBar() {
       window.removeEventListener("resize", update);
     };
   }, [pathname]);
-  if (["/skapa-konto", "/kontakt"].includes(pathname)) return null;
+  if (["/skapa-konto", "/kontakt", "/uppstart"].includes(pathname)) return null;
   return (
     <div
       className={cn(

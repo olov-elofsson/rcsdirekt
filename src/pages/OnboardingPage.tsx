@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, ArrowLeft, ArrowRight, Check, Upload, X } from "lucide-react";
+import { AlertTriangle, Check, Upload, X } from "lucide-react";
 
 import { NumberDrop } from "@/components/NumberDrop";
 import { PageHeading } from "@/components/PageHeading";
@@ -18,22 +18,30 @@ import {
 } from "@/lib/inquiries/onboarding";
 import { cn } from "@/lib/utils";
 
-// The start-up guide at /uppstart: one step per screen, the answers kept in this browser until
-// they are sent, and everything delivered to the CMS like the sign-up form. Recipient lists are
+// The start-up guide at /uppstart: the blocks one after the other, with free text for what the
+// customer is unsure of, the answers kept in this browser until they are sent, and everything delivered to the CMS like the sign-up form. Recipient lists are
 // not uploaded here: phone numbers are personal data and are read into the portal after login.
 
-const STEPS = ["Agent", "Listor", "Kampanj", "Pris och avtal", "Klart"] as const;
+// Block anchors and titles; the summary lists what is missing under the same names (missing()).
+const BLOCKS = [
+  ["om-er", "Om er"],
+  ["agent", "Agent"],
+  ["listor", "Listor"],
+  ["kampanj", "Kampanj"],
+  ["avtal", "Pris och avtal"],
+  ["skicka", "Skicka"],
+] as const;
 const STORAGE_KEY = "rcsdirekt-uppstart";
 
 type Picked = { file: File; url: string; width?: number; height?: number };
 type Files = { logo: Picked | null; banner: Picked | null; media: Picked[] };
 
-const loadSaved = (): { answers: Answers; step: number; fileNames: string[] } | null => {
+const loadSaved = (): { answers: Answers; fileNames: string[] } | null => {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
-    const saved = JSON.parse(raw) as { answers?: Partial<Answers>; step?: number; fileNames?: string[] };
-    return { answers: { ...emptyAnswers(), ...saved.answers }, step: Math.min(Math.max(saved.step ?? 0, 0), STEPS.length - 1), fileNames: saved.fileNames ?? [] };
+    const saved = JSON.parse(raw) as { answers?: Partial<Answers>; fileNames?: string[] };
+    return { answers: { ...emptyAnswers(), ...saved.answers }, fileNames: saved.fileNames ?? [] };
   } catch {
     return null;
   }
@@ -118,11 +126,9 @@ function FilePicker({ id, label, accept, multiple, onFiles, hint }: { id: string
 
 export function OnboardingPage() {
   const [answers, setAnswers] = useState<Answers>(emptyAnswers);
-  const [step, setStep] = useState(0);
   const [files, setFiles] = useState<Files>({ logo: null, banner: null, media: [] });
   const [forgotten, setForgotten] = useState<string[]>([]);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed" | "files">("idle");
-  const heading = useRef<HTMLHeadingElement>(null);
   const restored = useRef(false);
 
   // Answers from an earlier visit on this device. Files cannot be kept, so their names are shown instead.
@@ -130,7 +136,6 @@ export function OnboardingPage() {
     const saved = loadSaved();
     if (saved) {
       setAnswers(saved.answers);
-      setStep(saved.step);
       setForgotten(saved.fileNames);
     }
     restored.current = true;
@@ -139,11 +144,11 @@ export function OnboardingPage() {
     if (!restored.current || status === "sent") return;
     const fileNames = [files.logo, files.banner, ...files.media].filter(Boolean).map((item) => item!.file.name);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step, fileNames: fileNames.length ? fileNames : forgotten }));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, fileNames: fileNames.length ? fileNames : forgotten }));
     } catch {
       // Private mode or full storage: the guide still works, it just is not remembered.
     }
-  }, [answers, step, files, forgotten, status]);
+  }, [answers, files, forgotten, status]);
 
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) => setAnswers((current) => ({ ...current, [key]: value }));
   const text = (key: keyof Answers & string, label: string, props: React.ComponentProps<typeof Input> = {}, hint?: ReactNode) => (
@@ -151,14 +156,18 @@ export function OnboardingPage() {
       <Input id={`u-${key}`} className={inputClass} value={answers[key] as string} onChange={(event) => set(key, event.target.value as never)} {...props} />
     </Field>
   );
-  const go = (next: number) => {
-    setStep(Math.min(Math.max(next, 0), STEPS.length - 1));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    window.setTimeout(() => heading.current?.focus({ preventScroll: true }), 50);
-  };
+  // A free-text box at the end of each block, for what the customer is unsure of.
+  const notes = (key: "notesAgent" | "notesLists" | "notesCampaign" | "notesAgreement") => (
+    <div className="mt-6">
+      <Field id={`u-${key}`} label="Osäkra på något, eller vill ni lägga till något?" hint="Skriv fritt. Det ni inte vet än tar vi tillsammans.">
+        <Textarea id={`u-${key}`} rows={3} className="rounded-3xl bg-background px-5 py-3" value={answers[key]} onChange={(event) => set(key, event.target.value)} />
+      </Field>
+    </div>
+  );
 
   const gaps = missing(answers, { logo: Boolean(files.logo), banner: Boolean(files.banner) });
-  const canSend = Boolean(answers.company.trim() && answers.approverName.trim() && /\S+@\S+\.\S+/.test(answers.approverEmail));
+  // Only what we need to answer: who you are and where to reply. Everything else can come later.
+  const canSend = Boolean(answers.company.trim() && /\S+@\S+\.\S+/.test(answers.fillerEmail));
   const allFiles: [string, Picked][] = [
     ...(files.logo ? [["Logotyp", files.logo] as [string, Picked]] : []),
     ...(files.banner ? [["Banner", files.banner] as [string, Picked]] : []),
@@ -172,8 +181,8 @@ export function OnboardingPage() {
     setStatus("sending");
     const form = new FormData();
     form.append("company", answers.company.trim());
-    form.append("name", answers.approverName.trim());
-    form.append("email", answers.approverEmail.trim());
+    form.append("name", answers.fillerName.trim() || answers.company.trim());
+    form.append("email", answers.fillerEmail.trim());
     form.append("phone", "");
     form.append("message", answersToMessage(answers, allFiles.map(([purpose, item]) => ({ purpose, name: item.file.name }))));
     for (const [purpose, item] of allFiles) {
@@ -231,39 +240,32 @@ export function OnboardingPage() {
 
   return (
     <Shell>
-      <nav aria-label="Steg i guiden" className="mx-auto max-w-4xl">
+      <nav aria-label="Delar i guiden" className="mx-auto max-w-4xl">
         <ol className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:justify-between sm:px-0">
-          {STEPS.map((label, index) => (
-            <li key={label} className="shrink-0">
-              <button
-                type="button"
-                onClick={() => go(index)}
-                aria-current={index === step ? "step" : undefined}
-                className={cn(
-                  "flex h-11 items-center gap-2 rounded-full pl-1.5 pr-4 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  index === step ? "bg-primary-soft text-foreground" : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <NumberDrop n={index + 1} className={cn("size-8 text-sm", index !== step && "opacity-60")} />
+          {BLOCKS.map(([id, label], index) => (
+            <li key={id} className="shrink-0">
+              <a href={`#${id}`} className="flex h-11 items-center gap-2 rounded-full pl-1.5 pr-4 text-sm font-semibold text-muted-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <NumberDrop n={index + 1} className="size-8 text-sm" />
                 {label}
-              </button>
+              </a>
             </li>
           ))}
         </ol>
       </nav>
 
       <div className="mx-auto mt-8 grid max-w-6xl gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-        <section aria-labelledby="steg-rubrik" className="min-w-0 rounded-2xl border border-border bg-card p-5 sm:p-8">
-          <p className="text-xs font-bold tracking-[0.08em] text-muted-foreground uppercase">Steg {step + 1} av {STEPS.length}</p>
-          <h2 id="steg-rubrik" ref={heading} tabIndex={-1} className="mt-2 text-2xl font-extrabold outline-none sm:text-3xl">
-            {["Agent", "Mottagarlista", "Första kampanjen", "Pris och avtal", "Klart att skicka"][step]}
-          </h2>
+        <div className="min-w-0 space-y-6">
+          <Block id="om-er" n={1} title="Om er" intro="Det enda vi behöver för att kunna svara. Resten fyller ni i det ni vet, och skickar när ni vill.">
+            <div className="grid gap-5 sm:grid-cols-2">
+              {text("company", "Företagsnamn", { autoComplete: "organization", required: true })}
+              {text("fillerName", "Ert namn", { autoComplete: "name" })}
+              <div className="sm:col-span-2">{text("fillerEmail", "Er e-post", { type: "email", autoComplete: "email", required: true }, "Hit svarar vi.")}</div>
+            </div>
+          </Block>
 
-          {step === 0 ? (
-            <>
-              <p className="mt-3 text-pretty text-muted-foreground">Agenten är er verifierade avsändare. Godkännandet tar 1 till 3 arbetsdagar.</p>
-              <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                {text("company", "Företagsnamn (obligatoriskt)", { autoComplete: "organization", required: true })}
+          <Block id="agent" n={2} title="Agent" intro="Agenten är er verifierade avsändare. Godkännandet tar 1 till 3 arbetsdagar.">
+
+              <div className="grid gap-5 sm:grid-cols-2">
                 {text("senderName", "Avsändarnamn", {}, "Det namn kunderna ser i telefonen.")}
                 <div className="sm:col-span-2">
                   <Field id="u-description" label="Kort beskrivning" hint="En mening om vad ni gör. Den står i er profil.">
@@ -333,14 +335,13 @@ export function OnboardingPage() {
                   ))}
                 </div>
               </fieldset>
+              {notes("notesAgent")}
               <ReadMore links={[["/blogg/verifierad-avsandare", "Vad betyder verifierad avsändare?"]]} />
-            </>
-          ) : null}
+                      </Block>
 
-          {step === 1 ? (
-            <>
-              <p className="mt-3 text-pretty text-muted-foreground">Vi behöver veta om er mottagarlista. Själva listan läser ni in i portalen när kontot är klart.</p>
-              <div className="mt-7 grid gap-5">
+          <Block id="listor" n={3} title="Mottagarlista" intro="Vi behöver veta om er mottagarlista. Själva listan läser ni in i portalen när kontot är klart.">
+
+              <div className="grid gap-5">
                 {text("recipients", "Ungefär hur många mottagare?", { inputMode: "numeric" })}
                 <label htmlFor="u-consent" className="flex items-start gap-3 rounded-2xl bg-muted p-4 text-sm leading-relaxed">
                   <Checkbox id="u-consent" checked={answers.consent} onCheckedChange={(value) => set("consent", value === true)} className="mt-0.5" />
@@ -348,14 +349,13 @@ export function OnboardingPage() {
                 </label>
                 {text("numbersFrom", "Var kommer numren ifrån?", { placeholder: "Till exempel kundklubben eller bokningar på webben" })}
               </div>
+              {notes("notesLists")}
               <ReadMore links={[["/blogg/mottagarlista-rcs", "Hur ska mottagarlistan se ut?"], ["/blogg/samtycke-och-avregistrering-rcs", "Samtycke och avregistrering"]]} />
-            </>
-          ) : null}
+                      </Block>
 
-          {step === 2 ? (
-            <>
-              <p className="mt-3 text-pretty text-muted-foreground">Ett mål och en knapp. Vi bygger utkastet och testar på era nummer innan något skickas.</p>
-              <div className="mt-7 grid gap-6">
+          <Block id="kampanj" n={4} title="Första kampanjen" intro="Ett mål och en knapp. Vi bygger utkastet och testar på era nummer innan något skickas.">
+
+              <div className="grid gap-6">
                 <Choices legend="Mål" options={GOALS} value={answers.goal} onChange={(value) => set("goal", value)} />
                 <Field id="u-offer" label="Erbjudande">
                   <Textarea id="u-offer" rows={3} className="rounded-3xl bg-background px-5 py-3" value={answers.offer} onChange={(event) => set("offer", event.target.value)} />
@@ -367,10 +367,10 @@ export function OnboardingPage() {
                 <div className="space-y-3">
                   <FilePicker
                     id="u-media"
-                    label="Bilder eller film"
-                    accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime"
+                    label="Bilder, film eller annat underlag"
+                    accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/quicktime,application/pdf"
                     multiple
-                    hint="JPEG, PNG, GIF eller MP4, högst 20 MB per fil. Större filer skickar ni till oss efteråt."
+                    hint="Bilder, film eller PDF, till exempel ett utkast eller en brief. Högst 20 MB per fil. Större filer skickar ni till oss efteråt."
                     onFiles={async (chosen) => {
                       const picked = await Promise.all(chosen.filter((file) => ONBOARDING_FILE_TYPES.includes(file.type)).map(pick));
                       setFiles((current) => ({ ...current, media: [...current.media, ...picked].slice(0, ONBOARDING_LIMITS.files - 2) }));
@@ -416,13 +416,12 @@ export function OnboardingPage() {
                   </div>
                 </fieldset>
               </div>
+              {notes("notesCampaign")}
               <ReadMore links={[["/blogg/rcs-format-bilder-knappar", "Mått för bilder och knappar"], ["/blogg/mottagare-utan-rcs", "Mottagare utan RCS"], ["/blogg/mata-rcs-utskick", "Vad kan man mäta?"]]} />
-            </>
-          ) : null}
+                      </Block>
 
-          {step === 3 ? (
-            <>
-              <p className="mt-3 text-pretty text-muted-foreground">Ni betalar per skickat meddelande. Det finns inga månadsavgifter, startavgifter eller bindningstider.</p>
+          <Block id="avtal" n={5} title="Pris och avtal" intro="Ni betalar per skickat meddelande. Det finns inga månadsavgifter, startavgifter eller bindningstider.">
+
               <ul className="mt-5 divide-y divide-border rounded-2xl border border-border">
                 {priser.plans.map((plan) => (
                   <li key={plan.slug} className="flex items-baseline justify-between gap-4 px-5 py-3 text-sm">
@@ -432,7 +431,7 @@ export function OnboardingPage() {
                 ))}
               </ul>
               <p className="mt-2 text-xs text-muted-foreground">Exklusive moms. <Link to="/priser" className="font-semibold underline underline-offset-4 hover:text-logo-blue">Alla priser</Link></p>
-              <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-5 sm:grid-cols-2">
                 {text("orgNumber", "Organisationsnummer", { inputMode: "numeric", placeholder: "556677-8899" })}
                 {text("invoiceTo", "Fakturaadress eller e-post för faktura")}
                 {text("invoiceRef", "Fakturareferens")}
@@ -442,60 +441,57 @@ export function OnboardingPage() {
                   </Field>
                 </div>
               </div>
+              {notes("notesAgreement")}
               <ReadMore links={[["/blogg/vad-kostar-rcs", "Vad kostar RCS?"]]} />
-            </>
-          ) : null}
+                      </Block>
 
-          {step === 4 ? (
-            <>
-              <p className="mt-3 text-pretty text-muted-foreground">Här är det ni har fyllt i. Det som saknas kan ni skicka senare, men företagsnamn och kontaktperson behöver vi nu.</p>
-              <ul className="mt-6 space-y-4">
-                {STEPS.slice(0, 4).map((label, index) => {
-                  const key = label === "Kampanj" ? "Kampanj" : label;
-                  const gap = gaps[key] ?? [];
-                  return (
-                    <li key={label} className="rounded-2xl bg-muted p-4">
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="flex items-center gap-2 font-bold">
-                          {gap.length ? <AlertTriangle aria-hidden className="size-4 text-logo-blue" /> : <Check aria-hidden className="size-4 text-logo-blue" />}
-                          {label}
-                        </p>
-                        <button type="button" onClick={() => go(index)} className="min-h-10 text-sm font-semibold underline underline-offset-4 hover:text-logo-blue">Ändra</button>
-                      </div>
+          <Block id="skicka" n={6} title="Skicka" intro="Skicka det ni har. Det som saknas kan ni skicka senare, eller ta med oss när vi hör av oss.">
+            <ul className="space-y-3">
+              {BLOCKS.slice(0, 5).map(([id, label]) => {
+                const gap = gaps[label] ?? [];
+                return (
+                  <li key={id} className="flex items-start justify-between gap-3 rounded-2xl bg-muted p-4">
+                    <div>
+                      <p className="flex items-center gap-2 font-bold">
+                        {gap.length ? <AlertTriangle aria-hidden className="size-4 text-logo-blue" /> : <Check aria-hidden className="size-4 text-logo-blue" />}
+                        {label}
+                      </p>
                       <p className="mt-1 text-sm text-muted-foreground">{gap.length ? `Saknas: ${gap.join(", ")}.` : "Allt är ifyllt."}</p>
-                    </li>
-                  );
-                })}
-              </ul>
-              {forgotten.length && !allFiles.length ? (
-                <p className="mt-4 text-sm"><Warning>Filerna ni valde förra gången ({forgotten.join(", ")}) behöver väljas igen.</Warning></p>
-              ) : null}
-              {tooBig ? <p className="mt-4 text-sm"><Warning>Filerna är större än 28 MB tillsammans. Ta bort någon film och skicka den till oss efteråt.</Warning></p> : null}
-              {status === "failed" ? <p role="alert" className="mt-4 text-sm font-semibold text-destructive">Det gick inte att skicka. Försök igen om en stund eller kontakta oss.</p> : null}
-              {status === "files" ? <p role="alert" className="mt-4 text-sm font-semibold text-destructive">Någon av filerna gick inte att ta emot. Kontrollera format och storlek och försök igen.</p> : null}
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Button size="lg" onClick={send} disabled={!canSend || tooBig || status === "sending"} aria-busy={status === "sending"}>
-                  {status === "sending" ? "Skickar…" : "Skicka"}
-                </Button>
-                {!canSend ? <p className="text-sm text-muted-foreground">Fyll i företagsnamn och kontaktperson i steg 1.</p> : null}
-              </div>
-              <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-                Svaren och filerna hanteras enligt vår <Link to="/integritetspolicy" className="font-semibold underline underline-offset-4">integritetspolicy</Link>. Har ni frågor? Läs <Link to="/vanliga-fragor" className="font-semibold underline underline-offset-4 hover:text-logo-blue">vanliga frågor</Link>.
-              </p>
-            </>
-          ) : null}
-
-          <div className="mt-10 flex items-center justify-between gap-3 border-t border-border pt-6">
-            <Button variant="outline" onClick={() => go(step - 1)} disabled={step === 0}>
-              <ArrowLeft data-icon="start" aria-hidden /> Tillbaka
-            </Button>
-            {step < STEPS.length - 1 ? (
-              <Button onClick={() => go(step + 1)}>
-                Nästa <ArrowRight data-icon="end" aria-hidden />
-              </Button>
+                    </div>
+                    <a href={`#${id}`} className="inline-flex min-h-10 shrink-0 items-center text-sm font-semibold underline underline-offset-4 hover:text-logo-blue">Gå dit</a>
+                  </li>
+                );
+              })}
+            </ul>
+            {forgotten.length && !allFiles.length ? (
+              <p className="mt-4 text-sm"><Warning>Filerna ni valde förra gången ({forgotten.join(", ")}) behöver väljas igen.</Warning></p>
             ) : null}
+            <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
+              Svaren och filerna hanteras enligt vår <Link to="/integritetspolicy" className="font-semibold underline underline-offset-4">integritetspolicy</Link>. Har ni frågor? Läs <Link to="/vanliga-fragor" className="font-semibold underline underline-offset-4 hover:text-logo-blue">vanliga frågor</Link>.
+            </p>
+          </Block>
+
+          {/* Always within reach, so nobody gets stuck: sends what is filled in so far. */}
+          <div className="sticky bottom-4 z-10 rounded-2xl border border-border bg-background/95 p-4 shadow-card backdrop-blur-sm">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <Button
+                size="lg"
+                onClick={() => (canSend ? send() : document.getElementById(answers.company.trim() ? "u-fillerEmail" : "u-company")?.focus())}
+                disabled={tooBig || status === "sending"}
+                aria-busy={status === "sending"}
+              >
+                {status === "sending" ? "Skickar…" : "Skicka det vi har"}
+              </Button>
+              <p className="min-w-0 flex-1 text-sm text-muted-foreground" aria-live="polite">
+                {status === "failed" ? <span className="font-semibold text-destructive">Det gick inte att skicka. Försök igen om en stund eller kontakta oss.</span>
+                  : status === "files" ? <span className="font-semibold text-destructive">Någon av filerna gick inte att ta emot. Kontrollera format och storlek och försök igen.</span>
+                  : tooBig ? <span className="font-semibold text-destructive">Filerna är större än 28 MB tillsammans. Ta bort någon film och skicka den efteråt.</span>
+                  : canSend ? "Ni kan skicka nu och komplettera senare."
+                  : "Fyll i företagsnamn och er e-post först, så kan ni skicka."}
+              </p>
+            </div>
           </div>
-        </section>
+        </div>
 
         {/* How the sender looks while the customer fills it in; the profile opens from the name. */}
         <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Förhandsvisning av avsändaren">
@@ -516,6 +512,20 @@ export function OnboardingPage() {
         </aside>
       </div>
     </Shell>
+  );
+}
+
+/** One part of the guide, with its number in the drop and its anchor for the links at the top. */
+function Block({ id, n, title, intro, children }: { id: string; n: number; title: string; intro: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-rubrik`} className="scroll-mt-28 rounded-2xl border border-border bg-card p-5 sm:p-8">
+      <div className="flex items-center gap-3">
+        <NumberDrop n={n} />
+        <h2 id={`${id}-rubrik`} className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
+      </div>
+      <p className="mt-3 mb-7 text-pretty text-muted-foreground">{intro}</p>
+      {children}
+    </section>
   );
 }
 
@@ -549,7 +559,7 @@ function Shell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <SiteHeader />
       <main id="innehall" tabIndex={-1} className="flex-1 outline-none">
-        <PageHeading title="Kom igång med RCS" description={<p>Fem korta steg. Svaren sparas i den här webbläsaren, så ni kan fortsätta senare.</p>} />
+        <PageHeading title="Kom igång med RCS" description={<p>Fyll i det ni vet och skicka när ni vill. Svaren sparas i den här webbläsaren, så ni kan fortsätta senare.</p>} />
         <div className="px-5 pb-16 sm:pb-24 lg:px-8">{children}</div>
       </main>
       <SiteFooter />

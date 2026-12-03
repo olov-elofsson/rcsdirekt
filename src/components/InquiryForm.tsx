@@ -60,7 +60,7 @@ export function InquiryForm({ mode, defaultMessage, webinar, compact = false }: 
             <Button asChild size="lg">
               <Link to="/uppstart">Fortsätt till uppstartsguiden</Link>
             </Button>
-            <p className="mt-3 text-xs text-muted-foreground">Fem korta steg om avsändaren, mottagarna och det första utskicket.</p>
+            <p className="mt-3 text-xs text-muted-foreground">Avsändaren, mottagarna och det första utskicket. Fyll i det ni vet.</p>
           </div>
         ) : null}
       </div>

@@ -41,7 +41,7 @@ export const createLead: PayloadHandler = async (req) => {
 // POST /api/onboarding: the start-up guide on the website sends its answers here as multipart
 // form data, with the files the customer chose. Same key as /api/leads. The files are saved in
 // the private collection Underlag and linked to an inquiry of the type onboarding.
-const ONBOARDING_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'video/mp4', 'video/quicktime']
+const ONBOARDING_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'video/mp4', 'video/quicktime', 'application/pdf']
 export const ONBOARDING_LIMITS = { files: 8, fileBytes: 20 * 1024 * 1024, totalBytes: 28 * 1024 * 1024 }
 
 export const createOnboarding: PayloadHandler = async (req) => {

@@ -16,15 +16,16 @@ test("gruppadresser känns igen, personliga adresser inte", () => {
 });
 
 test("sammanfattningen listar det som saknas och svaren blir ett meddelande", () => {
-  const answers = { ...emptyAnswers(), company: "Testbolaget AB", consent: true, measure: ["Klick", "Köp"] };
+  const answers = { ...emptyAnswers(), company: "Testbolaget AB", consent: true, measure: ["Klick", "Köp"], notesLists: "Vet inte hur många än." };
   const gaps = missing(answers, { logo: false, banner: true });
   expect(gaps["Agent"]).toContain("Logotyp");
-  expect(gaps["Agent"]).not.toContain("Företagsnamn");
+  expect(gaps["Om er"]).toEqual(["Er e-post"]);
   expect(gaps["Listor"]).not.toContain("Bekräftelse om samtycke");
   const message = answersToMessage(answers, [{ purpose: "Logotyp", name: "logo.png" }]);
   expect(message).toContain("Företagsnamn: Testbolaget AB");
   expect(message).toContain("Mottagarna har sagt ja: Ja");
   expect(message).toContain("Mäta: Klick, Köp");
+  expect(message).toContain("Övrigt: Vet inte hur många än.");
   expect(message).toContain("Logotyp: logo.png");
   expect(onboardingSchema.safeParse({ company: "A", name: "B", email: "b@a.se", phone: "", message }).success).toBe(true);
   expect(onboardingSchema.safeParse({ company: "", name: "B", email: "b@a.se", phone: "", message }).success).toBe(false);

@@ -17,7 +17,7 @@ export const Underlag: CollectionConfig = {
   defaultSort: '-createdAt',
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },
   upload: {
-    mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'video/mp4', 'video/quicktime'],
+    mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'video/mp4', 'video/quicktime', 'application/pdf'],
   },
   fields: [{ name: 'purpose', label: 'Används till', type: 'text', admin: { readOnly: true } }],
 }
