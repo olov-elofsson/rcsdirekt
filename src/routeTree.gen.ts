@@ -16,10 +16,13 @@ import { Route as OmOssRouteImport } from './routes/om-oss'
 import { Route as PriserRouteImport } from './routes/priser'
 import { Route as ReglerRouteImport } from './routes/regler'
 import { Route as SkapaKontoRouteImport } from './routes/skapa-konto'
+import { Route as UppstartRouteImport } from './routes/uppstart'
 import { Route as UtvecklareRouteImport } from './routes/utvecklare'
+import { Route as VanligaFragorRouteImport } from './routes/vanliga-fragor'
 import { Route as VideoGeneratorRouteImport } from './routes/video-generator'
 import { Route as VillkorRouteImport } from './routes/villkor'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
+import { Route as ApiOnboardingRouteImport } from './routes/api/onboarding'
 import { Route as ApiRcsVideoRouteImport } from './routes/api/rcs-video'
 import { Route as BloggIndexRouteImport } from './routes/blogg.index'
 import { Route as BloggSlugRouteImport } from './routes/blogg.$slug'
@@ -61,9 +64,19 @@ const SkapaKontoRoute = SkapaKontoRouteImport.update({
   path: '/skapa-konto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UppstartRoute = UppstartRouteImport.update({
+  id: '/uppstart',
+  path: '/uppstart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UtvecklareRoute = UtvecklareRouteImport.update({
   id: '/utvecklare',
   path: '/utvecklare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VanligaFragorRoute = VanligaFragorRouteImport.update({
+  id: '/vanliga-fragor',
+  path: '/vanliga-fragor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VideoGeneratorRoute = VideoGeneratorRouteImport.update({
@@ -79,6 +92,11 @@ const VillkorRoute = VillkorRouteImport.update({
 const ApiLeadRoute = ApiLeadRouteImport.update({
   id: '/api/lead',
   path: '/api/lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiOnboardingRoute = ApiOnboardingRouteImport.update({
+  id: '/api/onboarding',
+  path: '/api/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiRcsVideoRoute = ApiRcsVideoRouteImport.update({
@@ -115,10 +133,13 @@ export interface FileRoutesByFullPath {
   '/priser': typeof PriserRoute
   '/regler': typeof ReglerRoute
   '/skapa-konto': typeof SkapaKontoRoute
+  '/uppstart': typeof UppstartRoute
   '/utvecklare': typeof UtvecklareRoute
+  '/vanliga-fragor': typeof VanligaFragorRoute
   '/video-generator': typeof VideoGeneratorRoute
   '/villkor': typeof VillkorRoute
   '/api/lead': typeof ApiLeadRoute
+  '/api/onboarding': typeof ApiOnboardingRoute
   '/api/rcs-video': typeof ApiRcsVideoRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -133,10 +154,13 @@ export interface FileRoutesByTo {
   '/priser': typeof PriserRoute
   '/regler': typeof ReglerRoute
   '/skapa-konto': typeof SkapaKontoRoute
+  '/uppstart': typeof UppstartRoute
   '/utvecklare': typeof UtvecklareRoute
+  '/vanliga-fragor': typeof VanligaFragorRoute
   '/video-generator': typeof VideoGeneratorRoute
   '/villkor': typeof VillkorRoute
   '/api/lead': typeof ApiLeadRoute
+  '/api/onboarding': typeof ApiOnboardingRoute
   '/api/rcs-video': typeof ApiRcsVideoRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -152,10 +176,13 @@ export interface FileRoutesById {
   '/priser': typeof PriserRoute
   '/regler': typeof ReglerRoute
   '/skapa-konto': typeof SkapaKontoRoute
+  '/uppstart': typeof UppstartRoute
   '/utvecklare': typeof UtvecklareRoute
+  '/vanliga-fragor': typeof VanligaFragorRoute
   '/video-generator': typeof VideoGeneratorRoute
   '/villkor': typeof VillkorRoute
   '/api/lead': typeof ApiLeadRoute
+  '/api/onboarding': typeof ApiOnboardingRoute
   '/api/rcs-video': typeof ApiRcsVideoRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -172,10 +199,13 @@ export interface FileRouteTypes {
     | '/priser'
     | '/regler'
     | '/skapa-konto'
+    | '/uppstart'
     | '/utvecklare'
+    | '/vanliga-fragor'
     | '/video-generator'
     | '/villkor'
     | '/api/lead'
+    | '/api/onboarding'
     | '/api/rcs-video'
     | '/blogg/$slug'
     | '/demo/$slug'
@@ -190,10 +220,13 @@ export interface FileRouteTypes {
     | '/priser'
     | '/regler'
     | '/skapa-konto'
+    | '/uppstart'
     | '/utvecklare'
+    | '/vanliga-fragor'
     | '/video-generator'
     | '/villkor'
     | '/api/lead'
+    | '/api/onboarding'
     | '/api/rcs-video'
     | '/blogg/$slug'
     | '/demo/$slug'
@@ -208,10 +241,13 @@ export interface FileRouteTypes {
     | '/priser'
     | '/regler'
     | '/skapa-konto'
+    | '/uppstart'
     | '/utvecklare'
+    | '/vanliga-fragor'
     | '/video-generator'
     | '/villkor'
     | '/api/lead'
+    | '/api/onboarding'
     | '/api/rcs-video'
     | '/blogg/$slug'
     | '/demo/$slug'
@@ -227,10 +263,13 @@ export interface RootRouteChildren {
   PriserRoute: typeof PriserRoute
   ReglerRoute: typeof ReglerRoute
   SkapaKontoRoute: typeof SkapaKontoRoute
+  UppstartRoute: typeof UppstartRoute
   UtvecklareRoute: typeof UtvecklareRoute
+  VanligaFragorRoute: typeof VanligaFragorRoute
   VideoGeneratorRoute: typeof VideoGeneratorRoute
   VillkorRoute: typeof VillkorRoute
   ApiLeadRoute: typeof ApiLeadRoute
+  ApiOnboardingRoute: typeof ApiOnboardingRoute
   ApiRcsVideoRoute: typeof ApiRcsVideoRoute
   BloggSlugRoute: typeof BloggSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
@@ -289,11 +328,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SkapaKontoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/uppstart': {
+      id: '/uppstart'
+      path: '/uppstart'
+      fullPath: '/uppstart'
+      preLoaderRoute: typeof UppstartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/utvecklare': {
       id: '/utvecklare'
       path: '/utvecklare'
       fullPath: '/utvecklare'
       preLoaderRoute: typeof UtvecklareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vanliga-fragor': {
+      id: '/vanliga-fragor'
+      path: '/vanliga-fragor'
+      fullPath: '/vanliga-fragor'
+      preLoaderRoute: typeof VanligaFragorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/video-generator': {
@@ -315,6 +368,13 @@ declare module '@tanstack/react-router' {
       path: '/api/lead'
       fullPath: '/api/lead'
       preLoaderRoute: typeof ApiLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/onboarding': {
+      id: '/api/onboarding'
+      path: '/api/onboarding'
+      fullPath: '/api/onboarding'
+      preLoaderRoute: typeof ApiOnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/rcs-video': {
@@ -363,10 +423,13 @@ const rootRouteChildren: RootRouteChildren = {
   PriserRoute: PriserRoute,
   ReglerRoute: ReglerRoute,
   SkapaKontoRoute: SkapaKontoRoute,
+  UppstartRoute: UppstartRoute,
   UtvecklareRoute: UtvecklareRoute,
+  VanligaFragorRoute: VanligaFragorRoute,
   VideoGeneratorRoute: VideoGeneratorRoute,
   VillkorRoute: VillkorRoute,
   ApiLeadRoute: ApiLeadRoute,
+  ApiOnboardingRoute: ApiOnboardingRoute,
   ApiRcsVideoRoute: ApiRcsVideoRoute,
   BloggSlugRoute: BloggSlugRoute,
   DemoSlugRoute: DemoSlugRoute,

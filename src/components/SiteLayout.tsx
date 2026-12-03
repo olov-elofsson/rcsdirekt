@@ -273,6 +273,7 @@ const footerNav = [
     title: "Kom igång",
     links: [
       { label: "Skapa konto", to: "/skapa-konto" },
+      { label: "Vanliga frågor", to: "/vanliga-fragor" },
       { label: "Kontakt", to: "/kontakt" },
       { label: "Logga in", href: "https://portal.rcsdirekt.se/login" },
     ],

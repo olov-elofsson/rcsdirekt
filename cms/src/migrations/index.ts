@@ -70,6 +70,8 @@ import * as migration_20261128_220000_legal_lists_b2b from './20261128_220000_le
 import * as migration_20261128_230000_platform_sources from './20261128_230000_platform_sources';
 import * as migration_20261129_100000_dotgo_figures from './20261129_100000_dotgo_figures';
 import * as migration_20261201_100000_ios_screenshots from './20261201_100000_ios_screenshots';
+import * as migration_20261203_084054_onboarding from './20261203_084054_onboarding';
+import * as migration_20261203_100000_onboarding_articles from './20261203_100000_onboarding_articles';
 
 export const migrations = [
   {
@@ -433,5 +435,15 @@ export const migrations = [
     up: migration_20261201_100000_ios_screenshots.up,
     down: migration_20261201_100000_ios_screenshots.down,
     name: '20261201_100000_ios_screenshots',
+  },
+  {
+    up: migration_20261203_084054_onboarding.up,
+    down: migration_20261203_084054_onboarding.down,
+    name: '20261203_084054_onboarding',
+  },
+  {
+    up: migration_20261203_100000_onboarding_articles.up,
+    down: migration_20261203_100000_onboarding_articles.down,
+    name: '20261203_100000_onboarding_articles',
   },
 ];

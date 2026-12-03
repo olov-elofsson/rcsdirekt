@@ -73,6 +73,7 @@ export interface Config {
     kallor: Kallor;
     webinarer: Webinarer;
     forfragningar: Forfragningar;
+    underlag: Underlag;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +87,7 @@ export interface Config {
     kallor: KallorSelect<false> | KallorSelect<true>;
     webinarer: WebinarerSelect<false> | WebinarerSelect<true>;
     forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
+    underlag: UnderlagSelect<false> | UnderlagSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -314,26 +316,48 @@ export interface Webinarer {
   createdAt: string;
 }
 /**
- * Meddelanden från kontaktformuläret, kontoförfrågningar och webinaranmälningar från rcsdirekt.se. Markera dem som hanterade när ni har svarat.
+ * Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Markera dem som hanterade när ni har svarat.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forfragningar".
  */
 export interface Forfragningar {
   id: number;
-  type: 'contact' | 'signup' | 'webinar';
+  type: 'contact' | 'signup' | 'webinar' | 'onboarding';
   status: 'new' | 'done';
   name: string;
   company?: string | null;
   email: string;
   phone?: string | null;
   message?: string | null;
+  files?: (number | Underlag)[] | null;
   /**
    * Syns bara här i CMS:et.
    */
   note?: string | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Filer från uppstartsguiden. De hör till en förfrågan av typen Uppstart.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "underlag".
+ */
+export interface Underlag {
+  id: number;
+  purpose?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -382,6 +406,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'forfragningar';
         value: number | Forfragningar;
+      } | null)
+    | ({
+        relationTo: 'underlag';
+        value: number | Underlag;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -565,9 +593,28 @@ export interface ForfragningarSelect<T extends boolean = true> {
   email?: T;
   phone?: T;
   message?: T;
+  files?: T;
   note?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "underlag_select".
+ */
+export interface UnderlagSelect<T extends boolean = true> {
+  purpose?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

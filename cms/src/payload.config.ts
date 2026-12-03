@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 
 import { Articles } from './collections/Articles'
 import { Inquiries } from './collections/Inquiries'
+import { Underlag } from './collections/Underlag'
 import { Media } from './collections/Media'
 import { Sources } from './collections/Sources'
 import { Users } from './collections/Users'
@@ -18,7 +19,7 @@ import { Juridiskt } from './globals/Juridiskt'
 import { Priser } from './globals/Priser'
 import { Startsida } from './globals/Startsida'
 import { rebuildAfterChange, rebuildAfterDelete, rebuildAfterGlobalChange } from './lib/rebuild'
-import { createLead } from './lib/leads'
+import { createLead, createOnboarding } from './lib/leads'
 import { buildSiteContent } from './lib/siteContent'
 
 import { migrations } from './migrations'
@@ -107,6 +108,7 @@ export default buildConfig({
     publishing(Sources),
     publishing(Webinars),
     Inquiries,
+    Underlag,
   ],
   globals: [publishingGlobal(Startsida), publishingGlobal(Priser), publishingGlobal(Juridiskt)],
   endpoints: [
@@ -122,6 +124,7 @@ export default buildConfig({
         }),
     },
     { path: '/leads', method: 'post', handler: createLead },
+    { path: '/onboarding', method: 'post', handler: createOnboarding },
   ],
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -137,7 +140,7 @@ export default buildConfig({
       enabled: Boolean(process.env.GCS_BUCKET),
       bucket: process.env.GCS_BUCKET || '',
       options: { projectId: process.env.GOOGLE_CLOUD_PROJECT },
-      collections: { media: { prefix: 'cms-media' } },
+      collections: { media: { prefix: 'cms-media' }, underlag: { prefix: 'cms-underlag' } },
     }),
   ],
   onInit: async (payload) => {

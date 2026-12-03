@@ -11,8 +11,26 @@ import { Button } from "@/components/ui/button";
 import type { ArticleSummary } from "@/content/article-list";
 import { readingMinutes, type Article, type Source } from "@/data/article-collection";
 import { isLegalArticle } from "@/data/legal-articles";
+import { parseInline } from "@/lib/inline-text";
 
 // An article under /blogg.
+
+/** A paragraph or point with its links to the site's own pages and bold words. */
+function Prose({ text }: { text: string }) {
+  return (
+    <>
+      {parseInline(text).map((part, index) =>
+        part.kind === "link" ? (
+          <a key={index} href={part.href} className="font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue">{part.text}</a>
+        ) : part.kind === "bold" ? (
+          <strong key={index} className="font-semibold text-foreground">{part.text}</strong>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  );
+}
 
 /**
  * Illustrations that belong to one article, shown after a section with the given anchor.
@@ -155,12 +173,12 @@ export function ArticlePage({
                     ) : null}
                     <div className="space-y-5 text-lg leading-[1.75] text-pretty text-foreground/85">
                       {section.paragraphs.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
+                        <p key={paragraph}><Prose text={paragraph} /></p>
                       ))}
                       {section.points.length ? (
                         <ul className="list-disc space-y-2 pl-6 marker:text-logo-blue">
                           {section.points.map((point) => (
-                            <li key={point}>{point}</li>
+                            <li key={point}><Prose text={point} /></li>
                           ))}
                         </ul>
                       ) : null}

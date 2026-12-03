@@ -54,6 +54,15 @@ export function InquiryForm({ mode, defaultMessage, webinar, compact = false }: 
         <span className="mx-auto grid size-12 place-items-center rounded-full bg-primary-soft ring-1 ring-border/60"><Check aria-hidden className="size-5" /></span>
         <h2 className="mt-5 text-2xl font-extrabold tracking-normal">{webinarSignup ? "Du är anmäld!" : signup ? "Tack för din registrering!" : "Tack för ditt meddelande!"}</h2>
         <p className="mt-3 text-pretty text-muted-foreground">{webinarSignup ? "Vi skickar länken till webinaret till din e-post innan det börjar." : signup ? "Vi hör av oss inom kort med nästa steg för att aktivera ditt konto." : "Vi återkommer så snart vi kan."}</p>
+        {/* After a sign-up, the next step: the start-up guide with the agent, the list and the first campaign. */}
+        {signup ? (
+          <div className="mt-6">
+            <Button asChild size="lg">
+              <Link to="/uppstart">Fortsätt till uppstartsguiden</Link>
+            </Button>
+            <p className="mt-3 text-xs text-muted-foreground">Fem korta steg om avsändaren, mottagarna och det första utskicket.</p>
+          </div>
+        ) : null}
       </div>
     );
   }

@@ -2,8 +2,9 @@ import type { CollectionConfig } from 'payload'
 
 import { loggedIn } from '../lib/access'
 
-// Messages from the contact form, account requests from "Skapa konto" and webinar sign-ups on the website.
-// The website sends them through the /api/leads endpoint; nobody creates them by hand.
+// Messages from the contact form, account requests from "Skapa konto", webinar sign-ups and the answers
+// from the start-up guide (/uppstart) on the website. The website sends them through /api/leads and
+// /api/onboarding; nobody creates them by hand.
 export const Inquiries: CollectionConfig = {
   slug: 'forfragningar',
   labels: { singular: 'Förfrågan', plural: 'Förfrågningar' },
@@ -11,7 +12,7 @@ export const Inquiries: CollectionConfig = {
     group: 'Kunder',
     useAsTitle: 'name',
     defaultColumns: ['name', 'company', 'type', 'status', 'createdAt'],
-    description: 'Meddelanden från kontaktformuläret, kontoförfrågningar och webinaranmälningar från rcsdirekt.se. Markera dem som hanterade när ni har svarat.',
+    description: 'Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Markera dem som hanterade när ni har svarat.',
   },
   defaultSort: '-createdAt',
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },
@@ -28,6 +29,7 @@ export const Inquiries: CollectionConfig = {
             { label: 'Kontakt', value: 'contact' },
             { label: 'Skapa konto', value: 'signup' },
             { label: 'Webinar', value: 'webinar' },
+            { label: 'Uppstart', value: 'onboarding' },
           ],
           admin: { readOnly: true },
         },
@@ -53,7 +55,16 @@ export const Inquiries: CollectionConfig = {
         { name: 'phone', label: 'Telefon', type: 'text', maxLength: 30, admin: { readOnly: true } },
       ],
     },
-    { name: 'message', label: 'Meddelande', type: 'textarea', maxLength: 1000, admin: { readOnly: true } },
+    // The start-up guide sends all its answers here, so it needs more room than the other forms.
+    { name: 'message', label: 'Meddelande', type: 'textarea', maxLength: 8000, admin: { readOnly: true } },
+    {
+      name: 'files',
+      label: 'Filer',
+      type: 'relationship',
+      relationTo: 'underlag',
+      hasMany: true,
+      admin: { readOnly: true, condition: (data) => data?.type === 'onboarding' },
+    },
     { name: 'note', label: 'Intern anteckning', type: 'textarea', admin: { description: 'Syns bara här i CMS:et.' } },
   ],
 }

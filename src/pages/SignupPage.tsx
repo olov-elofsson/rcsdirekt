@@ -22,7 +22,7 @@ export function SignupPage({ plan }: { plan?: string | undefined }) {
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
             <div>
               <InquiryForm mode="signup" {...(plan ? { defaultMessage: "Vi är intresserade av {plan}.".replace("{plan}", plan) } : {})} />
-              <p className="mt-7 text-center text-xs leading-relaxed text-muted-foreground">Ni betalar bara för det ni skickar. Det finns inga fasta avgifter och ingen bindningstid.</p>
+              <p className="mt-7 text-center text-xs leading-relaxed text-muted-foreground">Ni betalar bara för det ni skickar. Det finns inga fasta avgifter och ingen bindningstid. Har ni frågor? Läs <Link to="/vanliga-fragor" className="font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue">vanliga frågor</Link>.</p>
             </div>
             {/* What happens after the form, what every account includes and who is behind it. */}
             <aside className="space-y-6">

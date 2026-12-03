@@ -1335,6 +1335,13 @@
         "url": "https://www.dotgo.com/blog/bridging-the-rcs-ios-android-divide-how-to-deliver-consistent-rcs-messaging-experiences-across-platforms/",
         "finding": "Skärmdumpar från iOS 18 och Google Meddelanden visar att iPhone kortar kortets rubrik och text, visar knappen som en grå kapsel och förslagen på svar i en egen bubbla under kortet, staplar karusellens kort med en räknare ovanför och ersätter en länk sist i texten med en förhandsvisning som kunden behöver trycka på för att läsa in. Android visar hela texten, knapparna i kortet och korten i en rad.",
         "implication": "Skärmdumparna är från en leverantör och visar en viss version av iOS och Google Meddelanden. Dotgo rekommenderar högst tre rader text och en knapp per kort."
+      },
+      {
+        "id": "rcsdirekt-api",
+        "title": "rcsdirekt.se: RCS för utvecklare",
+        "url": "https://rcsdirekt.se/utvecklare",
+        "finding": "Plattformens API skickar text, filer, kort och karuseller. När RCS inte når telefonen kan samma anrop skicka meddelandet som SMS eller MMS i stället. Leverans- och läsrapporter kommer till en webhook, och leveransrapporter går att hämta i 48 timmar.",
+        "implication": "Det är plattformens egna funktioner. Fråga oss om något ni inte hittar i webbverktyget."
       }
     ],
     "articles": [
@@ -3160,7 +3167,7 @@
             ],
             "points": [
               "Mottagare: på Android kan Google sköta RCS även där operatören inte gör det, medan iPhone kräver att operatören har öppnat för RCS. I Sverige gäller det Tele2 och Comviq i november 2026.",
-              "Knappar: på iPhone kan knapparna hamna i fel ordning, och fler åtgärder och förslag på svar samlas under Alternativ.",
+              "Knappar: på iPhone kan knapparna hamna i fel ordning, och förslagen på svar visas i en egen bubbla under kortet eller under Alternativ.",
               "Kort: iPhone har en fast bildhöjd, visar bara stående kort och kortar texten.",
               "Karuseller: Android visar korten i en rad, iPhone staplar dem.",
               "GIF: på iPhone visas GIF-bilder stillastående.",
@@ -3203,7 +3210,7 @@
             "title": "Knappar och svar",
             "paragraphs": [
               "Google har två sorters knappar. De tillfälliga visas under meddelandet och försvinner när kunden svarar, och de fungerar på båda plattformarna. De som ligger kvar inne i meddelandebubblan stöds bara i Google Meddelanden från version 20260225.00, och inte på iPhone eller i Samsung Messages.",
-              "På Android ligger knapparna som rader i kortet och förslagen på svar ovanför skrivfältet, där de försvinner när kunden har tryckt på ett. På iPhone kan knapparna visas i fel ordning eller hamna utanför kortet. Fler åtgärder och förslagen samlas i en lista som heter Alternativ under meddelandet, och förslagen ligger kvar där även efter att kunden har svarat. Knapparna är dessutom grå på iPhone.",
+              "På Android ligger knapparna som rader i kortet och förslagen på svar ovanför skrivfältet, där de försvinner när kunden har tryckt på ett. På iPhone kan knapparna visas i fel ordning eller hamna utanför kortet. Under ett kort visas förslagen som en lista i en egen bubbla, och under ett vanligt textmeddelande samlas de under Alternativ. Förslagen ligger kvar efter att kunden har svarat, och svaret visas som en grå bubbla med texten Markerat alternativ. Knapparna är dessutom grå på iPhone.",
               "Lägg därför den viktigaste åtgärden först. Voxtelesys rekommenderar högst en knapp i kortet och tre förslag per meddelande, så att kunden ser vad som går att göra utan att öppna listan."
             ],
             "points": [],
@@ -3237,7 +3244,7 @@
             "title": "Hur avsändaren visas",
             "paragraphs": [
               "I Google Meddelanden visas företagets namn och logotyp överst i samtalet och en verifieringsbock efter namnet, och i profilen finns bannerbild, beskrivning och kontaktuppgifter. Extra kontaktuppgifter och egna etiketter, som Kundtjänst i stället för Telefon, visas bara där. Andra appar visar den primära telefonen, webbplatsen och e-postadressen.",
-              "På iPhone visas bannern inte i profilen, och avsändarens id kan i vissa fall stå i stället för namnet. Lägg därför de viktigaste kontaktvägarna i de primära fälten och gör logotypen tydlig, eftersom det är den som syns på båda plattformarna."
+              "På iPhone visas bannern inte i profilen. Där står i stället vem som har verifierat avsändaren, till exempel Verifierad av tre.se, och i vissa fall kan avsändarens id stå i stället för namnet. Lägg därför de viktigaste kontaktvägarna i de primära fälten och gör logotypen tydlig, eftersom det är den som syns på båda plattformarna."
             ],
             "points": [],
             "sources": [
@@ -3644,6 +3651,399 @@
               "imy-legal-basis",
               "google-aup",
               "imy-objection"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "samtycke-och-avregistrering-rcs",
+        "title": "Hur hanteras samtycke och avregistrering i RCS?",
+        "description": "Ni samlar in samtycket, plattformen sparar det och stoppar utskick till alla som avregistrerat sig. Mottagaren svarar STOP, numret spärras direkt och nästa utskick går inte dit.",
+        "category": "Företag",
+        "keywords": [
+          "rcs samtycke",
+          "rcs avregistrering",
+          "rcs stop",
+          "avregistrera rcs",
+          "spärrlista rcs"
+        ],
+        "published": "2026-12-03",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "samtycke",
+            "title": "Samtycket är ert, plattformen sparar det",
+            "paragraphs": [
+              "Privatpersoner ska ha sagt ja innan ni skickar reklam via RCS. Det gäller även enskilda firmor. Samtycket samlar ni in själva, till exempel vid köp, i en bokning eller i ett formulär.",
+              "När ni läser in en lista sparas samtycket på varje kontakt. Ni kan därmed visa vem som sagt ja om någon frågar."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-law",
+              "imy-legal-basis"
+            ]
+          },
+          {
+            "id": "vag-ut",
+            "title": "Varje utskick får en väg ut",
+            "paragraphs": [
+              "Varje reklammeddelande ska gå att tacka nej till. Plattformen lägger till avregistreringen automatiskt i utskicket, så ni behöver inte komma ihåg att skriva in den."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-law",
+              "practice"
+            ]
+          },
+          {
+            "id": "stop",
+            "title": "STOP spärrar numret",
+            "paragraphs": [
+              "Varje avsändare måste förstå ordet STOP, och plattformen lyssnar efter det. När en mottagare svarar STOP händer tre saker:"
+            ],
+            "points": [
+              "Numret läggs på avsändarens spärrlista.",
+              "Mottagaren får ett automatiskt svar som bekräftar avregistreringen.",
+              "Kommande utskick till numret stoppas innan de skickas."
+            ],
+            "sources": [
+              "launch-approval"
+            ]
+          },
+          {
+            "id": "sparrlistan",
+            "title": "Spärrlistan gäller varje utskick",
+            "paragraphs": [
+              "Spärrlistan kontrolleras inför varje utskick. Ni behöver inte rensa listan själva, och ett nummer som råkar följa med i en ny fil får ändå inget meddelande.",
+              "Den som ångrar sig svarar START och tas bort från spärrlistan."
+            ],
+            "points": [],
+            "sources": [
+              "launch-approval"
+            ]
+          },
+          {
+            "id": "sjalva",
+            "title": "Det här behöver ni göra själva",
+            "paragraphs": [
+              "Tre saker ligger hos er:"
+            ],
+            "points": [
+              "Samla in samtycket på ett sätt som ni kan visa upp.",
+              "Ta bort avregistrerade ur era andra register, till exempel kundklubb eller kassasystem. Spärrlistan gäller utskick via oss.",
+              "Informera mottagarna om hur numret används, enligt GDPR."
+            ],
+            "sources": [
+              "imy-objection",
+              "imy-principles"
+            ]
+          },
+          {
+            "id": "lagkrav",
+            "title": "Lagkraven",
+            "paragraphs": [
+              "Vad lagen kräver av reklam via RCS finns samlat i [Regler för RCS-utskick](/regler)."
+            ],
+            "points": [],
+            "sources": [
+              "mfl-law",
+              "imy-legal-basis"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "mottagare-utan-rcs",
+        "title": "Vad händer om mottagaren saknar RCS?",
+        "description": "Ni bestämmer själva. Antingen får mottagaren ett SMS i stället, eller så får den inget alls.",
+        "category": "Företag",
+        "keywords": [
+          "rcs sms reserv",
+          "rcs fallback",
+          "mottagare utan rcs",
+          "rcs sms fallback",
+          "reserv-sms"
+        ],
+        "published": "2026-12-03",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "reserv",
+            "title": "SMS som reserv",
+            "paragraphs": [
+              "När ni bygger utskicket kan ni lägga till en reservtext. Når RCS-meddelandet inte telefonen skickas texten som SMS. Utan reservtext får de mottagarna inget meddelande.",
+              "Reserven är SMS eller MMS, inte båda."
+            ],
+            "points": [],
+            "sources": [
+              "how-it-works",
+              "rcsdirekt-api"
+            ]
+          },
+          {
+            "id": "egen-text",
+            "title": "Skriv en egen text för SMS",
+            "paragraphs": [
+              "Bilder och knappar följer inte med till ett SMS. Reservtexten behöver därför fungera på egen hand: erbjudandet i en mening och en länk. Ett långt SMS delas upp i flera delar, och varje del debiteras för sig, så håll texten kort."
+            ],
+            "points": [],
+            "sources": [
+              "bandwidth-sms",
+              "how-it-works"
+            ]
+          },
+          {
+            "id": "fordelning",
+            "title": "Se fördelningen i förväg",
+            "paragraphs": [
+              "Innan ni skickar kan ni se hur många i listan som kan ta emot RCS och hur många som skulle få reserven. Då vet ni både räckvidd och ungefärlig kostnad innan utskicket går."
+            ],
+            "points": [],
+            "sources": [
+              "capabilities",
+              "rcsdirekt-api"
+            ]
+          },
+          {
+            "id": "varfor",
+            "title": "Varför saknar vissa RCS?",
+            "paragraphs": [
+              "Det finns tre vanliga orsaker:"
+            ],
+            "points": [
+              "Operatören har inte öppnat för RCS från företag.",
+              "Telefonen eller meddelandeappen stöder det inte.",
+              "RCS är avstängt i telefonens inställningar."
+            ],
+            "sources": [
+              "launch-overview",
+              "chat",
+              "apple"
+            ]
+          },
+          {
+            "id": "las-mer",
+            "title": "Läs mer",
+            "paragraphs": [
+              "Hur det ser ut hos de svenska operatörerna och på iPhone står i [Vilka svenska operatörer stöder RCS?](/blogg/rcs-sverige-operatorer) och [Vad krävs för RCS på iPhone?](/blogg/rcs-pa-iphone)."
+            ],
+            "points": [],
+            "sources": [
+              "chat",
+              "apple"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "mottagarlista-rcs",
+        "title": "Hur ska mottagarlistan se ut?",
+        "description": "En rad per mottagare med mobilnummer räcker. Lägg till förnamn om ni vill tilltala mottagaren personligt.",
+        "category": "Företag",
+        "keywords": [
+          "rcs mottagarlista",
+          "rcs lista",
+          "importera mottagare rcs",
+          "rcs telefonnummer format",
+          "rcs förnamn"
+        ],
+        "published": "2026-12-03",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "behovs",
+            "title": "Det här behövs",
+            "paragraphs": [],
+            "points": [
+              "**Mobilnummer** i internationellt format, till exempel 46701234567.",
+              "**Förnamn**, om meddelandet ska börja med mottagarens namn. Saknas namnet på en rad används ett reservord som ni väljer, till exempel \"kund\".",
+              "**Samtycke**. Listan får bara innehålla mottagare som sagt ja till utskick från er."
+            ],
+            "sources": [
+              "rcsdirekt-api",
+              "mfl-law"
+            ]
+          },
+          {
+            "id": "innan",
+            "title": "Innan ni skickar filen",
+            "paragraphs": [
+              "Gå igenom listan innan ni läser in den:"
+            ],
+            "points": [
+              "Ta bort dubbletter.",
+              "Ta bort fasta nummer och ofullständiga nummer.",
+              "Dela upp listan om olika grupper ska få olika budskap."
+            ],
+            "sources": [
+              "imy-principles"
+            ]
+          },
+          {
+            "id": "sparrade",
+            "title": "Nummer som har svarat STOP",
+            "paragraphs": [
+              "Nummer som tidigare svarat STOP behöver ni inte rensa bort. De stoppas av spärrlistan.",
+              "Läs mer i [Hur hanteras samtycke och avregistrering i RCS?](/blogg/samtycke-och-avregistrering-rcs)."
+            ],
+            "points": [],
+            "sources": [
+              "launch-approval"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "rcs-format-bilder-knappar",
+        "title": "Vilka mått gäller för bilder och knappar i RCS?",
+        "description": "Välj en av tre bildhöjder och ett bildformat som passar den, högst fyra knappar per kort och högst 25 tecken per knapp. Då ser meddelandet rätt ut på både Android och iPhone.",
+        "category": "Meddelandedesign",
+        "keywords": [
+          "rcs bildstorlek",
+          "rcs mått",
+          "rcs knappar",
+          "rcs karusell",
+          "rcs bildformat",
+          "rich card mått"
+        ],
+        "published": "2026-12-03",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "kort",
+            "title": "Kort",
+            "paragraphs": [],
+            "points": [
+              "Ett kort har en bild, film eller pdf, en rubrik, en kort text och upp till fyra knappar.",
+              "Bilden visas i en av tre höjder: låg, medel eller hög. Formatet 7:2 passar låg, 21:9 medel och 3:2 hög.",
+              "Stämmer bilden inte med höjden beskärs den, och iPhone visar korten med en fast bildhöjd. Lägg därför inget viktigt nära bildens kanter."
+            ],
+            "sources": [
+              "cards"
+            ]
+          },
+          {
+            "id": "karusell",
+            "title": "Karusell",
+            "paragraphs": [],
+            "points": [
+              "Två till tio kort som mottagaren sveper mellan.",
+              "Använd samma bildformat på alla kort.",
+              "Alla kort får samma höjd som det högsta, och text som inte får plats kortas. Håll rubrik och text korta."
+            ],
+            "sources": [
+              "cards"
+            ]
+          },
+          {
+            "id": "knappar",
+            "title": "Knappar",
+            "paragraphs": [],
+            "points": [
+              "Högst 25 tecken per knapp.",
+              "En knapp kan öppna en länk, ringa ett nummer, visa en plats på kartan, lägga in en kalenderhändelse eller skicka ett färdigt svar."
+            ],
+            "sources": [
+              "cards",
+              "features"
+            ]
+          },
+          {
+            "id": "filer",
+            "title": "Filer",
+            "paragraphs": [],
+            "points": [
+              "Bilder i JPEG, PNG eller GIF och film i MP4.",
+              "En fil får vara högst 100 MB, men mindre filer laddar snabbare hos mottagaren.",
+              "Bilden ska ligga på en publik https-adress. Laddar ni upp den i webbverktyget sköts det åt er."
+            ],
+            "sources": [
+              "cards",
+              "rcsdirekt-api"
+            ]
+          },
+          {
+            "id": "pris",
+            "title": "Vad kostar ett kort?",
+            "paragraphs": [
+              "Ett kort med knapp räknas som Single. Se [Vad betyder Basic, Single och Conversation?](/blogg/rcs-basic-single-conversation)."
+            ],
+            "points": [],
+            "sources": [
+              "billing-faq"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "mata-rcs-utskick",
+        "title": "Vad kan man mäta i ett RCS-utskick?",
+        "description": "Ni ser hur många som fått meddelandet, hur många som läst det och vad de tryckt på.",
+        "category": "Företag",
+        "keywords": [
+          "rcs statistik",
+          "mäta rcs",
+          "rcs klick",
+          "rcs läsrapport",
+          "rcs leveransrapport"
+        ],
+        "published": "2026-12-03",
+        "author": "Olov Elofsson",
+        "image": null,
+        "sections": [
+          {
+            "id": "matts",
+            "title": "Det här mäts",
+            "paragraphs": [],
+            "points": [
+              "**Levererat.** Meddelandet har nått telefonen.",
+              "**Läst.** Mottagaren har öppnat meddelandet.",
+              "**Klick.** Vilka knappar och länkar mottagarna tryckt på, uppdelat per länk.",
+              "**Avregistrerade.** Hur många som svarat STOP.",
+              "**Misslyckade.** Hur många som inte nåddes, och varför."
+            ],
+            "sources": [
+              "events",
+              "rcsdirekt-api"
+            ]
+          },
+          {
+            "id": "last",
+            "title": "Läst är inte hela sanningen",
+            "paragraphs": [
+              "Mottagaren kan stänga av läskvitton i sin telefon. Antalet lästa är därför en lägsta nivå. Klick är det säkraste måttet på intresse."
+            ],
+            "points": [],
+            "sources": [
+              "business",
+              "events"
+            ]
+          },
+          {
+            "id": "efterat",
+            "title": "Mät det som händer efteråt",
+            "paragraphs": [
+              "Plattformen ser klicket, inte köpet. Lägg en spårningskod på länken så syns besök och köp från utskicket i ert eget analysverktyg."
+            ],
+            "points": [],
+            "sources": [
+              "analytics",
+              "features"
+            ]
+          },
+          {
+            "id": "i-tid",
+            "title": "Titta i tid",
+            "paragraphs": [
+              "Summerad statistik finns kvar. Detaljer per meddelande sparas i ungefär 48 timmar, så hämta dem strax efter utskicket om ni behöver dem."
+            ],
+            "points": [],
+            "sources": [
+              "rcsdirekt-api"
             ]
           }
         ]
