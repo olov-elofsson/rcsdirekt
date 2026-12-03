@@ -4,7 +4,6 @@ import { AlertTriangle, Check, Upload, X } from "lucide-react";
 
 import { NumberDrop } from "@/components/NumberDrop";
 import { PageHeading } from "@/components/PageHeading";
-import { IncomingRow, RcsPhone, Timestamp, Bubble } from "@/components/RcsPhone";
 import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -60,12 +59,6 @@ async function pick(file: File): Promise<Picked> {
   const size = file.type.startsWith("image/") ? await imageSize(url) : null;
   return { file, url, ...(size ?? {}) };
 }
-
-// A tile with the first letter, until a logo is chosen.
-const initialTile = (name: string, color: string) =>
-  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224"><rect width="224" height="224" fill="${/^#[0-9a-f]{6}$/i.test(color) ? color : "#15115F"}"/><text x="112" y="140" font-family="Arial,sans-serif" font-size="96" font-weight="700" fill="#fff" text-anchor="middle">${(name.trim()[0] ?? "A").toUpperCase().replace(/[<&>]/g, "")}</text></svg>`)}`;
-const plainBanner = (color: string) =>
-  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 448"><rect width="1440" height="448" fill="${/^#[0-9a-f]{6}$/i.test(color) ? color : "#15115F"}" opacity=".18"/></svg>`)}`;
 
 function Field({ id, label, hint, children }: { id: string; label: string; hint?: ReactNode; children: ReactNode }) {
   return (
@@ -205,14 +198,6 @@ export function OnboardingPage() {
   }
 
   const contrast = contrastWithWhite(answers.color);
-  const senderName = answers.senderName.trim() || answers.company.trim() || "Ert företag";
-  const logoUrl = files.logo?.url ?? initialTile(senderName, answers.color);
-  const contacts = [
-    ...(answers.phone.trim() ? [{ icon: "call", value: answers.phone.trim(), label: "Telefon", href: "#" }] : []),
-    ...(answers.website.trim() ? [{ icon: "globe", value: answers.website.trim().replace(/^https?:\/\//, ""), label: "Webbplats", href: "#" }] : []),
-    ...(answers.email.trim() ? [{ icon: "mail", value: answers.email.trim(), label: "E-post", href: "#" }] : []),
-  ];
-
   if (status === "sent") {
     return (
       <Shell>
@@ -240,7 +225,7 @@ export function OnboardingPage() {
 
   return (
     <Shell>
-      <nav aria-label="Delar i guiden" className="mx-auto max-w-4xl">
+      <nav aria-label="Delar i guiden" className="mx-auto max-w-3xl">
         <ol className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:justify-between sm:px-0">
           {BLOCKS.map(([id, label], index) => (
             <li key={id} className="shrink-0">
@@ -253,8 +238,8 @@ export function OnboardingPage() {
         </ol>
       </nav>
 
-      <div className="mx-auto mt-8 grid max-w-6xl gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
-        <div className="min-w-0 space-y-6">
+      <div className="mx-auto mt-8 max-w-3xl">
+        <div className="space-y-6">
           <Block id="om-er" n={1} title="Om er" intro="Det enda vi behöver för att kunna svara. Resten fyller ni i det ni vet, och skickar när ni vill.">
             <div className="grid gap-5 sm:grid-cols-2">
               {text("company", "Företagsnamn", { autoComplete: "organization", required: true })}
@@ -265,8 +250,15 @@ export function OnboardingPage() {
 
           <Block id="agent" n={2} title="Agent" intro="Agenten är er verifierade avsändare. Godkännandet tar 1 till 3 arbetsdagar.">
 
+              <Group title="Så syns ni">
               <div className="grid gap-5 sm:grid-cols-2">
                 {text("senderName", "Avsändarnamn", {}, "Det namn kunderna ser i telefonen.")}
+                <Field id="u-color" label="Profilfärg" hint={Number.isFinite(contrast) && contrast < 4.5 ? <Warning>Kontrasten mot vitt är {contrast.toFixed(1).replace(".", ",")}:1. Den behöver vara minst 4,5:1.</Warning> : "Används i profilen. Minst 4,5:1 i kontrast mot vitt."}>
+                  <div className="flex items-center gap-3">
+                    <input type="color" aria-label="Välj profilfärg" value={/^#[0-9a-f]{6}$/i.test(answers.color) ? answers.color : "#15115f"} onChange={(event) => set("color", event.target.value)} className="h-12 w-14 shrink-0 cursor-pointer rounded-full border border-input bg-background p-1" />
+                    <Input id="u-color" className={inputClass} value={answers.color} onChange={(event) => set("color", event.target.value)} />
+                  </div>
+                </Field>
                 <div className="sm:col-span-2">
                   <Field id="u-description" label="Kort beskrivning" hint="En mening om vad ni gör. Den står i er profil.">
                     <Textarea id="u-description" rows={2} maxLength={100} className="rounded-3xl bg-background px-5 py-3" value={answers.description} onChange={(event) => set("description", event.target.value)} />
@@ -297,32 +289,26 @@ export function OnboardingPage() {
                     </div>
                   ) : null}
                 </div>
-                <Field id="u-color" label="Profilfärg" hint={Number.isFinite(contrast) && contrast < 4.5 ? <Warning>Kontrasten mot vitt är {contrast.toFixed(1).replace(".", ",")}:1. Den behöver vara minst 4,5:1.</Warning> : "Används i profilen. Minst 4,5:1 i kontrast mot vitt."}>
-                  <div className="flex items-center gap-3">
-                    <input type="color" aria-label="Välj profilfärg" value={/^#[0-9a-f]{6}$/i.test(answers.color) ? answers.color : "#15115f"} onChange={(event) => set("color", event.target.value)} className="h-12 w-14 shrink-0 cursor-pointer rounded-full border border-input bg-background p-1" />
-                    <Input id="u-color" className={inputClass} value={answers.color} onChange={(event) => set("color", event.target.value)} />
-                  </div>
-                </Field>
+              </div>
+              </Group>
+              <Group title="Kontaktvägar i profilen">
+              <div className="grid gap-5 sm:grid-cols-2">
                 {text("website", "Webbplats", { type: "url", placeholder: "https://", autoComplete: "url" })}
                 {text("phone", "Telefon för kundkontakt", { type: "tel", autoComplete: "tel" })}
                 {text("email", "E-post för kundkontakt", { type: "email" })}
                 {text("privacyUrl", "Länk till integritetspolicy", { type: "url", placeholder: "https://" })}
                 {text("termsUrl", "Länk till villkor", { type: "url", placeholder: "https://" })}
               </div>
-              <fieldset className="mt-8 rounded-2xl bg-muted p-5">
-                <legend className="sr-only">Kontaktperson som godkänner</legend>
-                <p className="font-bold">Kontaktperson som godkänner</p>
-                <p className="mt-1 text-sm text-muted-foreground">En anställd som får ett mejl och bekräftar att vi får sköta avsändaren åt er.</p>
-                <div className="mt-4 grid gap-5 sm:grid-cols-2">
+              </Group>
+              <Group title="Godkännande och test" intro="En anställd hos er får ett mejl och bekräftar att vi får sköta avsändaren. Testnumren får utskicken innan agenten är godkänd.">
+                <div className="grid gap-5 sm:grid-cols-2">
                   {text("approverName", "Namn", { autoComplete: "name" })}
                   {text("approverEmail", "Personlig e-post", { type: "email", autoComplete: "email" }, isGroupEmail(answers.approverEmail) ? <Warning>Det ser ut som en gruppadress. Ange en personlig adress, annars kan godkännandet fastna.</Warning> : undefined)}
                 </div>
-              </fieldset>
-              <fieldset className="mt-8">
-                <legend className="font-bold">Mobilnummer för test</legend>
-                <p className="mt-1 text-sm text-muted-foreground">Upp till fem nummer som får testutskicken innan agenten är godkänd.</p>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {answers.testNumbers.map((value, index) => (
+                <p className="mt-5 text-sm font-semibold">Mobilnummer för test</p>
+                {/* One empty field at a time, up to five, instead of five empty boxes. */}
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                  {answers.testNumbers.slice(0, Math.min(5, answers.testNumbers.filter((item) => item.trim()).length + 1)).map((value, index) => (
                     <Input
                       key={index}
                       aria-label={`Testnummer ${index + 1}`}
@@ -334,7 +320,7 @@ export function OnboardingPage() {
                     />
                   ))}
                 </div>
-              </fieldset>
+              </Group>
               {notes("notesAgent")}
               <ReadMore links={[["/blogg/verifierad-avsandare", "Vad betyder verifierad avsändare?"]]} />
                       </Block>
@@ -407,10 +393,9 @@ export function OnboardingPage() {
                     })}
                   </div>
                 </fieldset>
-                <fieldset className="rounded-2xl bg-muted p-5">
-                  <legend className="sr-only">Vem godkänner utskicket?</legend>
-                  <p className="font-bold">Vem godkänner utskicket?</p>
-                  <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                <fieldset>
+                  <legend className="text-sm font-semibold">Vem godkänner utskicket?</legend>
+                  <div className="mt-3 grid gap-5 sm:grid-cols-2">
                     {text("campaignApproverName", "Namn")}
                     {text("campaignApproverEmail", "E-post", { type: "email" })}
                   </div>
@@ -493,25 +478,19 @@ export function OnboardingPage() {
           </div>
         </div>
 
-        {/* How the sender looks while the customer fills it in; the profile opens from the name. */}
-        <aside className="lg:sticky lg:top-24 lg:self-start" aria-label="Förhandsvisning av avsändaren">
-          <p className="mb-3 text-center text-sm font-semibold text-muted-foreground">Så ser avsändaren ut</p>
-          <RcsPhone
-            sender={senderName}
-            logo={logoUrl}
-            description={answers.description.trim() || "Er beskrivning visas här."}
-            maxScale={0.72}
-            profile={{ banner: files.banner?.url ?? plainBanner(answers.color), contacts }}
-          >
-            <IncomingRow>
-              <Bubble>{answers.offer.trim() || "Här kommer ert första utskick."}</Bubble>
-            </IncomingRow>
-            <Timestamp>13:12</Timestamp>
-          </RcsPhone>
-          <p className="mt-3 text-center text-xs text-muted-foreground">Tryck på namnet för att se profilen. Illustration av Google Meddelanden.</p>
-        </aside>
       </div>
     </Shell>
+  );
+}
+
+/** A labelled group of fields inside a block, separated by a thin line. */
+function Group({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
+  return (
+    <fieldset className="border-t border-border pt-6 first:border-t-0 first:pt-0 [&:not(:first-child)]:mt-8">
+      <legend className="float-left w-full text-base font-bold">{title}</legend>
+      {intro ? <p className="clear-both pt-1 text-sm text-muted-foreground">{intro}</p> : null}
+      <div className="clear-both pt-4">{children}</div>
+    </fieldset>
   );
 }
 
@@ -524,7 +503,8 @@ function Block({ id, n, title, intro, children }: { id: string; n: number; title
         <h2 id={`${id}-rubrik`} className="text-2xl font-extrabold sm:text-3xl">{title}</h2>
       </div>
       <p className="mt-3 mb-7 text-pretty text-muted-foreground">{intro}</p>
-      {children}
+      {/* Own wrapper, so the first group in a block is :first-child and gets no line above it. */}
+      <div>{children}</div>
     </section>
   );
 }
