@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { AlertTriangle, Check, Upload, X } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check, Plus, Upload, X } from "lucide-react";
 
 import { NumberDrop } from "@/components/NumberDrop";
 import { PageHeading } from "@/components/PageHeading";
@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { priser } from "@/content/priser";
 import {
   BANNER_SIZE, FALLBACKS, GOALS, LOGO_SIZE, MEASURES, ONBOARDING_FILE_TYPES, ONBOARDING_LIMITS,
-  answersToMessage, contrastWithWhite, emptyAnswers, isGroupEmail, missing, type Answers,
+  answersToMessage, contrastWithWhite, emptyAnswers, isGroupEmail, type Answers,
 } from "@/lib/inquiries/onboarding";
 import { cn } from "@/lib/utils";
 
@@ -21,15 +21,7 @@ import { cn } from "@/lib/utils";
 // customer is unsure of, the answers kept in this browser until they are sent, and everything delivered to the CMS like the sign-up form. Recipient lists are
 // not uploaded here: phone numbers are personal data and are read into the portal after login.
 
-// Block anchors and titles; the summary lists what is missing under the same names (missing()).
-const BLOCKS = [
-  ["om-er", "Om er"],
-  ["agent", "Agent"],
-  ["listor", "Listor"],
-  ["kampanj", "Kampanj"],
-  ["avtal", "Pris och avtal"],
-  ["skicka", "Skicka"],
-] as const;
+
 const STORAGE_KEY = "rcsdirekt-uppstart";
 
 type Picked = { file: File; url: string; width?: number; height?: number };
@@ -83,13 +75,12 @@ const inputClass = "h-12 rounded-full bg-background px-5";
 
 function ReadMore({ links }: { links: [string, string][] }) {
   return (
-    <p className="mt-8 text-sm text-muted-foreground">
-      Läs mer:{" "}
-      {links.map(([href, label], index) => (
-        <span key={href}>
-          {index ? ", " : ""}
-          <a href={href} className="font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue">{label}</a>
-        </span>
+    <p className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      {links.map(([href, label]) => (
+        <a key={href} href={href} className="group inline-flex min-h-10 items-center gap-1 font-semibold text-logo-blue">
+          {label}
+          <ArrowRight aria-hidden className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+        </a>
       ))}
     </p>
   );
@@ -149,16 +140,17 @@ export function OnboardingPage() {
       <Input id={`u-${key}`} className={inputClass} value={answers[key] as string} onChange={(event) => set(key, event.target.value as never)} {...props} />
     </Field>
   );
-  // A free-text box at the end of each block, for what the customer is unsure of.
+  // A comment at the end of each block, for what the customer is unsure of; folded away until wanted.
   const notes = (key: "notesAgent" | "notesLists" | "notesCampaign" | "notesAgreement") => (
-    <div className="mt-6">
-      <Field id={`u-${key}`} label="Osäkra på något, eller vill ni lägga till något?" hint="Skriv fritt. Det ni inte vet än tar vi tillsammans.">
-        <Textarea id={`u-${key}`} rows={3} className="rounded-3xl bg-background px-5 py-3" value={answers[key]} onChange={(event) => set(key, event.target.value)} />
-      </Field>
-    </div>
+    <details className="group mt-6" open={Boolean(answers[key].trim()) || undefined}>
+      <summary className="inline-flex min-h-10 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-foreground hover:text-logo-blue [&::-webkit-details-marker]:hidden">
+        <Plus aria-hidden className="size-4 transition-transform duration-200 ease-out group-open:rotate-45" />
+        Osäkra på något? Skriv en kommentar
+      </summary>
+      <Textarea id={`u-${key}`} aria-label="Kommentar" rows={3} placeholder="Skriv fritt. Det ni inte vet än tar vi tillsammans." className="mt-2 rounded-3xl bg-background px-5 py-3" value={answers[key]} onChange={(event) => set(key, event.target.value)} />
+    </details>
   );
 
-  const gaps = missing(answers, { logo: Boolean(files.logo), banner: Boolean(files.banner) });
   // Only what we need to answer: who you are and where to reply. Everything else can come later.
   const canSend = Boolean(answers.company.trim() && /\S+@\S+\.\S+/.test(answers.fillerEmail));
   const allFiles: [string, Picked][] = [
@@ -225,20 +217,8 @@ export function OnboardingPage() {
 
   return (
     <Shell>
-      <nav aria-label="Delar i guiden" className="mx-auto max-w-3xl">
-        <ol className="scrollbar-none -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:justify-between sm:px-0">
-          {BLOCKS.map(([id, label], index) => (
-            <li key={id} className="shrink-0">
-              <a href={`#${id}`} className="flex h-11 items-center gap-2 rounded-full pl-1.5 pr-4 text-sm font-semibold text-muted-foreground transition-colors duration-150 hover:bg-primary-soft hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                <NumberDrop n={index + 1} className="size-8 text-sm" />
-                {label}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
 
-      <div className="mx-auto mt-8 max-w-3xl">
+      <div className="mx-auto max-w-3xl">
         <div className="space-y-6">
           <Block id="om-er" n={1} title="Om er" intro="Det enda vi behöver för att kunna svara. Resten fyller ni i det ni vet, och skickar när ni vill.">
             <div className="grid gap-5 sm:grid-cols-2">
@@ -430,31 +410,9 @@ export function OnboardingPage() {
               <ReadMore links={[["/blogg/vad-kostar-rcs", "Vad kostar RCS?"]]} />
                       </Block>
 
-          <Block id="skicka" n={6} title="Skicka" intro="Skicka det ni har. Det som saknas kan ni skicka senare, eller ta med oss när vi hör av oss.">
-            <ul className="space-y-3">
-              {BLOCKS.slice(0, 5).map(([id, label]) => {
-                const gap = gaps[label] ?? [];
-                return (
-                  <li key={id} className="flex items-start justify-between gap-3 rounded-2xl bg-muted p-4">
-                    <div>
-                      <p className="flex items-center gap-2 font-bold">
-                        {gap.length ? <AlertTriangle aria-hidden className="size-4 text-logo-blue" /> : <Check aria-hidden className="size-4 text-logo-blue" />}
-                        {label}
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">{gap.length ? `Saknas: ${gap.join(", ")}.` : "Allt är ifyllt."}</p>
-                    </div>
-                    <a href={`#${id}`} className="inline-flex min-h-10 shrink-0 items-center text-sm font-semibold underline underline-offset-4 hover:text-logo-blue">Gå dit</a>
-                  </li>
-                );
-              })}
-            </ul>
-            {forgotten.length && !allFiles.length ? (
-              <p className="mt-4 text-sm"><Warning>Filerna ni valde förra gången ({forgotten.join(", ")}) behöver väljas igen.</Warning></p>
-            ) : null}
-            <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-              Svaren och filerna hanteras enligt vår <Link to="/integritetspolicy" className="font-semibold underline underline-offset-4">integritetspolicy</Link>. Har ni frågor? Läs <Link to="/vanliga-fragor" className="font-semibold underline underline-offset-4 hover:text-logo-blue">vanliga frågor</Link>.
-            </p>
-          </Block>
+          <p className="px-1 text-xs leading-relaxed text-muted-foreground">
+            Svaren och filerna hanteras enligt vår <Link to="/integritetspolicy" className="font-semibold underline underline-offset-4">integritetspolicy</Link>. Har ni frågor? Läs <Link to="/vanliga-fragor" className="font-semibold underline underline-offset-4 hover:text-logo-blue">vanliga frågor</Link>.
+          </p>
 
           {/* Always within reach, so nobody gets stuck: sends what is filled in so far. */}
           <div className="sticky bottom-4 z-10 rounded-2xl border border-border bg-background/95 p-4 shadow-card backdrop-blur-sm">
@@ -471,6 +429,7 @@ export function OnboardingPage() {
                 {status === "failed" ? <span className="font-semibold text-destructive">Det gick inte att skicka. Försök igen om en stund eller kontakta oss.</span>
                   : status === "files" ? <span className="font-semibold text-destructive">Någon av filerna gick inte att ta emot. Kontrollera format och storlek och försök igen.</span>
                   : tooBig ? <span className="font-semibold text-destructive">Filerna är större än 28 MB tillsammans. Ta bort någon film och skicka den efteråt.</span>
+                  : forgotten.length && !allFiles.length ? <span className="font-semibold">Filerna ni valde förra gången behöver väljas igen.</span>
                   : canSend ? "Ni kan skicka nu och komplettera senare."
                   : "Fyll i företagsnamn och er e-post först, så kan ni skicka."}
               </p>
