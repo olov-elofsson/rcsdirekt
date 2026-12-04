@@ -9,6 +9,11 @@ export const FAQ: Faq[] = [
     links: [["/blogg/vad-ar-rcs", "Vad är RCS?"]],
   },
   {
+    question: "Vad är RCS Business Messaging?",
+    answer: "RCS från företag: meddelanden från en registrerad och verifierad avsändare med namn, logotyp, bilder och knappar. Google kallar tjänsten RCS for Business.",
+    links: [["/blogg/vad-ar-rcs-business-messaging", "Vad är RCS Business Messaging (RBM)?"]],
+  },
+  {
     question: "Vad skiljer RCS från SMS?",
     answer: "RCS visar ert namn och er logotyp, kan innehålla bilder och knappar och ger besked om leverans och läsning.",
     links: [["/blogg/rcs-vs-sms", "Vad skiljer RCS från SMS och MMS?"]],
@@ -37,6 +42,16 @@ export const FAQ: Faq[] = [
     question: "Vad händer om mottagaren saknar RCS?",
     answer: "Ni väljer själva: ett SMS i stället, eller inget alls.",
     links: [["/blogg/mottagare-utan-rcs", "Vad händer om mottagaren saknar RCS?"]],
+  },
+  {
+    question: "Hur många når RCS i Sverige?",
+    answer: "I våra utskick i början av december 2026 levererades 44 procent av meddelandena till giltiga svenska nummer som RCS. Underlaget är litet, och resten kan få sms som reserv.",
+    links: [["/blogg/rcs-statistik-sverige", "Hur många når RCS i Sverige?"]],
+  },
+  {
+    question: "Är RCS från företag säkert?",
+    answer: "En verifierad avsändare visar namn, logotyp och en bock som inte går att lägga till för hand. Meddelandet är krypterat på vägen men inte end-to-end-krypterat.",
+    links: [["/blogg/ar-rcs-fran-foretag-sakert", "Är RCS från företag säkert?"]],
   },
   {
     question: "Hur registreras avsändaren, och hur lång tid tar det?",

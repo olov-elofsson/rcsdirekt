@@ -30,8 +30,34 @@ export async function splitContent() {
     minutes: readingMinutes(article),
   }));
   writeFileSync(new URL("article-list.json", folder), JSON.stringify(list) + "\n");
+  // llms.txt for AI search tools: what the site is and every visible article, rebuilt with the content.
+  writeFileSync(new URL("../public/llms.txt", import.meta.url), llmsText(list));
 
   return [...parts, "article-list", "sources"];
+}
+
+/** The site and its articles as llms.txt (llmstxt.org): a title, a summary and lists of links. */
+export function llmsText(list: { slug: string; title: string; description: string }[]) {
+  const site = "https://rcsdirekt.se";
+  const line = (title: string, path: string, description: string) => `- [${title}](${site}${path}): ${description}`;
+  return [
+    "# rcsdirekt.se",
+    "",
+    "> rcsdirekt.se skickar RCS för svenska företag, från webben eller via API, med bilder, knappar och verifierad avsändare. Priset är per meddelande, utan månadsavgift. Sajten är på svenska.",
+    "",
+    "## Sidor",
+    "",
+    line("Priser", "/priser", "Listpris per meddelande för RCS Basic, Single och Conversation, per svensk operatör."),
+    line("För utvecklare", "/utvecklare", "API och webhooks för att skicka RCS och ta emot status och svar."),
+    line("Vanliga frågor", "/vanliga-fragor", "Korta svar om RCS för företag, med länkar till artiklarna."),
+    line("Regler för RCS-utskick", "/regler", "Samtycke, marknadsföringslagen och GDPR för den som skickar RCS."),
+    line("Om oss", "/om-oss", "Företaget bakom rcsdirekt.se."),
+    "",
+    "## Artiklar",
+    "",
+    ...list.map((article) => line(article.title, `/blogg/${article.slug}`, article.description)),
+    "",
+  ].join("\n");
 }
 
 if (import.meta.main) console.log(`[content] Split into ${(await splitContent()).join(", ")}.`);
