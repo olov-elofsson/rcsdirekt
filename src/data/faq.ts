@@ -56,7 +56,7 @@ export const FAQ: Faq[] = [
   {
     question: "Hur registreras avsändaren, och hur lång tid tar det?",
     answer: "Ni lämnar namn, logotyp och beskrivning, och en kontaktperson hos er godkänner. Godkännandet tar normalt 1 till 3 arbetsdagar.",
-    links: [["/blogg/verifierad-avsandare", "Vad betyder verifierad avsändare?"]],
+    links: [["/blogg/verifierad-avsandare", "Vad betyder verifierad avsändare i RCS?"]],
   },
   {
     question: "Kan vi testa innan vi skickar?",
@@ -71,7 +71,7 @@ export const FAQ: Faq[] = [
   {
     question: "Hur ska mottagarlistan se ut?",
     answer: "En rad per mottagare med mobilnummer, gärna med förnamn.",
-    links: [["/blogg/mottagarlista-rcs", "Hur ska mottagarlistan se ut?"]],
+    links: [["/blogg/mottagarlista-rcs", "Hur ska mottagarlistan för RCS se ut?"]],
   },
   {
     question: "Vilka mått gäller för bilder och knappar?",
@@ -81,7 +81,7 @@ export const FAQ: Faq[] = [
   {
     question: "Vad kan vi mäta?",
     answer: "Hur många meddelanden som levererats och lästs, och vilka knappar och länkar mottagarna tryckt på.",
-    links: [["/blogg/mata-rcs-utskick", "Vad kan man mäta i ett RCS-utskick?"]],
+    links: [["/blogg/mata-rcs-utskick", "Vad kan du mäta i ett RCS-utskick?"]],
   },
   {
     question: "Kan mottagaren svara?",
@@ -91,6 +91,6 @@ export const FAQ: Faq[] = [
   {
     question: "Kan vi koppla vårt eget system?",
     answer: "Ja, via vårt API och webhooks.",
-    links: [["/blogg/rcs-api-webhooks", "Hur fungerar RCS API och webhooks?"], ["/utvecklare", "För utvecklare"]],
+    links: [["/blogg/rcs-api-webhooks", "Hur fungerar RCS-API och webhooks?"], ["/utvecklare", "För utvecklare"]],
   },
 ];

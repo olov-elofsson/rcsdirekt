@@ -1800,7 +1800,7 @@
       },
       {
         "slug": "verifierad-avsandare",
-        "title": "Vad betyder verifierad avsändare?",
+        "title": "Vad betyder verifierad avsändare i RCS?",
         "description": "Verifieringen kontrollerar att RCS-avsändaren hör ihop med varumärket den företräder. I Google Meddelanden ser kunden då företagets namn, logotyp och en verifieringsmarkering.",
         "category": "Företag",
         "keywords": [
@@ -1938,7 +1938,7 @@
       },
       {
         "slug": "rcs-api-webhooks",
-        "title": "Hur fungerar RCS API och webhooks?",
+        "title": "Hur fungerar RCS-API och webhooks?",
         "description": "Med ett RCS API kan dina system begära ett utskick, och via webhooks får de senare veta vad som hände: leverans, läsning och kundens svar. Att API:et har tagit emot begäran betyder ännu inte att telefonen har fått meddelandet.",
         "category": "Teknik",
         "keywords": [
@@ -2066,7 +2066,7 @@
         "slug": "rcs-pa-iphone",
         "title": "Vad krävs för RCS på iPhone?",
         "description": "RCS fungerar i iPhones app Meddelanden från iOS 18, men din operatör måste också ha stöd. I Sverige har Tele2 och Comviq öppnat för alla kunder, och hos Tre och Hallon fungerar det i en testversion av iOS.",
-        "category": "Grunder",
+        "category": "Mobil & operatörer",
         "keywords": [
           "rcs iphone",
           "rcs ios",
@@ -2439,7 +2439,7 @@
         "slug": "rcs-basic-single-conversation",
         "title": "Vad betyder Basic, Single och Conversation?",
         "description": "Basic, Single och Conversation är de nivåer som operatörerna debiterar RCS för företag efter. De beskriver vad meddelandet innehåller och om kunden svarar, och de är inga abonnemang.",
-        "category": "Meddelandedesign",
+        "category": "Företag",
         "keywords": [
           "rcs basic",
           "rcs single",
@@ -2743,7 +2743,7 @@
             "id": "operatorer",
             "title": "Läget hos operatörerna",
             "paragraphs": [
-              "Sammanställningen gäller november 2026 och uppdateras när fler operatörer öppnar för RCS. Uppgifterna om Tre och Hallon gäller testversionen av iOS 27.3."
+              "Sammanställningen kontrollerades senast den 4 december 2026 och uppdateras när fler operatörer öppnar för RCS. Uppgifterna om Tre och Hallon gäller testversionen av iOS 27.3."
             ],
             "points": [
               "Tele2: öppet för alla kunder",
@@ -2828,7 +2828,7 @@
             "title": "Så kontrollerar du att RCS är påslaget",
             "paragraphs": [
               "Telefonen behöver iOS 18 eller senare. Öppna Inställningar, välj Appar och sedan Meddelanden. Finns valet RCS-meddelanden kan du slå på det där. Saknas det har din operatör ännu inte öppnat för RCS, eller så behöver telefonen en nyare version av iOS.",
-              "Bubblans färg visar inte om RCS används, eftersom både SMS och RCS visas i grönt. Titta i stället i skrivfältet, där det står RCS-meddelande när samtalet går som RCS."
+              "Bubblans färg visar inte om RCS används, eftersom både SMS och RCS visas i grönt. Titta i stället i skrivfältet, där det står Textmeddelande • RCS när samtalet går som RCS."
             ],
             "points": [],
             "sources": [
@@ -3161,7 +3161,7 @@
       },
       {
         "slug": "rcs-iphone-android-skillnader",
-        "title": "Vad skiljer RCS från företag på iPhone och Android?",
+        "title": "Hur ser RCS från företag ut på iPhone och Android?",
         "description": "Ett RCS-meddelande från ett företag ser inte likadant ut på iPhone som på Android. Vem som kan ta emot det, hur knappar och bilder visas och var meddelandet hamnar skiljer sig. Här går vi igenom skillnaderna och hur du utformar ett meddelande som fungerar på båda.",
         "category": "Meddelandedesign",
         "keywords": [
@@ -3861,7 +3861,7 @@
       },
       {
         "slug": "mottagarlista-rcs",
-        "title": "Hur ska mottagarlistan se ut?",
+        "title": "Hur ska mottagarlistan för RCS se ut?",
         "description": "En rad per mottagare med mobilnummer räcker. Lägg till förnamn om ni vill tilltala mottagaren personligt.",
         "category": "Företag",
         "keywords": [
@@ -4004,7 +4004,7 @@
       },
       {
         "slug": "mata-rcs-utskick",
-        "title": "Vad kan man mäta i ett RCS-utskick?",
+        "title": "Vad kan du mäta i ett RCS-utskick?",
         "description": "Ni ser hur många som fått meddelandet, hur många som läst det och vad de tryckt på.",
         "category": "Företag",
         "keywords": [
@@ -4722,7 +4722,7 @@
             "id": "foretag",
             "title": "Meddelanden från företag",
             "paragraphs": [
-              "Ett företag som skickar RCS visas med namn och logotyp överst i samtalet. Det går att stänga av RCS-meddelanden från företag under samma inställning. Mer om hur de ser ut står i [Vad skiljer RCS från företag på iPhone och Android?](/blogg/rcs-iphone-android-skillnader)."
+              "Ett företag som skickar RCS visas med namn och logotyp överst i samtalet. Det går att stänga av RCS-meddelanden från företag under samma inställning. Mer om hur de ser ut står i [Hur ser RCS från företag ut på iPhone och Android?](/blogg/rcs-iphone-android-skillnader)."
             ],
             "points": [],
             "sources": [
@@ -4822,11 +4822,11 @@
       },
       {
         "from": "aktivera-rcs",
-        "to": "vad-ar-rcs"
+        "to": "rcs-chatt"
       },
       {
         "from": "ar-rcs-sakert",
-        "to": "vad-ar-rcs"
+        "to": "ar-rcs-fran-foretag-sakert"
       },
       {
         "from": "rcs-historia",
@@ -4850,11 +4850,11 @@
       },
       {
         "from": "rcs-marknadsforing",
-        "to": "rcs-for-foretag"
+        "to": "rcs-exempel-bransch"
       },
       {
         "from": "rcs-e-handel",
-        "to": "rcs-for-foretag"
+        "to": "rcs-exempel-bransch"
       },
       {
         "from": "rcs-kundservice",
@@ -4862,15 +4862,15 @@
       },
       {
         "from": "rcs-bokningspaminnelser",
-        "to": "rcs-for-foretag"
+        "to": "rcs-exempel-bransch"
       },
       {
         "from": "rcs-leveransnotiser",
-        "to": "rcs-for-foretag"
+        "to": "rcs-exempel-bransch"
       },
       {
         "from": "rcs-restaurang-cafe",
-        "to": "rcs-for-foretag"
+        "to": "rcs-exempel-bransch"
       },
       {
         "from": "rcs-roi",
@@ -4878,7 +4878,7 @@
       },
       {
         "from": "rcs-kampanjplan",
-        "to": "rcs-for-foretag"
+        "to": "rcs-exempel-bransch"
       },
       {
         "from": "rcs-tonalitet",
@@ -4978,11 +4978,11 @@
       },
       {
         "from": "begrepp-rbm",
-        "to": "vad-ar-rcs"
+        "to": "vad-ar-rcs-business-messaging"
       },
       {
         "from": "begrepp-rcs-chatt",
-        "to": "vad-ar-rcs"
+        "to": "rcs-chatt"
       },
       {
         "from": "begrepp-rcs-klient",
@@ -5058,11 +5058,11 @@
       },
       {
         "from": "rcs-meddelandekanal",
-        "to": "rcs-basic-single-conversation"
+        "to": "textmeddelande-rcs-iphone"
       },
       {
         "from": "rcs-iphone-grona-bubblor",
-        "to": "rcs-pa-iphone"
+        "to": "textmeddelande-rcs-iphone"
       },
       {
         "from": "rcs-roaming",
@@ -5350,7 +5350,7 @@
       },
       {
         "from": "rcs-kostnad-reservkanal",
-        "to": "vad-kostar-rcs"
+        "to": "ar-rcs-dyrare-an-sms"
       },
       {
         "from": "rcs-debitering-status",
@@ -5366,7 +5366,7 @@
       },
       {
         "from": "rcs-upphandling-fragor",
-        "to": "rcs-for-foretag"
+        "to": "valja-rcs-leverantor"
       },
       {
         "from": "rcs-rackvidd-foretagsiphone",

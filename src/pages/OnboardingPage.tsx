@@ -302,7 +302,7 @@ export function OnboardingPage() {
                 </div>
               </Group>
               {notes("notesAgent")}
-              <ReadMore links={[["/blogg/verifierad-avsandare", "Vad betyder verifierad avsändare?"]]} />
+              <ReadMore links={[["/blogg/verifierad-avsandare", "Vad betyder verifierad avsändare i RCS?"]]} />
                       </Block>
 
           <Block id="listor" n={3} title="Mottagarlista" intro="Vi behöver veta om er mottagarlista. Själva listan läser ni in i portalen när kontot är klart.">
@@ -316,7 +316,7 @@ export function OnboardingPage() {
                 {text("numbersFrom", "Var kommer numren ifrån?", { placeholder: "Till exempel kundklubben eller bokningar på webben" })}
               </div>
               {notes("notesLists")}
-              <ReadMore links={[["/blogg/mottagarlista-rcs", "Hur ska mottagarlistan se ut?"], ["/blogg/samtycke-och-avregistrering-rcs", "Samtycke och avregistrering"]]} />
+              <ReadMore links={[["/blogg/mottagarlista-rcs", "Hur ska mottagarlistan för RCS se ut?"], ["/blogg/samtycke-och-avregistrering-rcs", "Samtycke och avregistrering"]]} />
                       </Block>
 
           <Block id="kampanj" n={4} title="Första kampanjen" intro="Ett mål och en knapp. Vi bygger utkastet och testar på era nummer innan något skickas.">

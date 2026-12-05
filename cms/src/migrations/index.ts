@@ -73,6 +73,7 @@ import * as migration_20261201_100000_ios_screenshots from './20261201_100000_io
 import * as migration_20261203_084054_onboarding from './20261203_084054_onboarding';
 import * as migration_20261203_100000_onboarding_articles from './20261203_100000_onboarding_articles';
 import * as migration_20261204_100000_ai_articles from './20261204_100000_ai_articles';
+import * as migration_20261205_100000_titles_topics from './20261205_100000_titles_topics';
 
 export const migrations = [
   {
@@ -451,5 +452,10 @@ export const migrations = [
     up: migration_20261204_100000_ai_articles.up,
     down: migration_20261204_100000_ai_articles.down,
     name: '20261204_100000_ai_articles',
+  },
+  {
+    up: migration_20261205_100000_titles_topics.up,
+    down: migration_20261205_100000_titles_topics.down,
+    name: '20261205_100000_titles_topics',
   },
 ];
