@@ -75,6 +75,7 @@ import * as migration_20261203_100000_onboarding_articles from './20261203_10000
 import * as migration_20261204_100000_ai_articles from './20261204_100000_ai_articles';
 import * as migration_20261205_100000_titles_topics from './20261205_100000_titles_topics';
 import * as migration_20261205_110000_statistics_general from './20261205_110000_statistics_general';
+import * as migration_20261205_120000_search_articles from './20261205_120000_search_articles';
 
 export const migrations = [
   {
@@ -463,5 +464,10 @@ export const migrations = [
     up: migration_20261205_110000_statistics_general.up,
     down: migration_20261205_110000_statistics_general.down,
     name: '20261205_110000_statistics_general',
+  },
+  {
+    up: migration_20261205_120000_search_articles.up,
+    down: migration_20261205_120000_search_articles.down,
+    name: '20261205_120000_search_articles',
   },
 ];
