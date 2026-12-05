@@ -45,7 +45,7 @@ export const FAQ: Faq[] = [
   },
   {
     question: "Hur många når RCS i Sverige?",
-    answer: "I våra utskick i början av december 2026 levererades 44 procent av meddelandena till giltiga svenska nummer som RCS. Underlaget är litet, och resten kan få sms som reserv.",
+    answer: "I våra utskick i början av december 2026 levererades drygt fyra av tio meddelanden till giltiga svenska nummer som RCS. Underlaget är litet, och resten kan få sms som reserv.",
     links: [["/blogg/rcs-statistik-sverige", "Hur många når RCS i Sverige?"]],
   },
   {

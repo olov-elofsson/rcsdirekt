@@ -1347,7 +1347,7 @@
         "id": "rcsdirekt-statistik",
         "title": "rcsdirekt.se: Leveransstatistik för RCS, december 2026",
         "url": "https://rcsdirekt.se/blogg/rcs-statistik-sverige",
-        "finding": "Från 30 november till 2 december 2026 gick 218 RCS-meddelanden via rcsdirekt.se till giltiga svenska mobilnummer. 95 levererades som RCS (44 procent) och 123 kunde inte tas emot som RCS. Av de levererade öppnades 59 (62 procent), och 5 mottagare tryckte på en länk.",
+        "finding": "I början av december 2026 levererades drygt fyra av tio RCS-meddelanden som gick via rcsdirekt.se till giltiga svenska mobilnummer som RCS. Resten kunde inte tas emot som RCS. Ungefär sex av tio av de levererade öppnades, och omkring en av tjugo ledde till ett tryck på en länk.",
         "implication": "Det är egna mätningar från ett litet underlag, nästan helt ett och samma utskick. Siffrorna visar en storleksordning, inte hur det ser ut för alla svenska mobiler."
       },
       {
@@ -4589,7 +4589,7 @@
       {
         "slug": "rcs-statistik-sverige",
         "title": "Hur många når RCS i Sverige? Siffror från våra utskick",
-        "description": "I våra utskick i början av december 2026 levererades 44 procent av meddelandena till giltiga svenska nummer som RCS. 62 procent av de levererade öppnades. Underlaget är litet, och vi uppdaterar siffrorna när det växer.",
+        "description": "I våra utskick i början av december 2026 levererades drygt fyra av tio meddelanden till giltiga svenska nummer som RCS, och ungefär sex av tio av dem öppnades. Underlaget är litet, och vi uppdaterar siffrorna när det växer.",
         "category": "Företag",
         "keywords": [
           "rcs statistik sverige",
@@ -4607,13 +4607,13 @@
             "id": "siffrorna",
             "title": "Siffrorna",
             "paragraphs": [
-              "Från 30 november till 2 december 2026 gick 218 RCS-meddelanden via rcsdirekt.se till giltiga svenska mobilnummer, nästan alla i ett utskick den 1 december. Meddelanden som stoppades av fel i vår egen uppsättning, avbröts eller gick till ogiltiga nummer är inte med."
+              "Siffrorna gäller RCS-meddelanden som gick via rcsdirekt.se till giltiga svenska mobilnummer i början av december 2026, nästan alla i ett och samma utskick. Meddelanden som stoppades av fel i vår egen uppsättning, avbröts eller gick till ogiltiga nummer är inte med."
             ],
             "points": [
-              "**Levererade som RCS:** 95 av 218, alltså 44 procent.",
-              "**Kunde inte tas emot som RCS:** 123 av 218, alltså 56 procent.",
-              "**Öppnade:** 59 av de 95 levererade, alltså 62 procent.",
-              "**Tryckte på en länk:** 5 av de 95 levererade, alltså 5 procent."
+              "**Levererade som RCS:** drygt fyra av tio meddelanden.",
+              "**Kunde inte tas emot som RCS:** knappt sex av tio.",
+              "**Öppnade:** ungefär sex av tio av de levererade.",
+              "**Tryckte på en länk:** omkring en av tjugo av de levererade."
             ],
             "sources": [
               "rcsdirekt-statistik"
