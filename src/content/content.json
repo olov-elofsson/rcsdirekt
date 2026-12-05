@@ -2439,7 +2439,7 @@
         "slug": "rcs-basic-single-conversation",
         "title": "Vad betyder Basic, Single och Conversation?",
         "description": "Basic, Single och Conversation är de nivåer som operatörerna debiterar RCS för företag efter. De beskriver vad meddelandet innehåller och om kunden svarar, och de är inga abonnemang.",
-        "category": "Företag",
+        "category": "Meddelandedesign",
         "keywords": [
           "rcs basic",
           "rcs single",

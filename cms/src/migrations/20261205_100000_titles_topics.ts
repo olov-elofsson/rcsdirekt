@@ -1,7 +1,7 @@
 import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-postgres'
 
-// Content change: titles and topics reviewed (December 2026). Two articles move to the topic they
-// are about, and five titles get clearer: one was ambiguous, one said "man" where the blog says
+// Content change: titles and topics reviewed (December 2026). RCS on iPhone moves to the topic it is
+// about (Basic, Single and Conversation stays where it is, the owner's call), and five titles get clearer: one was ambiguous, one said "man" where the blog says
 // "du", and three lacked the word RCS. Link texts that repeat an old title follow. Only exact old
 // values are changed, so later edits in the CMS are kept.
 const TITLES: [slug: string, from: string, to: string][] = [
@@ -12,7 +12,6 @@ const TITLES: [slug: string, from: string, to: string][] = [
   ['mata-rcs-utskick', 'Vad kan man mäta i ett RCS-utskick?', 'Vad kan du mäta i ett RCS-utskick?'],
 ]
 const TOPICS: [slug: string, from: string, to: string][] = [
-  ['rcs-basic-single-conversation', 'Meddelandedesign', 'Företag'],
   ['rcs-pa-iphone', 'Grunder', 'Mobil & operatörer'],
 ]
 const linkText = (text: string) => TITLES.reduce((acc, [, from, to]) => acc.split(`[${from}](`).join(`[${to}](`), text)
