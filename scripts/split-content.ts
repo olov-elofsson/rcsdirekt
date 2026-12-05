@@ -32,6 +32,8 @@ export async function splitContent() {
   writeFileSync(new URL("article-list.json", folder), JSON.stringify(list) + "\n");
   // llms.txt for AI search tools: what the site is and every visible article, rebuilt with the content.
   writeFileSync(new URL("../public/llms.txt", import.meta.url), llmsText(list));
+  // The sitemap follows the same list, so new articles reach Google without a hand edit.
+  writeFileSync(new URL("../public/sitemap.xml", import.meta.url), sitemapXml(list));
 
   return [...parts, "article-list", "sources"];
 }
@@ -56,6 +58,22 @@ export function llmsText(list: { slug: string; title: string; description: strin
     "## Artiklar",
     "",
     ...list.map((article) => line(article.title, `/blogg/${article.slug}`, article.description)),
+    "",
+  ].join("\n");
+}
+
+// Public pages besides the articles; /uppstart is noindex and stays out.
+const PAGES = ["/", "/priser", "/video-generator", "/skapa-konto", "/om-oss", "/kontakt", "/utvecklare", "/integritetspolicy", "/villkor", "/blogg", "/regler", "/vanliga-fragor"];
+
+/** sitemap.xml with the public pages and every visible article, with its publication date. */
+export function sitemapXml(list: { slug: string; published?: string }[]) {
+  const url = (path: string, lastmod?: string) => `  <url><loc>https://rcsdirekt.se${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...PAGES.map((path) => url(path)),
+    ...list.map((article) => url(`/blogg/${article.slug}`, article.published)),
+    "</urlset>",
     "",
   ].join("\n");
 }
