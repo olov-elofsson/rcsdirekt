@@ -23,7 +23,7 @@ export const Route = createFileRoute("/api/rcs-test")({
       const phone = parsed.success ? swedishMobile(parsed.data.phone) : undefined;
       if (!parsed.success || !phone) return refuse("invalid", 400);
       if (!rcsTestEnabled()) return refuse("unavailable", 503);
-      if (await tooManyLeads(request)) return refuse("limit", 429);
+      if (await tooManyLeads(request, "rcstest")) return refuse("limit", 429);
       // Before the number is reserved, so a phone without RCS can try again when it has it.
       if ((await canReceiveRcs(phone)) === false) return refuse("norcs", 422);
       // The approval in the form covers the reminder, so every test may get one.
