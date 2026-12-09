@@ -1,7 +1,7 @@
 // Server side of the test message on the start page: sends through our own messaging account and
 // keeps the record in the CMS. Everything is off until the Cloud Run service has
 // RCS_API_BASE_URL, RCS_API_KEY and RCS_TEST_ENABLED=1 (and LEAD_API_KEY, as the other forms).
-import type { Content } from "./flow";
+import { plainVersion, type Content } from "./flow";
 
 const CMS_URL = (process.env["CMS_URL"] || "https://rcsdirekt-cms-631487523529.europe-west1.run.app").replace(/\/$/, "");
 
@@ -47,14 +47,26 @@ export async function canReceiveRcs(phone: string): Promise<boolean | "unknown">
 
 /** Sends one message. No SMS fallback: the point of the test is to see RCS. */
 export async function sendRcs(phone: string, content: Content): Promise<boolean> {
+  if (await sendOnce(phone, content)) return true;
+  // A carousel, or a calendar or map button, may be turned down where a plain message is not;
+  // then the customer gets the same answer as text with ordinary buttons.
+  const plain = plainVersion(content);
+  if (!plain) return false;
+  console.warn("RCS rich message turned down, sending it as text");
+  return sendOnce(phone, plain);
+}
+
+async function sendOnce(phone: string, content: Content): Promise<boolean> {
   const sender = config()?.sender;
   const response = await api("/rcs/2/messages", { messages: [{ sender, destinations: [{ to: phone }], content }] });
   if (!response?.ok) {
     if (response) console.error("RCS send failed", response.status, (await response.text().catch(() => "")).slice(0, 300));
     return false;
   }
-  const data = (await response.json().catch(() => null)) as { messages?: { status?: { groupName?: string } }[] } | null;
-  return data?.messages?.[0]?.status?.groupName !== "REJECTED";
+  const data = (await response.json().catch(() => null)) as { messages?: { status?: { groupName?: string; description?: string } }[] } | null;
+  const status = data?.messages?.[0]?.status;
+  if (status?.groupName === "REJECTED") console.error("RCS send rejected", status.description ?? "");
+  return status?.groupName !== "REJECTED";
 }
 
 type CmsAnswer<T> = { status: number; data: (T & { error?: string }) | null };

@@ -33,8 +33,13 @@ export const Route = createFileRoute("/api/rcs-inbound")({
         if (before.status === "stopped") continue;
         const decision = first.kind === "text" ? decide(message, { fromPrice, earlierTexts: before.textReplies }) : first;
         if (!decision?.answer) continue;
-        if (await sendRcs(message.phone, decision.answer)) await recordEvent(message.phone, "auto", decision.answerName);
-        else await recordEvent(message.phone, "failed", decision.answerName);
+        if (!(await sendRcs(message.phone, decision.answer))) {
+          await recordEvent(message.phone, "failed", decision.answerName);
+          continue;
+        }
+        // A second message, such as the explanation after a file, follows the first.
+        if (decision.followUp && !(await sendRcs(message.phone, decision.followUp))) await recordEvent(message.phone, "failed", `${decision.answerName} (fortsättning)`);
+        await recordEvent(message.phone, "auto", decision.answerName);
       }
       // A 5xx makes the provider deliver the batch again, which is right when nothing was saved.
       return failed ? Response.json({ error: "unavailable" }, { status: 502 }) : Response.json({ ok: true });
