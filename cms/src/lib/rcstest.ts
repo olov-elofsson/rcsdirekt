@@ -72,7 +72,8 @@ export const startRcsTest: PayloadHandler = async (req) => {
   const now = new Date()
   try {
     const row = await find(req, phone)
-    const refusal = startRefusal(row, now.getTime())
+    // The website sets again for its own test numbers; a stop still holds for them.
+    const refusal = data.again === true && row?.status !== 'stopped' ? undefined : startRefusal(row, now.getTime())
     if (refusal) return Response.json({ error: refusal }, { status: refusal === 'stopped' ? 409 : 429 })
     const line = `Testet beställt på startsidan${remind ? ', med ja till en påminnelse' : ''}`
     const values = { status: 'sent' as const, remind, remindedAt: null, lastSentAt: now.toISOString() }

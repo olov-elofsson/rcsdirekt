@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { tooManyLeads } from "@/lib/inquiries/rate-limit";
 import { firstMessage } from "@/lib/rcs-test/flow";
 import { rcsTestSchema, swedishMobile } from "@/lib/rcs-test/phone";
-import { canReceiveRcs, rcsTestEnabled, recordEvent, sendRcs, startTest } from "@/lib/rcs-test/rcs.server";
+import { alwaysAllowed, canReceiveRcs, rcsTestEnabled, recordEvent, sendRcs, startTest } from "@/lib/rcs-test/rcs.server";
 import { allowedUploadOrigin } from "@/lib/rcs-video/upload-rules";
 
 const refuse = (error: string, status: number) => Response.json({ error }, { status });
@@ -23,11 +23,13 @@ export const Route = createFileRoute("/api/rcs-test")({
       const phone = parsed.success ? swedishMobile(parsed.data.phone) : undefined;
       if (!parsed.success || !phone) return refuse("invalid", 400);
       if (!rcsTestEnabled()) return refuse("unavailable", 503);
-      if (await tooManyLeads(request)) return refuse("limit", 429);
+      // Our own test numbers skip both limits, so we can try the flow as often as we need.
+      const own = alwaysAllowed(phone);
+      if (!own && (await tooManyLeads(request, "rcstest"))) return refuse("limit", 429);
       // Before the number is reserved, so a phone without RCS can try again when it has it.
       if ((await canReceiveRcs(phone)) === false) return refuse("norcs", 422);
       // The approval in the form covers the reminder, so every test may get one.
-      const started = await startTest(phone, true);
+      const started = await startTest(phone, true, own);
       if (started !== "ok") return refuse(started, started === "recent" ? 429 : started === "stopped" ? 409 : 502);
       if (!(await sendRcs(phone, firstMessage))) {
         // Marked as failed in the CMS, which also lets the number try again without waiting a day.

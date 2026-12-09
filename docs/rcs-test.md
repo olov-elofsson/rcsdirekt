@@ -29,6 +29,7 @@ Den som skriver fritt i chatten får ett kvitto första gången. Svara sedan sj�
    | `RCS_TEST_SENDER` | `rcsdirekt` (förvalt) |
    | `RCS_WEBHOOK_SECRET` | Ett långt slumpat lösenord för webhooken (hemlighet) |
    | `RCS_CRON_SECRET` | Ett långt slumpat lösenord för påminnelserna (hemlighet) |
+   | `RCS_TEST_ALWAYS_ALLOW` | Våra egna testnummer, kommaseparerade. De får testet hur ofta som helst, men aldrig efter STOPP. |
    | `RCS_TEST_ENABLED` | `1` när allt nedan är klart. Utan den syns inte formuläret. |
 
    `LEAD_API_KEY` och `CMS_URL` finns redan för de andra formulären.

@@ -71,9 +71,21 @@ async function cms<T>(path: string, body: unknown): Promise<CmsAnswer<T>> {
   return { status: response.status, data: (await response.json().catch(() => null)) as CmsAnswer<T>["data"] };
 }
 
+/**
+ * Numbers that may always get the test, for our own testing: no limit per visitor and no limit
+ * per day. Kept in RCS_TEST_ALWAYS_ALLOW (comma separated) rather than in the code, since the
+ * repository is public.
+ */
+export function alwaysAllowed(phone: string): boolean {
+  return (process.env["RCS_TEST_ALWAYS_ALLOW"] ?? "")
+    .split(",")
+    .map((item) => item.replace(/\D/g, ""))
+    .some((item) => item !== "" && item === phone);
+}
+
 /** Reserves the number for a test. `recent` and `stopped` are the CMS saying no. */
-export async function startTest(phone: string, remind: boolean): Promise<"ok" | "recent" | "stopped" | "unavailable"> {
-  const { status, data } = await cms<{ ok?: boolean }>("start", { phone, remind });
+export async function startTest(phone: string, remind: boolean, again = false): Promise<"ok" | "recent" | "stopped" | "unavailable"> {
+  const { status, data } = await cms<{ ok?: boolean }>("start", { phone, remind, again });
   if (status === 201) return "ok";
   return data?.error === "recent" || data?.error === "stopped" ? data.error : "unavailable";
 }

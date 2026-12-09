@@ -21,26 +21,34 @@ export const RCS_TEST_OVERHANG = "2.75rem";
 
 /** The card itself: what you get on the left, the field and the button on the right. */
 export function RcsTestCard() {
+  // A refusal takes the place of the line under the heading, so the card never grows.
+  const [problem, setProblem] = useState<string>();
+  const problemId = useId();
   return (
     <div className="relative z-10 mx-auto w-full max-w-4xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
       <div className="grid items-center gap-x-8 gap-y-3 rounded-[1.25rem] border border-border bg-card px-5 pt-4 pb-2.5 text-left text-foreground shadow-card sm:px-6 sm:pt-5 sm:pb-3 lg:grid-cols-[1fr_minmax(0,23rem)]">
         <div>
           <h2 className="text-lg font-extrabold leading-[1.2] text-balance sm:text-xl">Upplev RCS i din mobil</h2>
-          <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
+          {problem ? (
+            <p id={problemId} role="alert" className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed font-semibold text-pretty text-destructive">
+              <CircleAlert aria-hidden className="mt-[0.2rem] size-3.5 shrink-0" />
+              {problem}
+            </p>
+          ) : (
+            <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
+          )}
         </div>
-        <RcsTestForm />
+        <RcsTestForm onProblem={setProblem} problemId={problem ? problemId : undefined} />
       </div>
     </div>
   );
 }
 
-function RcsTestForm() {
+function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | undefined) => void; problemId: string | undefined }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [failure, setFailure] = useState<string>();
   const uid = useId();
   const fid = (name: string) => `${uid}-${name}`;
-  const errorId = (name: string) => `${fid(name)}-error`;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,21 +59,23 @@ function RcsTestForm() {
       const next: Record<string, string> = {};
       for (const issue of result.error.issues) next[String(issue.path[0])] ??= issue.message;
       setErrors(next);
+      onProblem(next["phone"] ?? next["consent"]);
       // Focus moves to the first field with an error, so it is read out and visible.
       const first = Object.keys(next)[0];
       if (first) document.getElementById(fid(first))?.focus();
       return;
     }
     setErrors({});
-    setFailure(undefined);
+    onProblem(undefined);
     setStatus("sending");
     try {
       const response = await fetch("/api/rcs-test", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
       if (response.ok) return setStatus("sent");
       const answer = (await response.json().catch(() => null)) as { error?: string } | null;
-      setFailure(RCS_TEST_ERRORS[answer?.error ?? ""] ?? RCS_TEST_ERRORS["unavailable"]);
+      const message = RCS_TEST_ERRORS[answer?.error ?? ""] ?? RCS_TEST_ERRORS["unavailable"];
+      onProblem(message);
     } catch {
-      setFailure(RCS_TEST_ERRORS["unavailable"]);
+      onProblem(RCS_TEST_ERRORS["unavailable"]);
     }
     setStatus("idle");
   }
@@ -79,8 +89,7 @@ function RcsTestForm() {
     );
   }
 
-  const described = (name: string) => (errors[name] ? { "aria-invalid": true, "aria-describedby": errorId(name) } : {});
-  const problem = errors["phone"] ?? errors["consent"] ?? failure;
+  const described = (name: string) => (errors[name] ? { "aria-invalid": true, ...(problemId ? { "aria-describedby": problemId } : {}) } : {});
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative w-full">
@@ -104,13 +113,6 @@ function RcsTestForm() {
           Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={policyLink}>Integritetspolicy</Link>
         </span>
       </label>
-      {/* One quiet line under the box, so a refusal does not turn the card into a warning. */}
-      {problem ? (
-        <p id={errors["phone"] ? errorId("phone") : errors["consent"] ? errorId("consent") : undefined} role="alert" className="flex items-start gap-2 pb-2 pl-2 text-[13px] leading-snug font-semibold text-pretty text-destructive">
-          <CircleAlert aria-hidden className="mt-px size-3.5 shrink-0" />
-          {problem}
-        </p>
-      ) : null}
     </form>
   );
 }
