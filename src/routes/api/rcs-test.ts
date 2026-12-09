@@ -27,7 +27,8 @@ export const Route = createFileRoute("/api/rcs-test")({
       const own = alwaysAllowed(phone);
       if (!own && (await tooManyLeads(request, "rcstest"))) return refuse("limit", 429);
       // Before the number is reserved, so a phone without RCS can try again when it has it.
-      if ((await canReceiveRcs(phone)) === false) return refuse("norcs", 422);
+      // Our own numbers skip the check too: before launch it can answer no for a test phone that does receive.
+      if (!own && (await canReceiveRcs(phone)) === false) return refuse("norcs", 422);
       // The approval in the form covers the reminder, so every test may get one.
       const started = await startTest(phone, true, own);
       if (started !== "ok") return refuse(started, started === "recent" ? 429 : started === "stopped" ? 409 : 502);
