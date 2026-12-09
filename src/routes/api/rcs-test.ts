@@ -26,7 +26,8 @@ export const Route = createFileRoute("/api/rcs-test")({
       if (await tooManyLeads(request)) return refuse("limit", 429);
       // Before the number is reserved, so a phone without RCS can try again when it has it.
       if ((await canReceiveRcs(phone)) === false) return refuse("norcs", 422);
-      const started = await startTest(phone, parsed.data.remind === "on");
+      // The approval in the form covers the reminder, so every test may get one.
+      const started = await startTest(phone, true);
       if (started !== "ok") return refuse(started, started === "recent" ? 429 : started === "stopped" ? 409 : 502);
       if (!(await sendRcs(phone, firstMessage))) {
         // Marked as failed in the CMS, which also lets the number try again without waiting a day.

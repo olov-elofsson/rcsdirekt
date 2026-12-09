@@ -11,9 +11,8 @@ test("swedishMobile accepts the ways people write a Swedish mobile number", () =
     expect(swedishMobile(input)).toBeUndefined();
 });
 
-test("the form needs a number and the box that says the number is one's own", () => {
+test("the form needs a number and the one approval", () => {
   expect(rcsTestSchema.safeParse({ phone: "070 123 45 67", consent: "on" }).success).toBe(true);
-  expect(rcsTestSchema.safeParse({ phone: "070 123 45 67", consent: "on", remind: "on" }).success).toBe(true);
   expect(rcsTestSchema.safeParse({ phone: "070 123 45 67" }).success).toBe(false);
   expect(rcsTestSchema.safeParse({ phone: "08 123 45", consent: "on" }).success).toBe(false);
 });

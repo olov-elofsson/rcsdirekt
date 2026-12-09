@@ -111,18 +111,14 @@ function RcsTestForm() {
       <div>
         <label className={checkRow}>
           <input id={fid("consent")} type="checkbox" name="consent" className="mt-1 size-4 shrink-0 accent-primary" {...described("consent")} />
-          <span>Numret är mitt eget och jag vill ha testmeddelandet.</span>
+          <span>
+            Jag godkänner att rcsdirekt.se skickar RCS till mitt nummer. Vi sparar numret och svaren enligt vår{" "}
+            <Link to="/integritetspolicy" target="_blank" className={policyLink}>integritetspolicy</Link>.
+          </span>
         </label>
         {fieldError("consent")}
-        <label className={checkRow}>
-          <input id={fid("remind")} type="checkbox" name="remind" className="mt-1 size-4 shrink-0 accent-primary" />
-          <span>Skicka gärna en påminnelse om jag inte svarar.</span>
-        </label>
       </div>
-      <p className="text-xs leading-relaxed text-pretty text-muted-foreground">
-        Vi sparar numret och det ni svarar för att kunna följa upp. Svara STOPP i chatten för att slippa fler meddelanden. Läs mer i vår{" "}
-        <Link to="/integritetspolicy" target="_blank" className={policyLink}>integritetspolicy</Link>.
-      </p>
+      <p className="text-xs leading-relaxed text-pretty text-muted-foreground">Svara STOPP i chatten för att slippa fler meddelanden.</p>
       {failure ? <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive">{failure}</p> : null}
       <Button type="submit" size="lg" className="w-full" disabled={status === "sending"} aria-busy={status === "sending"}>
         {status === "sending" ? "Skickar…" : "Skicka testet"}

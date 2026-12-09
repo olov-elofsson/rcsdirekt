@@ -9,7 +9,7 @@ Besökaren skriver sitt mobilnummer på startsidan och får ett RCS från avsän
 | Formuläret | `src/components/RcsTest.tsx` | Visas bara när `/api/rcs-test` svarar att testet är påslaget. |
 | Skicka | `src/routes/api/rcs-test.ts` | Kontrollerar numret, att det kan ta emot RCS och att det inte fått ett test det senaste dygnet. Skickar sedan första meddelandet. |
 | Ta emot svar | `src/routes/api/rcs-inbound.ts` | Leverantörens webhook. Sparar svaret och skickar det automatiska svaret. |
-| Påminnelse | `src/routes/api/rcs-reminders.ts` | Anropas en gång i timmen. Skickar en påminnelse till den som kryssat i rutan, fick testet för ett dygn sedan och inte har svarat. Bara mellan 9 och 19. |
+| Påminnelse | `src/routes/api/rcs-reminders.ts` | Anropas en gång i timmen. Skickar en påminnelse till den som fick testet för ett dygn sedan och inte har svarat. Bara mellan 9 och 19. |
 | Meddelandena | `src/lib/rcs-test/flow.ts` | Första meddelandet, svaren per knapp och påminnelsen. Ändra texterna här. |
 | Registret | `cms/src/lib/rcstest.ts`, `cms/src/collections/RcsTests.ts` | Ett nummer per rad med status och händelselogg. Mejlar när någon skriver eller trycker på Kontakta mig. |
 
@@ -50,6 +50,6 @@ Den som skriver fritt i chatten får ett kvitto första gången. Svara sedan sj�
 
 - Ett test per nummer och dygn, och fem försök i timmen per besökare (samma spärr som formulären).
 - Bara svenska mobilnummer, och bara om numret kan ta emot RCS från avsändaren. Inget SMS skickas i stället.
-- Kryssrutan "Numret är mitt eget" krävs. Påminnelsen skickas bara till den som kryssat i den, en gång.
+- Formuläret har ett godkännande: att vi får skicka RCS till numret. Det täcker testet, svaren på knapparna och en påminnelse.
 - Den som svarar STOPP (eller trycker Nej tack) får en bekräftelse och sedan inga fler meddelanden, inte heller ett nytt test.
 - Integritetspolicyn behöver nämna att numret och svaren sparas för uppföljning. Den ändras i CMS-globalen Juridiskt.
