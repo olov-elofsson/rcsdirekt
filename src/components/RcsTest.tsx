@@ -26,7 +26,7 @@ export function RcsTestCard() {
       <div className="grid items-center gap-x-8 gap-y-3 rounded-[1.25rem] border border-border bg-card px-5 pt-4 pb-2.5 text-left text-foreground shadow-card sm:px-6 sm:pt-5 sm:pb-3 lg:grid-cols-[1fr_minmax(0,23rem)]">
         <div>
           <h2 className="text-lg font-extrabold leading-[1.2] text-balance sm:text-xl">Upplev RCS i din mobil</h2>
-          <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt nummer, så skickar vi ett meddelande.</p>
+          <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
         </div>
         <RcsTestForm />
       </div>
@@ -84,10 +84,10 @@ function RcsTestForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative w-full">
-      <Label htmlFor={fid("phone")} className="sr-only">Mobilnummer</Label>
+      <Label htmlFor={fid("phone")} className="sr-only">Mobilnummer, till exempel 070 123 45 67</Label>
       {/* Field and button share one pill; the ring shows focus for the field inside it. */}
       <div className="flex items-center gap-1 rounded-full border border-input bg-background p-1 transition-[border-color,box-shadow] duration-150 ease-out focus-within:border-logo-blue focus-within:ring-2 focus-within:ring-logo-blue/30">
-        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobilnummer" className="h-11 min-w-0 flex-1 border-0 bg-transparent px-4 text-base shadow-none focus-visible:ring-0 md:text-[15px]" {...described("phone")} />
+        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="070 123 45 67" className="h-11 min-w-0 flex-1 border-0 bg-transparent px-4 text-base shadow-none focus-visible:ring-0 md:text-[15px]" {...described("phone")} />
         <Button type="submit" className="shrink-0" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Skickar…" : "Skicka ett RCS"}
         </Button>
