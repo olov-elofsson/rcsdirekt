@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { createServerFn } from "@tanstack/react-start";
 
 import { startsida } from "@/content/startsida";
 import { webinarer } from "@/content/webinarer";
@@ -7,6 +8,12 @@ import { endsAt } from "@/lib/webinar";
 import { HomePage } from "@/pages/HomePage";
 
 const home = startsida;
+
+// Asked on the server, so the hero is rendered with the right action from the start.
+const rcsTestStatus = createServerFn({ method: "GET" }).handler(async () => {
+  const { rcsTestEnabled } = await import("@/lib/rcs-test/rcs.server");
+  return { rcsTest: rcsTestEnabled() };
+});
 
 /** Event markup for the next webinar, so search engines can show it as an online event. */
 function webinarSchema() {
@@ -31,6 +38,7 @@ function webinarSchema() {
 }
 
 export const Route = createFileRoute("/")({
+  loader: () => rcsTestStatus(),
   head: () => ({ meta: [
     { title: home.seo.title },
     { name: "description", content: home.seo.description },
