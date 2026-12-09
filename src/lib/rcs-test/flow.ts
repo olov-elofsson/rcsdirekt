@@ -16,7 +16,10 @@ export type Content =
       type: "CARD";
       orientation: "VERTICAL";
       alignment: "LEFT";
+      /** Buttons inside the card, at most four. */
       content: { title: string; description: string; media?: { file: { url: string }; height: "SHORT" | "MEDIUM" | "TALL" }; suggestions?: Suggestion[] };
+      /** Quick replies under the card, at most eleven. */
+      suggestions?: Suggestion[];
     };
 
 const reply = (text: string, postbackData: string): Suggestion => ({ type: "REPLY", text, postbackData });
@@ -27,6 +30,9 @@ const EXAMPLE = reply("Visa ett exempel", "exempel");
 const CONTACT = reply("Kontakta mig", "kontakt");
 const NO_THANKS = reply("Nej tack", "stopp");
 
+/** A button that opens one of our articles. Opening it is reported back as `artikel-<slug>` and only logged. */
+const article = (text: string, slug: string): Suggestion => ({ type: "OPEN_URL", text, postbackData: `artikel-${slug}`, url: `${SITE}/blogg/${slug}` });
+
 /** The message the form on the start page sends. */
 export const firstMessage: Content = {
   type: "CARD",
@@ -34,10 +40,11 @@ export const firstMessage: Content = {
   alignment: "LEFT",
   content: {
     title: "Så här ser RCS ut",
-    description: "Ni bad om ett test på rcsdirekt.se. Tryck på en knapp, så svarar vi direkt. Svara STOPP om ni inte vill ha fler meddelanden.",
+    description: "Ni bad om ett test på rcsdirekt.se. Läs mer om RCS här, eller välj ett svar nedanför, så svarar vi direkt. Svara STOPP om ni inte vill ha fler meddelanden.",
     media: { file: { url: `${SITE}/og.png` }, height: "MEDIUM" },
-    suggestions: [PRICE, EXAMPLE, CONTACT],
+    suggestions: [article("Vad är RCS?", "vad-ar-rcs"), article("RCS eller sms?", "rcs-vs-sms"), article("Exempel per bransch", "rcs-exempel-bransch")],
   },
+  suggestions: [PRICE, EXAMPLE, CONTACT],
 };
 
 /** The one follow-up, sent a day later to those who ticked the box and have not answered. */
@@ -126,6 +133,7 @@ export function decide(
     const said = text || postback;
     // Opening a link is reported back too; it is worth a line in the log but needs no answer.
     if (postback === "oppnade-priser") return { kind: "button", said: "Se priser (öppnade prissidan)" };
+    if (postback.startsWith("artikel-")) return { kind: "button", said: `${text || postback} (öppnade artikeln)` };
     const answer = answers(fromPrice)[postback];
     if (!answer) return { kind: "button", said };
     return { kind: postback === "kontakt" ? "contact" : "button", said, answer: answer.content, answerName: answer.name };

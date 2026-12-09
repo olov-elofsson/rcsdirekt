@@ -17,14 +17,16 @@ test("the form needs a number and the one approval", () => {
   expect(rcsTestSchema.safeParse({ phone: "08 123 45", consent: "on" }).success).toBe(false);
 });
 
-const suggestions = (content: Content): Suggestion[] => (content.type === "CARD" ? content.content.suggestions : content.suggestions) ?? [];
+const inCard = (content: Content): Suggestion[] => (content.type === "CARD" ? (content.content.suggestions ?? []) : []);
+const suggestions = (content: Content): Suggestion[] => [...inCard(content), ...(content.suggestions ?? [])];
 
 test("every button leads somewhere and fits the limits for RCS", () => {
   const seen = new Set<string>();
   const queue: Content[] = [firstMessage, reminderMessage];
   while (queue.length) {
     const content = queue.pop()!;
-    expect(suggestions(content).length).toBeLessThanOrEqual(content.type === "CARD" ? 4 : 11);
+    expect(inCard(content).length).toBeLessThanOrEqual(4);
+    expect((content.suggestions ?? []).length).toBeLessThanOrEqual(11);
     if (content.type === "CARD") {
       expect(content.content.title.length).toBeLessThanOrEqual(200);
       expect(content.content.description.length).toBeLessThanOrEqual(2000);
@@ -39,7 +41,7 @@ test("every button leads somewhere and fits the limits for RCS", () => {
       if (decision!.answer) queue.push(decision!.answer);
     }
   }
-  expect([...seen].sort()).toEqual(["exempel", "exempel-svar", "kontakt", "oppnade-priser", "pris", "stopp"]);
+  expect([...seen].sort()).toEqual(["artikel-rcs-exempel-bransch", "artikel-rcs-vs-sms", "artikel-vad-ar-rcs", "exempel", "exempel-svar", "kontakt", "oppnade-priser", "pris", "stopp"]);
 });
 
 test("decide tells buttons, contact, stop and free text apart", () => {

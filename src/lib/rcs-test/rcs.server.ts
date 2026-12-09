@@ -41,6 +41,7 @@ export async function canReceiveRcs(phone: string): Promise<boolean | "unknown">
   }
   const data = (await response.json().catch(() => null)) as { capabilityCheckResults?: { phoneNumber?: string; code?: string }[] } | null;
   const code = data?.capabilityCheckResults?.[0]?.code;
+  if (code !== "ENABLED") console.warn("RCS capability check", code ?? "no code");
   return code ? code === "ENABLED" : "unknown";
 }
 

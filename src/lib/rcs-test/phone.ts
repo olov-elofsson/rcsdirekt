@@ -29,7 +29,7 @@ export const RCS_TEST_ERRORS: Record<string, string> = {
   invalid: "Kontrollera numret och försök igen.",
   recent: "Vi har redan skickat ett test hit det senaste dygnet. Titta bland dina meddelanden.",
   stopped: "Numret har avregistrerat sig, så vi skickar inget dit.",
-  norcs: "Numret kan inte ta emot RCS. Är RCS påslaget i telefonen?",
+  norcs: "Numret kan inte ta emot RCS just nu.",
   limit: "För många försök. Prova igen om en stund.",
   unavailable: "Det gick inte att skicka just nu. Prova igen om en stund.",
 };

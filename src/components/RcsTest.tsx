@@ -14,6 +14,9 @@ import { RCS_TEST_ERRORS, rcsTestSchema } from "@/lib/rcs-test/phone";
 
 type Status = "idle" | "sending" | "sent";
 
+/** What the card shows in place of its description; help adds a link to the article on RCS that does not work. */
+type Problem = { text: string; help?: boolean };
+
 const policyLink = "font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue";
 
 /** How far the card hangs below the hero; the spacer after the hero is as tall. */
@@ -21,31 +24,27 @@ export const RCS_TEST_OVERHANG = "2.75rem";
 
 /** The card itself: what you get on the left, the field and the button on the right. */
 export function RcsTestCard() {
-  // A refusal takes the place of the line under the heading, so the card never grows.
-  const [problem, setProblem] = useState<string>();
-  const problemId = useId();
   return (
     <div className="relative z-10 mx-auto w-full max-w-4xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
       <div className="grid items-center gap-x-8 gap-y-3 rounded-[1.25rem] border border-border bg-card px-5 pt-4 pb-2.5 text-left text-foreground shadow-card sm:px-6 sm:pt-5 sm:pb-3 lg:grid-cols-[1fr_minmax(0,23rem)]">
         <div>
           <h2 className="text-lg font-extrabold leading-[1.2] text-balance sm:text-xl">Upplev RCS i din mobil</h2>
-          {problem ? (
-            <p id={problemId} role="alert" className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed font-semibold text-pretty text-destructive">
-              <CircleAlert aria-hidden className="mt-[0.2rem] size-3.5 shrink-0" />
-              {problem}
-            </p>
-          ) : (
-            <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
-          )}
+          <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
         </div>
-        <RcsTestForm onProblem={setProblem} problemId={problem ? problemId : undefined} />
+        <RcsTestForm />
       </div>
     </div>
   );
 }
 
-function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | undefined) => void; problemId: string | undefined }) {
+// A problem shows right under the field, in the row the consent box uses, so the card never grows.
+// A missing tick turns the consent row itself red; any other problem takes the row's place until
+// the number is changed (the box stays in the form, still ticked).
+function RcsTestForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [problem, setProblem] = useState<Problem>();
+  const onProblem = setProblem;
+  const problemId = useId();
   const [status, setStatus] = useState<Status>("idle");
   const uid = useId();
   const fid = (name: string) => `${uid}-${name}`;
@@ -59,7 +58,8 @@ function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | u
       const next: Record<string, string> = {};
       for (const issue of result.error.issues) next[String(issue.path[0])] ??= issue.message;
       setErrors(next);
-      onProblem(next["phone"] ?? next["consent"]);
+      const text = next["phone"] ?? next["consent"];
+      onProblem(text ? { text } : undefined);
       // Focus moves to the first field with an error, so it is read out and visible.
       const first = Object.keys(next)[0];
       if (first) document.getElementById(fid(first))?.focus();
@@ -72,10 +72,10 @@ function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | u
       const response = await fetch("/api/rcs-test", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
       if (response.ok) return setStatus("sent");
       const answer = (await response.json().catch(() => null)) as { error?: string } | null;
-      const message = RCS_TEST_ERRORS[answer?.error ?? ""] ?? RCS_TEST_ERRORS["unavailable"];
-      onProblem(message);
+      const code = answer?.error ?? "";
+      onProblem({ text: RCS_TEST_ERRORS[code] ?? RCS_TEST_ERRORS["unavailable"] ?? "", help: code === "norcs" });
     } catch {
-      onProblem(RCS_TEST_ERRORS["unavailable"]);
+      onProblem({ text: RCS_TEST_ERRORS["unavailable"] ?? "" });
     }
     setStatus("idle");
   }
@@ -89,14 +89,21 @@ function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | u
     );
   }
 
-  const described = (name: string) => (errors[name] ? { "aria-invalid": true, ...(problemId ? { "aria-describedby": problemId } : {}) } : {});
+  const consentProblem = problem !== undefined && errors["consent"] !== undefined && errors["phone"] === undefined;
+  const fieldProblem = problem !== undefined && !consentProblem;
+  const described = (name: string) => (errors[name] || (name === "phone" && fieldProblem) ? { "aria-invalid": true, "aria-describedby": problemId } : {});
+  // Changing the number clears the problem, so the consent row comes back.
+  const clear = () => {
+    if (problem) setProblem(undefined);
+    if (Object.keys(errors).length) setErrors({});
+  };
 
   return (
     <form noValidate onSubmit={onSubmit} className="relative w-full">
       <Label htmlFor={fid("phone")} className="sr-only">Mobilnummer, till exempel 070 123 45 67</Label>
       {/* Field and button share one pill; the ring shows focus for the field inside it. */}
       <div className="flex items-center gap-1 rounded-full border border-input bg-background p-1 transition-[border-color,box-shadow] duration-150 ease-out focus-within:border-logo-blue focus-within:ring-2 focus-within:ring-logo-blue/30">
-        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="070 123 45 67" className="h-11 min-w-0 flex-1 border-0 bg-transparent px-4 text-base shadow-none focus-visible:ring-0 md:text-[15px]" {...described("phone")} />
+        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="070 123 45 67" onChange={clear} className="h-11 min-w-0 flex-1 border-0 bg-transparent px-4 text-base shadow-none focus-visible:ring-0 md:text-[15px]" {...described("phone")} />
         <Button type="submit" className="shrink-0" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Skickar…" : "Skicka ett RCS"}
         </Button>
@@ -106,10 +113,25 @@ function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | u
         <label htmlFor={fid("website")}>Webbplats</label>
         <input id={fid("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
+      {fieldProblem ? (
+        <p id={problemId} role="alert" className="flex min-h-11 items-center gap-1.5 pl-2 text-[13px] leading-snug font-semibold text-pretty text-destructive">
+          <CircleAlert aria-hidden className="size-3.5 shrink-0" />
+          <span>
+            {problem.text}
+            {problem.help ? (
+              <>
+                {" "}
+                <Link to="/blogg/$slug" params={{ slug: "rcs-fungerar-inte" }} target="_blank" className={`${policyLink} whitespace-nowrap`}>Så får du igång RCS</Link>
+              </>
+            ) : null}
+          </span>
+        </p>
+      ) : null}
       {/* The whole row is the target, so the small box is easy to hit on a phone. */}
-      <label className="flex min-h-11 cursor-pointer items-center gap-2 pl-2 text-[13px] leading-snug text-muted-foreground">
-        <input id={fid("consent")} type="checkbox" name="consent" className="size-3.5 shrink-0 accent-primary" {...described("consent")} />
-        <span>
+      <label hidden={fieldProblem} className={`flex min-h-11 cursor-pointer items-center gap-2 pl-2 text-[13px] leading-snug ${consentProblem ? "font-semibold text-destructive" : "text-muted-foreground"}`}>
+        <input id={fid("consent")} type="checkbox" name="consent" onChange={() => consentProblem && clear()} className="size-3.5 shrink-0 accent-primary" {...described("consent")} />
+        <span id={consentProblem ? problemId : undefined}>
+          {consentProblem ? <CircleAlert aria-hidden className="mr-1 inline size-3.5 -translate-y-px" /> : null}
           Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={policyLink}>Integritetspolicy</Link>
         </span>
       </label>
