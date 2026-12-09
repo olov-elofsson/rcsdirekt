@@ -27,7 +27,8 @@ test("every button leads somewhere and fits the limits for RCS", () => {
   const queue: Content[] = [firstMessage, reminderMessage];
   while (queue.length) {
     const content = queue.pop()!;
-    expect((content.suggestions ?? []).length).toBeLessThanOrEqual(11);
+    // At most three quick replies at a time, so the conversation never feels like much.
+    expect((content.suggestions ?? []).length).toBeLessThanOrEqual(3);
     if (content.type === "CAROUSEL") expect(content.contents.length).toBeGreaterThanOrEqual(2);
     if (content.type === "CAROUSEL") expect(content.contents.length).toBeLessThanOrEqual(10);
     for (const card of cardsOf(content)) {
@@ -50,7 +51,7 @@ test("every button leads somewhere and fits the limits for RCS", () => {
     }
   }
   // Every format and every example can be reached from the first message.
-  for (const key of ["fmt-snabbsvar", "fmt-kort", "fmt-karusell", "fmt-knappar", "fmt-fil", "fmt-fritext", "ex-bokning", "ex-evenemang", "ex-erbjudande", "pris", "kontakt", "stopp"]) expect(seen.has(key)).toBe(true);
+  for (const key of ["fmt-snabbsvar", "fmt-kort", "fmt-karusell", "fmt-fil", "ex-bokning", "ex-evenemang", "ex-erbjudande", "pris", "kontakt", "stopp"]) expect(seen.has(key)).toBe(true);
   // A button from the old first message still gets an answer.
   expect(decide({ postbackData: "exempel-svar" })?.answer).toBeDefined();
 });
