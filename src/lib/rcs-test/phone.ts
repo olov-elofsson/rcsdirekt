@@ -17,7 +17,7 @@ export const rcsTestSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(1, "Fyll i ert mobilnummer")
+    .min(1, "Fyll i ditt mobilnummer")
     .max(30)
     .refine((value) => swedishMobile(value) !== undefined, "Ange ett svenskt mobilnummer, till exempel 070 123 45 67"),
   // One approval covers the test, the answers to the buttons and the one reminder.

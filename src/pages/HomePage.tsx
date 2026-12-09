@@ -40,9 +40,9 @@ function HeroFirst() {
     {/* Marin, centred, with one action, as Fortnox's hero; pulled up under the floating header. */}
     <section id="top" className="-mt-[4.75rem] bg-ink text-ink-foreground">
       {/* With the test card under it the hero is lower, so the card is in view without scrolling. */}
-      <div className={cn("mx-auto flex max-w-4xl flex-col items-center px-5 text-center lg:px-8", rcsTest ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "pt-36 pb-14 sm:pt-44 sm:pb-[4.5rem]")}>
+      <div className={cn("mx-auto flex max-w-4xl flex-col items-center px-5 text-center lg:px-8", rcsTest ? "pt-28 pb-8 sm:pt-32 sm:pb-9" : "pt-36 pb-14 sm:pt-44 sm:pb-[4.5rem]")}>
         {/* One line on where RCS stands, leading to the article with each operator's status. */}
-        <p className="mb-7">
+        <p className={rcsTest ? "mb-5" : "mb-7"}>
           <Link to="/blogg/$slug" params={{ slug: NEWS_SLUG }} className={labelLink}>
             <RadioTower aria-hidden strokeWidth={2} className="size-4 text-logo-blue" />
             Tele2 och Comviq har öppnat RCS för iPhone
@@ -52,8 +52,8 @@ function HeroFirst() {
         <h1 className="text-[2.5rem] font-extrabold leading-[1.05] text-balance text-ink-foreground sm:text-6xl lg:text-[4.25rem]">
           {home.hero.title} <span className="sm:block">{home.hero.highlight}</span>
         </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl">{home.hero.description}</p>
-        <div className="mt-10 flex justify-center"><Button className="home-cta border-transparent" asChild size="lg" variant="outline"><Link to="/skapa-konto">Skapa konto</Link></Button></div>
+        <p className={cn("max-w-2xl text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl", rcsTest ? "mt-5" : "mt-7")}>{home.hero.description}</p>
+        <div className={cn("flex justify-center", rcsTest ? "mt-7" : "mt-10")}><Button className="home-cta border-transparent" asChild size="lg" variant="outline"><Link to="/skapa-konto">Skapa konto</Link></Button></div>
       </div>
       {/* The test hangs over the hero's lower edge; without it the hero keeps its own bottom space. */}
       {rcsTest ? <RcsTestCard /> : <div aria-hidden className="h-6 sm:h-10" />}
