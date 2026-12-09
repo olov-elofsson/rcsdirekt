@@ -132,3 +132,11 @@ test("only the numbers in RCS_TEST_ALWAYS_ALLOW skip the limits", () => {
   if (before === undefined) delete process.env["RCS_TEST_ALWAYS_ALLOW"];
   else process.env["RCS_TEST_ALWAYS_ALLOW"] = before;
 });
+
+test("every error message links to its own section of the help article", async () => {
+  const { RCS_TEST_ERRORS, RCS_TEST_HELP } = await import("../src/lib/rcs-test/phone");
+  expect(Object.keys(RCS_TEST_HELP).sort()).toEqual(Object.keys(RCS_TEST_ERRORS).sort());
+  const { ARTICLES } = await import("../cms/src/migrations/20261209_150000_test_help");
+  const sections = ARTICLES[0]!.sections.map((section) => section.sectionId);
+  for (const { section } of Object.values(RCS_TEST_HELP)) expect(sections).toContain(section);
+});

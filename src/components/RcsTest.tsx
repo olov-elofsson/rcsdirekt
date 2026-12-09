@@ -5,7 +5,7 @@ import { Check, CircleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { RCS_TEST_ERRORS, rcsTestSchema } from "@/lib/rcs-test/phone";
+import { RCS_TEST_ERRORS, RCS_TEST_HELP, RCS_TEST_HELP_SLUG, rcsTestSchema } from "@/lib/rcs-test/phone";
 
 // The start page's test: the visitor writes a mobile number and gets an RCS from our own sender,
 // with buttons that answer (src/lib/rcs-test/flow.ts). It is a white card that hangs over the
@@ -14,8 +14,8 @@ import { RCS_TEST_ERRORS, rcsTestSchema } from "@/lib/rcs-test/phone";
 
 type Status = "idle" | "sending" | "sent";
 
-/** What the card shows in place of its description; help adds a link to the article on RCS that does not work. */
-type Problem = { text: string; help?: boolean };
+/** A problem under the field; help links to its section in the article on the test's error messages. */
+type Problem = { text: string; help?: { section: string; label: string } | undefined };
 
 const policyLink = "font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue";
 
@@ -73,9 +73,10 @@ function RcsTestForm() {
       if (response.ok) return setStatus("sent");
       const answer = (await response.json().catch(() => null)) as { error?: string } | null;
       const code = answer?.error ?? "";
-      onProblem({ text: RCS_TEST_ERRORS[code] ?? RCS_TEST_ERRORS["unavailable"] ?? "", help: code === "norcs" });
+      const known = code in RCS_TEST_ERRORS ? code : "unavailable";
+      onProblem({ text: RCS_TEST_ERRORS[known] ?? "", help: RCS_TEST_HELP[known] });
     } catch {
-      onProblem({ text: RCS_TEST_ERRORS["unavailable"] ?? "" });
+      onProblem({ text: RCS_TEST_ERRORS["unavailable"] ?? "", help: RCS_TEST_HELP["unavailable"] });
     }
     setStatus("idle");
   }
@@ -121,7 +122,7 @@ function RcsTestForm() {
             {problem.help ? (
               <>
                 {" "}
-                <Link to="/blogg/$slug" params={{ slug: "rcs-fungerar-inte" }} target="_blank" className={`${policyLink} whitespace-nowrap`}>Så får du igång RCS</Link>
+                <Link to="/blogg/$slug" params={{ slug: RCS_TEST_HELP_SLUG }} hash={problem.help.section} target="_blank" className={`${policyLink} whitespace-nowrap`}>{problem.help.label}</Link>
               </>
             ) : null}
           </span>
