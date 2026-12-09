@@ -24,12 +24,28 @@ export const rcsTestSchema = z.object({
   consent: z.literal("on", { errorMap: () => ({ message: "Kryssa i att vi får skicka" }) }),
 });
 
-/** What /api/rcs-test answers when it refuses, and what the form says then. Each fits in two lines on a phone, since it takes the place of the line under the heading. */
+/**
+ * What /api/rcs-test answers when it refuses, and what the form says then. Each one, with its link,
+ * fits in two lines on a phone, since it takes the place of the consent row under the field.
+ */
 export const RCS_TEST_ERRORS: Record<string, string> = {
   invalid: "Kontrollera numret och försök igen.",
-  recent: "Vi har redan skickat ett test hit det senaste dygnet. Titta bland dina meddelanden.",
-  stopped: "Numret har avregistrerat sig, så vi skickar inget dit.",
+  recent: "Numret fick ett test det senaste dygnet.",
+  stopped: "Numret har avregistrerat sig.",
   norcs: "Numret kan inte ta emot RCS just nu.",
   limit: "För många försök. Prova igen om en stund.",
-  unavailable: "Det gick inte att skicka just nu. Prova igen om en stund.",
+  unavailable: "Det gick inte att skicka just nu.",
+};
+
+/** The article that explains every error message; each error links to its own section. */
+export const RCS_TEST_HELP_SLUG = "testa-rcs-felmeddelanden";
+
+/** The section and link text for each error, in the article above. */
+export const RCS_TEST_HELP: Record<string, { section: string; label: string }> = {
+  invalid: { section: "nummer", label: "Läs mer" },
+  recent: { section: "redan-skickat", label: "Läs mer" },
+  stopped: { section: "avregistrerad", label: "Läs mer" },
+  norcs: { section: "kan-inte-ta-emot", label: "Så får du igång RCS" },
+  limit: { section: "for-manga-forsok", label: "Läs mer" },
+  unavailable: { section: "gick-inte", label: "Läs mer" },
 };

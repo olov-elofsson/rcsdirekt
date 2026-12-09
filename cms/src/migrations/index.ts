@@ -78,6 +78,7 @@ import * as migration_20261205_110000_statistics_general from './20261205_110000
 import * as migration_20261205_120000_search_articles from './20261205_120000_search_articles';
 import * as migration_20261205_130000_apple_messages from './20261205_130000_apple_messages';
 import * as migration_20261209_114548_rcs_test from './20261209_114548_rcs_test';
+import * as migration_20261209_150000_test_help from './20261209_150000_test_help';
 
 export const migrations = [
   {
@@ -481,5 +482,10 @@ export const migrations = [
     up: migration_20261209_114548_rcs_test.up,
     down: migration_20261209_114548_rcs_test.down,
     name: '20261209_114548_rcs_test',
+  },
+  {
+    up: migration_20261209_150000_test_help.up,
+    down: migration_20261209_150000_test_help.down,
+    name: '20261209_150000_test_help',
   },
 ];
