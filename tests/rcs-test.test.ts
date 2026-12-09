@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { expect, test } from "bun:test";
 import { decide, firstMessage, nextTuesdayAt14, parseInbound, plainVersion, reminderMessage, type CardContent, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
 import { rcsTestSchema, swedishMobile } from "../src/lib/rcs-test/phone";
@@ -35,9 +34,9 @@ test("every button leads somewhere and fits the limits for RCS", () => {
       expect((card.suggestions ?? []).length).toBeLessThanOrEqual(4);
       expect(card.title.length).toBeLessThanOrEqual(200);
       expect(card.description.length).toBeLessThanOrEqual(2000);
-      if (card.media) expect(existsSync(`public/rcs-test/${card.media.file.url.split("/rcs-test/")[1]}`)).toBe(true);
+      if (card.media) expect(card.media.file.url).toStartWith("https://images.unsplash.com/photo-");
     }
-    if (content.type === "FILE") expect(existsSync(`public/rcs-test/${content.file.url.split("/rcs-test/")[1]}`)).toBe(true);
+    if (content.type === "FILE") expect(content.file.url).toStartWith("https://images.unsplash.com/photo-");
     for (const suggestion of suggestions(content)) {
       expect(suggestion.text.length).toBeLessThanOrEqual(25);
       if (seen.has(suggestion.postbackData)) continue;
@@ -68,7 +67,7 @@ test("a rich message has a plain version with ordinary buttons", () => {
   const plain = plainVersion(carousel)!;
   expect(plain.type).toBe("TEXT");
   expect(plain.suggestions?.every((item) => item.type === "REPLY" || item.type === "OPEN_URL")).toBe(true);
-  expect(plainVersion(decide({ postbackData: "fmt-fil" })!.answer!)).toMatchObject({ type: "TEXT", text: expect.stringContaining("biljett.jpg") });
+  expect(plainVersion(decide({ postbackData: "fmt-fil" })!.answer!)).toMatchObject({ type: "TEXT", text: expect.stringContaining("images.unsplash.com") });
   expect(decide({ postbackData: "fmt-fil" })!.followUp).toMatchObject({ type: "TEXT" });
   const booking = plainVersion(decide({ postbackData: "ex-bokning" })!.answer!)!;
   expect(booking.suggestions?.map((item) => item.postbackData)).toEqual(["bok-bekrafta", "bok-bokaom"]);

@@ -5,8 +5,26 @@
 // The content objects follow the provider's message format (POST /rcs/2/messages, see /utvecklare).
 
 const SITE = "https://rcsdirekt.se";
-/** Our own pictures for the messages (drawn in the brand's colours; no customers' photos). */
-const IMAGES = `${SITE}/rcs-test`;
+/**
+ * Photos from Unsplash (free licence, which allows linking to their image server; never customers'
+ * photos). Each is cropped by the image server to the size the card shows.
+ */
+const PHOTOS = {
+  valkommen: "1758876018661-41b3c4012df8",
+  snabbsvar: "1512428559087-560fa5ceab42",
+  knappar: "1548345680-f5475ea5df84",
+  karusell: "1441984904996-e0b6ba687e04",
+  fil: "1459749411175-04bf5292ceea",
+  konsert: "1470229722913-7c0e2dbbafd3",
+  bokning: "1625047509248-ec889cbff17f",
+  evenemang: "1463411563105-157075b06f96",
+  erbjudande: "1755811248324-c70c1f10a7fd",
+  pasta: "1473093226795-af9932fe5856",
+  sallad: "1512621776951-a57141f2eefd",
+  soppa: "1764015939059-2c5dee249315",
+} as const;
+export const photoUrl = (name: keyof typeof PHOTOS, width = 1200, height = 600) =>
+  `https://images.unsplash.com/photo-${PHOTOS[name]}?w=${width}&h=${height}&fit=crop&crop=${name === "valkommen" ? "faces" : "entropy"}&q=80&fm=jpg`;
 
 export type Suggestion =
   | { type: "REPLY"; text: string; postbackData: string }
@@ -28,7 +46,9 @@ export type Content =
 const reply = (text: string, postbackData: string): Suggestion => ({ type: "REPLY", text, postbackData });
 const text = (body: string, suggestions?: Suggestion[]): Content => ({ type: "TEXT", text: body, ...(suggestions ? { suggestions } : {}) });
 const card = (content: CardContent, suggestions?: Suggestion[]): Content => ({ type: "CARD", orientation: "VERTICAL", alignment: "LEFT", content, ...(suggestions ? { suggestions } : {}) });
-const image = (file: string, height: Media["height"] = "MEDIUM"): Media => ({ file: { url: `${IMAGES}/${file}` }, height });
+const image = (name: keyof typeof PHOTOS, height: Media["height"] = "MEDIUM"): Media =>
+  ({ file: { url: height === "SHORT" ? photoUrl(name, 1200, 400) : photoUrl(name) }, height });
+const small = (name: keyof typeof PHOTOS): Media => ({ file: { url: photoUrl(name, 800, 600) }, height: "MEDIUM" });
 /** A link. Opening it is reported back with its postbackData and only logged. */
 const link = (label: string, postbackData: string, url: string): Suggestion => ({ type: "OPEN_URL", text: label, postbackData, url });
 /** A made-up place for the map buttons (Sergels torg in Stockholm), always labelled as an example. */
@@ -46,7 +66,7 @@ const SIGN_UP = link("Skapa konto", "oppnade-skapa-konto", `${SITE}/skapa-konto`
 /** What follows a format that has been tried, and a finished example: never more than three. */
 const AFTER_FORMAT = [MORE_FORMATS, EXAMPLES, CONTACT];
 const AFTER_EXAMPLE = [MORE_EXAMPLES, PRICE, CONTACT];
-const TICKET: Content = { type: "FILE", file: { url: `${IMAGES}/biljett.jpg` } };
+const PHOTO_FILE: Content = { type: "FILE", file: { url: photoUrl("konsert", 1200, 900) } };
 
 /**
  * The message the form on the start page sends. From it the visitor can try the formats (quick
@@ -57,7 +77,7 @@ const TICKET: Content = { type: "FILE", file: { url: `${IMAGES}/biljett.jpg` } }
 export const firstMessage: Content = card({
   title: "Hej! Det här är RCS",
   description: "Bilder, knappar och svar i samma tråd, från en verifierad avsändare. Välj vad du vill se. Svara STOPP för att avsluta.",
-  media: image("valkommen.jpg", "SHORT"),
+  media: image("valkommen", "SHORT"),
   suggestions: [FORMATS, EXAMPLES],
 });
 
@@ -103,7 +123,6 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
     type: "CREATE_CALENDAR_EVENT", text: "Lägg i kalendern", postbackData, startTime: tuesday.start, endTime: tuesday.end, title, description: "En påhittad tid från testet på rcsdirekt.se.",
   });
   const done = (line: string, after: Suggestion[]): Content => text(line, after);
-  const ticketAfter: Content = { ...TICKET, suggestions: AFTER_EXAMPLE };
   return {
     pris: {
       name: "Priser",
@@ -121,10 +140,10 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
         type: "CAROUSEL",
         cardWidth: "MEDIUM",
         contents: [
-          { title: "Snabbsvar", description: "Kunden svarar med ett tryck.", media: image("format-snabbsvar.jpg"), suggestions: [reply("Prova", "fmt-snabbsvar")] },
-          { title: "Kort med knappar", description: "Knappar som öppnar en sida, en karta eller kalendern.", media: image("format-knappar.jpg"), suggestions: [reply("Prova", "fmt-kort")] },
-          { title: "Karusell", description: "Flera kort att svepa mellan, som de här.", media: image("format-karusell.jpg"), suggestions: [reply("Prova", "fmt-karusell")] },
-          { title: "Fil", description: "Bild, video eller PDF direkt i chatten.", media: image("format-fil.jpg"), suggestions: [reply("Prova", "fmt-fil")] },
+          { title: "Snabbsvar", description: "Kunden svarar med ett tryck.", media: image("snabbsvar"), suggestions: [reply("Prova", "fmt-snabbsvar")] },
+          { title: "Kort med knappar", description: "Knappar som öppnar en sida, en karta eller kalendern.", media: image("knappar"), suggestions: [reply("Prova", "fmt-kort")] },
+          { title: "Karusell", description: "Flera kort att svepa mellan, som de här.", media: image("karusell"), suggestions: [reply("Prova", "fmt-karusell")] },
+          { title: "Fil", description: "Bild, video eller PDF direkt i chatten.", media: image("fil"), suggestions: [reply("Prova", "fmt-fil")] },
         ],
         suggestions: [EXAMPLES, CONTACT],
       },
@@ -138,7 +157,7 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
       content: card({
         title: "Prova knapparna",
         description: "En öppnar en sida, en visar kartan och en lägger en tid i din kalender.",
-        media: image("bokning.jpg"),
+        media: image("bokning"),
         suggestions: [link("Öppna rcsdirekt.se", "oppnade-startsidan", SITE), place("Visa på kartan", "knapp-karta"), calendar("knapp-kalender", "Exempeltid från rcsdirekt.se"), MORE_FORMATS],
       }),
     },
@@ -148,16 +167,16 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
         type: "CAROUSEL",
         cardWidth: "SMALL",
         contents: [
-          { title: "Tisdag 10.00", description: "Ledig tid", media: image("tid-tisdag.jpg"), suggestions: [reply("Välj", "kar-tisdag")] },
-          { title: "Onsdag 13.30", description: "Ledig tid", media: image("tid-onsdag.jpg"), suggestions: [reply("Välj", "kar-onsdag")] },
-          { title: "Torsdag 16.00", description: "Ledig tid", media: image("tid-torsdag.jpg"), suggestions: [reply("Välj", "kar-torsdag")] },
+          { title: "Pasta", description: "Dagens lunch", media: small("pasta"), suggestions: [reply("Välj", "kar-pasta")] },
+          { title: "Sallad", description: "Dagens gröna", media: small("sallad"), suggestions: [reply("Välj", "kar-sallad")] },
+          { title: "Soppa", description: "Dagens soppa", media: small("soppa"), suggestions: [reply("Välj", "kar-soppa")] },
         ],
       },
     },
-    "kar-tisdag": { name: "Karusell vald", content: done("Tisdag kl. 10.00, bokat!", AFTER_FORMAT) },
-    "kar-onsdag": { name: "Karusell vald", content: done("Onsdag kl. 13.30, bokat!", AFTER_FORMAT) },
-    "kar-torsdag": { name: "Karusell vald", content: done("Torsdag kl. 16.00, bokat!", AFTER_FORMAT) },
-    "fmt-fil": { name: "Format: fil", content: TICKET, followUp: done("Det där var en bild som fil. Video och PDF fungerar likadant.", AFTER_FORMAT) },
+    "kar-pasta": { name: "Karusell vald", content: done("Pasta, beställd! Så väljer kunden direkt i karusellen.", AFTER_FORMAT) },
+    "kar-sallad": { name: "Karusell vald", content: done("Sallad, beställd! Så väljer kunden direkt i karusellen.", AFTER_FORMAT) },
+    "kar-soppa": { name: "Karusell vald", content: done("Soppa, beställd! Så väljer kunden direkt i karusellen.", AFTER_FORMAT) },
+    "fmt-fil": { name: "Format: fil", content: PHOTO_FILE, followUp: done("Det där var en bild som fil. Video och PDF fungerar likadant.", AFTER_FORMAT) },
 
     // Examples of what businesses use it for
     exempel: {
@@ -166,9 +185,9 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
         type: "CAROUSEL",
         cardWidth: "MEDIUM",
         contents: [
-          { title: "Bokning", description: "En påminnelse där kunden bekräftar eller bokar om.", media: image("bokning.jpg"), suggestions: [reply("Prova", "ex-bokning")] },
-          { title: "Evenemang", description: "Bokning, tillägg och biljett i samma tråd.", media: image("evenemang.jpg"), suggestions: [reply("Prova", "ex-evenemang")] },
-          { title: "Erbjudande", description: "Bild, karta och en påminnelse.", media: image("erbjudande.jpg"), suggestions: [reply("Prova", "ex-erbjudande")] },
+          { title: "Bokning", description: "En påminnelse där kunden bekräftar eller bokar om.", media: image("bokning"), suggestions: [reply("Prova", "ex-bokning")] },
+          { title: "Evenemang", description: "Bokning och tillägg i samma tråd.", media: image("evenemang"), suggestions: [reply("Prova", "ex-evenemang")] },
+          { title: "Erbjudande", description: "Bild, karta och en påminnelse.", media: image("erbjudande"), suggestions: [reply("Prova", "ex-erbjudande")] },
         ],
         suggestions: [FORMATS, PRICE],
       },
@@ -178,7 +197,7 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
       content: card({
         title: "Service tisdag kl. 14.00",
         description: "Exempel på en påminnelse från en verkstad.",
-        media: image("bokning.jpg"),
+        media: image("bokning"),
         suggestions: [reply("Bekräfta", "bok-bekrafta"), reply("Boka om", "bok-bokaom"), calendar("bok-kalender", "Service (exempel från rcsdirekt.se)")],
       }),
     },
@@ -192,18 +211,18 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, Answe
       content: card({
         title: "Bana 4, fredag kl. 19.00",
         description: "Exempel från en bowlinghall. Vill ni ha mat till sällskapet?",
-        media: image("evenemang.jpg"),
+        media: image("evenemang"),
         suggestions: [reply("Ja, gärna", "bowl-mat"), reply("Bara banan", "bowl-bara"), place("Hitta hit", "bowl-karta")],
       }),
     },
-    "bowl-mat": { name: "Evenemang, mat", content: text("Toppen, maten står klar när ni kommer! Här är biljetten."), followUp: ticketAfter },
-    "bowl-bara": { name: "Evenemang, bara banan", content: text("Då ses vi på fredag! Här är biljetten."), followUp: ticketAfter },
+    "bowl-mat": { name: "Evenemang, mat", content: done("Toppen, maten står klar när ni kommer!", AFTER_EXAMPLE) },
+    "bowl-bara": { name: "Evenemang, bara banan", content: done("Då ses vi på fredag!", AFTER_EXAMPLE) },
     "ex-erbjudande": {
       name: "Exempel: erbjudande",
       content: card({
         title: "Lunch för två, andra halva priset",
         description: "Exempel från en restaurang. Gäller måndag till fredag.",
-        media: image("erbjudande.jpg"),
+        media: image("erbjudande"),
         suggestions: [place("Hitta hit", "erb-karta"), reply("Påminn mig på fredag", "erb-paminn")],
       }),
     },
