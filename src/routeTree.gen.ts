@@ -23,6 +23,9 @@ import { Route as VideoGeneratorRouteImport } from './routes/video-generator'
 import { Route as VillkorRouteImport } from './routes/villkor'
 import { Route as ApiLeadRouteImport } from './routes/api/lead'
 import { Route as ApiOnboardingRouteImport } from './routes/api/onboarding'
+import { Route as ApiRcsInboundRouteImport } from './routes/api/rcs-inbound'
+import { Route as ApiRcsRemindersRouteImport } from './routes/api/rcs-reminders'
+import { Route as ApiRcsTestRouteImport } from './routes/api/rcs-test'
 import { Route as ApiRcsVideoRouteImport } from './routes/api/rcs-video'
 import { Route as BloggIndexRouteImport } from './routes/blogg.index'
 import { Route as BloggSlugRouteImport } from './routes/blogg.$slug'
@@ -99,6 +102,21 @@ const ApiOnboardingRoute = ApiOnboardingRouteImport.update({
   path: '/api/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRcsInboundRoute = ApiRcsInboundRouteImport.update({
+  id: '/api/rcs-inbound',
+  path: '/api/rcs-inbound',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRcsRemindersRoute = ApiRcsRemindersRouteImport.update({
+  id: '/api/rcs-reminders',
+  path: '/api/rcs-reminders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRcsTestRoute = ApiRcsTestRouteImport.update({
+  id: '/api/rcs-test',
+  path: '/api/rcs-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRcsVideoRoute = ApiRcsVideoRouteImport.update({
   id: '/api/rcs-video',
   path: '/api/rcs-video',
@@ -140,6 +158,9 @@ export interface FileRoutesByFullPath {
   '/villkor': typeof VillkorRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/onboarding': typeof ApiOnboardingRoute
+  '/api/rcs-inbound': typeof ApiRcsInboundRoute
+  '/api/rcs-reminders': typeof ApiRcsRemindersRoute
+  '/api/rcs-test': typeof ApiRcsTestRoute
   '/api/rcs-video': typeof ApiRcsVideoRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -161,6 +182,9 @@ export interface FileRoutesByTo {
   '/villkor': typeof VillkorRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/onboarding': typeof ApiOnboardingRoute
+  '/api/rcs-inbound': typeof ApiRcsInboundRoute
+  '/api/rcs-reminders': typeof ApiRcsRemindersRoute
+  '/api/rcs-test': typeof ApiRcsTestRoute
   '/api/rcs-video': typeof ApiRcsVideoRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -183,6 +207,9 @@ export interface FileRoutesById {
   '/villkor': typeof VillkorRoute
   '/api/lead': typeof ApiLeadRoute
   '/api/onboarding': typeof ApiOnboardingRoute
+  '/api/rcs-inbound': typeof ApiRcsInboundRoute
+  '/api/rcs-reminders': typeof ApiRcsRemindersRoute
+  '/api/rcs-test': typeof ApiRcsTestRoute
   '/api/rcs-video': typeof ApiRcsVideoRoute
   '/blogg/$slug': typeof BloggSlugRoute
   '/demo/$slug': typeof DemoSlugRoute
@@ -206,6 +233,9 @@ export interface FileRouteTypes {
     | '/villkor'
     | '/api/lead'
     | '/api/onboarding'
+    | '/api/rcs-inbound'
+    | '/api/rcs-reminders'
+    | '/api/rcs-test'
     | '/api/rcs-video'
     | '/blogg/$slug'
     | '/demo/$slug'
@@ -227,6 +257,9 @@ export interface FileRouteTypes {
     | '/villkor'
     | '/api/lead'
     | '/api/onboarding'
+    | '/api/rcs-inbound'
+    | '/api/rcs-reminders'
+    | '/api/rcs-test'
     | '/api/rcs-video'
     | '/blogg/$slug'
     | '/demo/$slug'
@@ -248,6 +281,9 @@ export interface FileRouteTypes {
     | '/villkor'
     | '/api/lead'
     | '/api/onboarding'
+    | '/api/rcs-inbound'
+    | '/api/rcs-reminders'
+    | '/api/rcs-test'
     | '/api/rcs-video'
     | '/blogg/$slug'
     | '/demo/$slug'
@@ -270,6 +306,9 @@ export interface RootRouteChildren {
   VillkorRoute: typeof VillkorRoute
   ApiLeadRoute: typeof ApiLeadRoute
   ApiOnboardingRoute: typeof ApiOnboardingRoute
+  ApiRcsInboundRoute: typeof ApiRcsInboundRoute
+  ApiRcsRemindersRoute: typeof ApiRcsRemindersRoute
+  ApiRcsTestRoute: typeof ApiRcsTestRoute
   ApiRcsVideoRoute: typeof ApiRcsVideoRoute
   BloggSlugRoute: typeof BloggSlugRoute
   DemoSlugRoute: typeof DemoSlugRoute
@@ -377,6 +416,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiOnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/rcs-inbound': {
+      id: '/api/rcs-inbound'
+      path: '/api/rcs-inbound'
+      fullPath: '/api/rcs-inbound'
+      preLoaderRoute: typeof ApiRcsInboundRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rcs-reminders': {
+      id: '/api/rcs-reminders'
+      path: '/api/rcs-reminders'
+      fullPath: '/api/rcs-reminders'
+      preLoaderRoute: typeof ApiRcsRemindersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rcs-test': {
+      id: '/api/rcs-test'
+      path: '/api/rcs-test'
+      fullPath: '/api/rcs-test'
+      preLoaderRoute: typeof ApiRcsTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/rcs-video': {
       id: '/api/rcs-video'
       path: '/api/rcs-video'
@@ -430,6 +490,9 @@ const rootRouteChildren: RootRouteChildren = {
   VillkorRoute: VillkorRoute,
   ApiLeadRoute: ApiLeadRoute,
   ApiOnboardingRoute: ApiOnboardingRoute,
+  ApiRcsInboundRoute: ApiRcsInboundRoute,
+  ApiRcsRemindersRoute: ApiRcsRemindersRoute,
+  ApiRcsTestRoute: ApiRcsTestRoute,
   ApiRcsVideoRoute: ApiRcsVideoRoute,
   BloggSlugRoute: BloggSlugRoute,
   DemoSlugRoute: DemoSlugRoute,
