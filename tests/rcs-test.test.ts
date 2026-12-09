@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { expect, test } from "bun:test";
 import { decide, firstMessage, nextTuesdayAt14, parseInbound, plainVersion, reminderMessage, type CardContent, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
 import { rcsTestSchema, swedishMobile } from "../src/lib/rcs-test/phone";
@@ -28,11 +29,14 @@ test("every button leads somewhere and fits the limits for RCS", () => {
     const content = queue.pop()!;
     expect((content.suggestions ?? []).length).toBeLessThanOrEqual(11);
     if (content.type === "CAROUSEL") expect(content.contents.length).toBeGreaterThanOrEqual(2);
+    if (content.type === "CAROUSEL") expect(content.contents.length).toBeLessThanOrEqual(10);
     for (const card of cardsOf(content)) {
       expect((card.suggestions ?? []).length).toBeLessThanOrEqual(4);
       expect(card.title.length).toBeLessThanOrEqual(200);
       expect(card.description.length).toBeLessThanOrEqual(2000);
+      if (card.media) expect(existsSync(`public/rcs-test/${card.media.file.url.split("/rcs-test/")[1]}`)).toBe(true);
     }
+    if (content.type === "FILE") expect(existsSync(`public/rcs-test/${content.file.url.split("/rcs-test/")[1]}`)).toBe(true);
     for (const suggestion of suggestions(content)) {
       expect(suggestion.text.length).toBeLessThanOrEqual(25);
       if (seen.has(suggestion.postbackData)) continue;
@@ -40,13 +44,13 @@ test("every button leads somewhere and fits the limits for RCS", () => {
       const decision = decide({ text: suggestion.text, postbackData: suggestion.postbackData }, { fromPrice: "0,316 SEK" });
       expect(decision).toBeDefined();
       if (suggestion.type === "REPLY") expect(decision!.answer).toBeDefined();
+      else expect(decision!.answer).toBeUndefined();
       if (decision!.answer) queue.push(decision!.answer);
+      if (decision!.followUp) queue.push(decision!.followUp);
     }
   }
-  expect([...seen].sort()).toEqual([
-    "artikel-rcs-exempel-bransch", "artikel-vad-ar-rcs", "bok-bekrafta", "bok-bokaom", "bok-kalender", "bowl-bara", "bowl-mat", "erb-karta", "erb-paminn", "ex-bokning", "ex-erbjudande", "ex-evenemang",
-    "exempel", "kontakt", "oppnade-priser", "oppnade-skapa-konto", "pris", "stopp", "tid-fredag", "tid-onsdag", "tid-torsdag",
-  ]);
+  // Every format and every example can be reached from the first message.
+  for (const key of ["fmt-snabbsvar", "fmt-kort", "fmt-karusell", "fmt-knappar", "fmt-fil", "fmt-fritext", "ex-bokning", "ex-evenemang", "ex-erbjudande", "pris", "kontakt", "stopp"]) expect(seen.has(key)).toBe(true);
   // A button from the old first message still gets an answer.
   expect(decide({ postbackData: "exempel-svar" })?.answer).toBeDefined();
 });
@@ -63,6 +67,8 @@ test("a rich message has a plain version with ordinary buttons", () => {
   const plain = plainVersion(carousel)!;
   expect(plain.type).toBe("TEXT");
   expect(plain.suggestions?.every((item) => item.type === "REPLY" || item.type === "OPEN_URL")).toBe(true);
+  expect(plainVersion(decide({ postbackData: "fmt-fil" })!.answer!)).toMatchObject({ type: "TEXT", text: expect.stringContaining("biljett.jpg") });
+  expect(decide({ postbackData: "fmt-fil" })!.followUp).toMatchObject({ type: "TEXT" });
   const booking = plainVersion(decide({ postbackData: "ex-bokning" })!.answer!)!;
   expect(booking.suggestions?.map((item) => item.postbackData)).toEqual(["bok-bekrafta", "bok-bokaom"]);
   expect(plainVersion({ type: "TEXT", text: "x" })).toBeUndefined();
