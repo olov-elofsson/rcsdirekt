@@ -14,6 +14,9 @@ import { RCS_TEST_ERRORS, rcsTestSchema } from "@/lib/rcs-test/phone";
 
 type Status = "idle" | "sending" | "sent";
 
+/** What the card shows in place of its description; help adds a link to the article on RCS that does not work. */
+type Problem = { text: string; help?: boolean };
+
 const policyLink = "font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue";
 
 /** How far the card hangs below the hero; the spacer after the hero is as tall. */
@@ -22,7 +25,7 @@ export const RCS_TEST_OVERHANG = "2.75rem";
 /** The card itself: what you get on the left, the field and the button on the right. */
 export function RcsTestCard() {
   // A refusal takes the place of the line under the heading, so the card never grows.
-  const [problem, setProblem] = useState<string>();
+  const [problem, setProblem] = useState<Problem>();
   const problemId = useId();
   return (
     <div className="relative z-10 mx-auto w-full max-w-4xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
@@ -32,7 +35,15 @@ export function RcsTestCard() {
           {problem ? (
             <p id={problemId} role="alert" className="mt-1 flex items-start gap-1.5 text-sm leading-relaxed font-semibold text-pretty text-destructive">
               <CircleAlert aria-hidden className="mt-[0.2rem] size-3.5 shrink-0" />
-              {problem}
+              <span>
+                {problem.text}
+                {problem.help ? (
+                  <>
+                    {" "}
+                    <Link to="/blogg/$slug" params={{ slug: "rcs-fungerar-inte" }} target="_blank" className={policyLink}>Så får du igång RCS</Link>
+                  </>
+                ) : null}
+              </span>
             </p>
           ) : (
             <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
@@ -44,7 +55,7 @@ export function RcsTestCard() {
   );
 }
 
-function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | undefined) => void; problemId: string | undefined }) {
+function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: Problem | undefined) => void; problemId: string | undefined }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const uid = useId();
@@ -59,7 +70,8 @@ function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | u
       const next: Record<string, string> = {};
       for (const issue of result.error.issues) next[String(issue.path[0])] ??= issue.message;
       setErrors(next);
-      onProblem(next["phone"] ?? next["consent"]);
+      const text = next["phone"] ?? next["consent"];
+      onProblem(text ? { text } : undefined);
       // Focus moves to the first field with an error, so it is read out and visible.
       const first = Object.keys(next)[0];
       if (first) document.getElementById(fid(first))?.focus();
@@ -72,10 +84,10 @@ function RcsTestForm({ onProblem, problemId }: { onProblem: (problem: string | u
       const response = await fetch("/api/rcs-test", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
       if (response.ok) return setStatus("sent");
       const answer = (await response.json().catch(() => null)) as { error?: string } | null;
-      const message = RCS_TEST_ERRORS[answer?.error ?? ""] ?? RCS_TEST_ERRORS["unavailable"];
-      onProblem(message);
+      const code = answer?.error ?? "";
+      onProblem({ text: RCS_TEST_ERRORS[code] ?? RCS_TEST_ERRORS["unavailable"] ?? "", help: code === "norcs" });
     } catch {
-      onProblem(RCS_TEST_ERRORS["unavailable"]);
+      onProblem({ text: RCS_TEST_ERRORS["unavailable"] ?? "" });
     }
     setStatus("idle");
   }
