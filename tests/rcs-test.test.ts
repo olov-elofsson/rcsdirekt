@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { decide, firstMessage, parseInbound, reminderMessage, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
 import { rcsTestSchema, swedishMobile } from "../src/lib/rcs-test/phone";
-import { basicPassword, sameSecret } from "../src/lib/rcs-test/rcs.server";
+import { alwaysAllowed, basicPassword, sameSecret } from "../src/lib/rcs-test/rcs.server";
 import { appendLog, nextStatus, startRefusal } from "../cms/src/lib/rcstest";
 
 test("swedishMobile accepts the ways people write a Swedish mobile number", () => {
@@ -117,4 +117,16 @@ test("CMS: the log keeps one line per event and drops the oldest when full", () 
   expect(log.length).toBeLessThanOrEqual(20_000);
   expect(log.startsWith("2026-12-09 12:30  rad ")).toBe(true);
   expect(log.endsWith(`rad 399 ${"x".repeat(80)}`)).toBe(true);
+});
+
+test("only the numbers in RCS_TEST_ALWAYS_ALLOW skip the limits", () => {
+  const before = process.env["RCS_TEST_ALWAYS_ALLOW"];
+  process.env["RCS_TEST_ALWAYS_ALLOW"] = "+46 70 123 45 67, 46709999999";
+  expect(alwaysAllowed("46701234567")).toBe(true);
+  expect(alwaysAllowed("46709999999")).toBe(true);
+  expect(alwaysAllowed("46701111111")).toBe(false);
+  process.env["RCS_TEST_ALWAYS_ALLOW"] = "";
+  expect(alwaysAllowed("46701234567")).toBe(false);
+  if (before === undefined) delete process.env["RCS_TEST_ALWAYS_ALLOW"];
+  else process.env["RCS_TEST_ALWAYS_ALLOW"] = before;
 });

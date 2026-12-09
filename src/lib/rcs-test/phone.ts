@@ -24,12 +24,12 @@ export const rcsTestSchema = z.object({
   consent: z.literal("on", { errorMap: () => ({ message: "Kryssa i att vi får skicka" }) }),
 });
 
-/** What /api/rcs-test answers when it refuses, and what the form says then. */
+/** What /api/rcs-test answers when it refuses, and what the form says then. Each fits in two lines on a phone, since it takes the place of the line under the heading. */
 export const RCS_TEST_ERRORS: Record<string, string> = {
   invalid: "Kontrollera numret och försök igen.",
   recent: "Vi har redan skickat ett test hit det senaste dygnet. Titta bland dina meddelanden.",
   stopped: "Numret har avregistrerat sig, så vi skickar inget dit.",
-  norcs: "Numret kan inte ta emot RCS just nu. Kontrollera att RCS är påslaget i telefonen.",
+  norcs: "Numret kan inte ta emot RCS. Är RCS påslaget i telefonen?",
   limit: "För många försök. Prova igen om en stund.",
   unavailable: "Det gick inte att skicka just nu. Prova igen om en stund.",
 };
