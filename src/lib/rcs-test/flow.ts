@@ -25,7 +25,8 @@ export type Content =
 
 const reply = (text: string, postbackData: string): Suggestion => ({ type: "REPLY", text, postbackData });
 const card = (content: CardContent, suggestions?: Suggestion[]): Content => ({ type: "CARD", orientation: "VERTICAL", alignment: "LEFT", content, ...(suggestions ? { suggestions } : {}) });
-const image = (name: string, height: Media["height"] = "MEDIUM"): Media => ({ file: { url: `${IMAGES}/${name}.png` }, height });
+/** A picture in public/rcs-test: photos from the site's customer examples (without names or logos) and the sender's banner. */
+const image = (file: string, height: Media["height"] = "MEDIUM"): Media => ({ file: { url: `${IMAGES}/${file}` }, height });
 /** A link. Opening it is reported back with its postbackData (`oppnade-…` or `artikel-…`) and only logged. */
 const link = (text: string, postbackData: string, url: string): Suggestion => ({ type: "OPEN_URL", text, postbackData, url });
 const article = (text: string, slug: string): Suggestion => link(text, `artikel-${slug}`, `${SITE}/blogg/${slug}`);
@@ -42,8 +43,8 @@ const NEXT = [MORE, PRICE, CONTACT];
 
 /**
  * The message the form on the start page sends. The conversation shows one thing RCS can do at a
- * time: a verified sender with a card and buttons, then a carousel, then examples with calendar,
- * map and two-way replies, and each answer arrives in the same moment, as it would in a business's
+ * time: a verified sender with a card and buttons, then a carousel with photos, then examples with
+ * calendar, map and two-way replies, and each answer arrives in the same moment, as it would in a business's
  * own system. Examples are always labelled as examples.
  */
 export const firstMessage: Content = card(
@@ -51,7 +52,7 @@ export const firstMessage: Content = card(
     title: "Hej! Det här är RCS",
     description:
       "Du bad om ett test på rcsdirekt.se. Meddelandet kommer från en verifierad avsändare med namn och logotyp, och du svarar med knapparna. Välj vad du vill se. Svara STOPP om du inte vill ha fler meddelanden.",
-    media: image("valkommen"),
+    media: image("valkommen.jpg", "SHORT"),
     suggestions: [EXAMPLES, article("Vad är RCS?", "vad-ar-rcs")],
   },
   [PRICE, CONTACT],
@@ -100,11 +101,6 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, { nam
     text: `Klart, din nya tid är ${day}. Så kan kunden boka om själv, utan att ringa. I ett riktigt utskick hade ert bokningssystem fått den nya tiden direkt.`,
     suggestions: NEXT,
   });
-  const delivery = (choice: string): Content => ({
-    type: "TEXT",
-    text: `Noterat, ${choice}. I ett riktigt utskick hade valet gått direkt till ert system, och kunden hade sluppit ringa.`,
-    suggestions: NEXT,
-  });
   return {
     pris: {
       name: "Priser",
@@ -122,9 +118,9 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, { nam
         type: "CAROUSEL",
         cardWidth: "MEDIUM",
         contents: [
-          { title: "Bokning", description: "Påminn om tiden och låt kunden bekräfta, boka om eller spara den i kalendern.", media: image("bokning"), suggestions: [reply("Prova bokning", "ex-bokning")] },
-          { title: "Leverans", description: "Berätta när paketet kommer och låt kunden välja hur det ska lämnas.", media: image("leverans"), suggestions: [reply("Prova leverans", "ex-leverans")] },
-          { title: "Erbjudande", description: "Visa erbjudandet med bild och en knapp som leder vidare.", media: image("erbjudande"), suggestions: [reply("Prova erbjudande", "ex-erbjudande")] },
+          { title: "Bokning", description: "Påminn om tiden och låt kunden bekräfta, boka om eller spara den i kalendern.", media: image("verkstad.jpg"), suggestions: [reply("Prova bokning", "ex-bokning")] },
+          { title: "Evenemang", description: "Bekräfta bokningen och låt sällskapet lägga till mer med en knapp.", media: image("bowling.jpg"), suggestions: [reply("Prova evenemang", "ex-evenemang")] },
+          { title: "Erbjudande", description: "Visa erbjudandet med bild, karta och en knapp som leder vidare.", media: image("restaurang.jpg"), suggestions: [reply("Prova erbjudande", "ex-erbjudande")] },
         ],
         suggestions: [PRICE, CONTACT],
       },
@@ -132,12 +128,13 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, { nam
     "ex-bokning": {
       name: "Exempel: bokning",
       content: card({
-        title: "Exempel: din tid på tisdag kl. 14.00",
-        description: "Så kan en påminnelse se ut. Kunden bekräftar, bokar om eller lägger tiden i sin kalender med ett tryck.",
+        title: "Exempel: din bil på service tisdag kl. 14.00",
+        description: "Så kan en påminnelse från en verkstad se ut. Kunden bekräftar, bokar om eller lägger tiden i sin kalender med ett tryck.",
+        media: image("verkstad.jpg"),
         suggestions: [
           reply("Bekräfta", "bok-bekrafta"),
           reply("Boka om", "bok-bokaom"),
-          { type: "CREATE_CALENDAR_EVENT", text: "Lägg i kalendern", postbackData: "bok-kalender", startTime: tuesday.start, endTime: tuesday.end, title: "Exempeltid från rcsdirekt.se", description: "En påhittad tid från testet på rcsdirekt.se." },
+          { type: "CREATE_CALENDAR_EVENT", text: "Lägg i kalendern", postbackData: "bok-kalender", startTime: tuesday.start, endTime: tuesday.end, title: "Service (exempel från rcsdirekt.se)", description: "En påhittad tid från testet på rcsdirekt.se." },
         ],
       }),
     },
@@ -152,27 +149,28 @@ const answers = (fromPrice: string | undefined, now: Date): Record<string, { nam
     "tid-onsdag": { name: "Ny tid", content: rebooked("onsdag kl. 10.00") },
     "tid-torsdag": { name: "Ny tid", content: rebooked("torsdag kl. 15.30") },
     "tid-fredag": { name: "Ny tid", content: rebooked("fredag kl. 9.00") },
-    "ex-leverans": {
-      name: "Exempel: leverans",
+    "ex-evenemang": {
+      name: "Exempel: evenemang",
       content: card({
-        title: "Exempel: ditt paket kommer i dag",
-        description: "Paketet kommer mellan kl. 16 och 18. Välj hur du vill få det, eller se var utlämningsstället ligger.",
-        suggestions: [
-          reply("Lämna vid dörren", "lev-dorr"),
-          reply("Hämta själv", "lev-hamta"),
-          { type: "SHOW_LOCATION", text: "Visa utlämningsstället", postbackData: "lev-karta", latitude: 59.3326, longitude: 18.0649, label: "Utlämningsställe (exempel)" },
-        ],
+        title: "Exempel: banan är bokad fredag kl. 19.00",
+        description: "Ni är sex personer på bana 4. Vill ni att vi förbereder mat till sällskapet?",
+        media: image("bowling.jpg"),
+        suggestions: [reply("Ja, lägg till mat", "bowl-mat"), reply("Bara banan", "bowl-bara")],
       }),
     },
-    "lev-dorr": { name: "Leverans vald", content: delivery("paketet lämnas vid dörren") },
-    "lev-hamta": { name: "Leverans vald", content: delivery("paketet väntar på utlämningsstället från kl. 18") },
+    "bowl-mat": { name: "Evenemang, mat", content: { type: "TEXT", text: "Toppen, maten står klar när ni kommer! I ett riktigt utskick hade beställningen gått direkt till ert kassa- eller bokningssystem.", suggestions: NEXT } },
+    "bowl-bara": { name: "Evenemang, bara banan", content: { type: "TEXT", text: "Då ses vi på fredag kl. 19.00! Svaret hade kommit till ert system i samma stund, så personalen vet vad som gäller.", suggestions: NEXT } },
     "ex-erbjudande": {
       name: "Exempel: erbjudande",
       content: card({
-        title: "Exempel: 20 % på vinterjackor",
-        description: "Gäller i butiken och på webben till och med söndag. Så kan ett erbjudande se ut, med bild och knappar.",
-        media: image("erbjudande"),
-        suggestions: [article("Fler idéer per bransch", "rcs-exempel-bransch"), reply("Påminn mig på fredag", "erb-paminn")],
+        title: "Exempel: lunch för två i veckan",
+        description: "Betala för en, den andra halva priset, måndag till fredag. Så kan ett erbjudande se ut, med bild, karta och knappar.",
+        media: image("restaurang.jpg"),
+        suggestions: [
+          { type: "SHOW_LOCATION", text: "Hitta hit", postbackData: "erb-karta", latitude: 59.3326, longitude: 18.0649, label: "Restaurangen (exempel)" },
+          reply("Påminn mig på fredag", "erb-paminn"),
+          article("Fler idéer per bransch", "rcs-exempel-bransch"),
+        ],
       }),
     },
     "erb-paminn": {
@@ -199,7 +197,7 @@ const HELP_WORDS = /^(hjälp|hjalp|help)[.!? ]*$/i;
 const RECEIVED: Content = { type: "TEXT", text: "Tack för ditt meddelande. Vi läser det och svarar här." };
 
 /** Actions that open something on the phone; they are reported back, but answering would interrupt. */
-const OPENED = /^(oppnade-|artikel-)|^(bok-kalender|lev-karta)$/;
+const OPENED = /^(oppnade-|artikel-)|^(bok-kalender|erb-karta)$/;
 
 /**
  * Decides what an incoming message means and what to answer.

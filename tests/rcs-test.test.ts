@@ -44,8 +44,8 @@ test("every button leads somewhere and fits the limits for RCS", () => {
     }
   }
   expect([...seen].sort()).toEqual([
-    "artikel-rcs-exempel-bransch", "artikel-vad-ar-rcs", "bok-bekrafta", "bok-bokaom", "bok-kalender", "erb-paminn", "ex-bokning", "ex-erbjudande", "ex-leverans",
-    "exempel", "kontakt", "lev-dorr", "lev-hamta", "lev-karta", "oppnade-priser", "oppnade-skapa-konto", "pris", "stopp", "tid-fredag", "tid-onsdag", "tid-torsdag",
+    "artikel-rcs-exempel-bransch", "artikel-vad-ar-rcs", "bok-bekrafta", "bok-bokaom", "bok-kalender", "bowl-bara", "bowl-mat", "erb-karta", "erb-paminn", "ex-bokning", "ex-erbjudande", "ex-evenemang",
+    "exempel", "kontakt", "oppnade-priser", "oppnade-skapa-konto", "pris", "stopp", "tid-fredag", "tid-onsdag", "tid-torsdag",
   ]);
   // A button from the old first message still gets an answer.
   expect(decide({ postbackData: "exempel-svar" })?.answer).toBeDefined();
