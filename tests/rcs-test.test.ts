@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { decide, firstMessage, parseInbound, reminderMessage, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
+import { decide, firstMessage, nextTuesdayAt14, parseInbound, plainVersion, reminderMessage, type CardContent, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
 import { rcsTestSchema, swedishMobile } from "../src/lib/rcs-test/phone";
 import { alwaysAllowed, basicPassword, sameSecret } from "../src/lib/rcs-test/rcs.server";
 import { appendLog, nextStatus, startRefusal } from "../cms/src/lib/rcstest";
@@ -17,7 +17,8 @@ test("the form needs a number and the one approval", () => {
   expect(rcsTestSchema.safeParse({ phone: "08 123 45", consent: "on" }).success).toBe(false);
 });
 
-const inCard = (content: Content): Suggestion[] => (content.type === "CARD" ? (content.content.suggestions ?? []) : []);
+const cardsOf = (content: Content): CardContent[] => (content.type === "CARD" ? [content.content] : content.type === "CAROUSEL" ? content.contents : []);
+const inCard = (content: Content): Suggestion[] => cardsOf(content).flatMap((card) => card.suggestions ?? []);
 const suggestions = (content: Content): Suggestion[] => [...inCard(content), ...(content.suggestions ?? [])];
 
 test("every button leads somewhere and fits the limits for RCS", () => {
@@ -25,11 +26,12 @@ test("every button leads somewhere and fits the limits for RCS", () => {
   const queue: Content[] = [firstMessage, reminderMessage];
   while (queue.length) {
     const content = queue.pop()!;
-    expect(inCard(content).length).toBeLessThanOrEqual(4);
     expect((content.suggestions ?? []).length).toBeLessThanOrEqual(11);
-    if (content.type === "CARD") {
-      expect(content.content.title.length).toBeLessThanOrEqual(200);
-      expect(content.content.description.length).toBeLessThanOrEqual(2000);
+    if (content.type === "CAROUSEL") expect(content.contents.length).toBeGreaterThanOrEqual(2);
+    for (const card of cardsOf(content)) {
+      expect((card.suggestions ?? []).length).toBeLessThanOrEqual(4);
+      expect(card.title.length).toBeLessThanOrEqual(200);
+      expect(card.description.length).toBeLessThanOrEqual(2000);
     }
     for (const suggestion of suggestions(content)) {
       expect(suggestion.text.length).toBeLessThanOrEqual(25);
@@ -41,7 +43,29 @@ test("every button leads somewhere and fits the limits for RCS", () => {
       if (decision!.answer) queue.push(decision!.answer);
     }
   }
-  expect([...seen].sort()).toEqual(["artikel-rcs-exempel-bransch", "artikel-rcs-vs-sms", "artikel-vad-ar-rcs", "exempel", "exempel-svar", "kontakt", "oppnade-priser", "pris", "stopp"]);
+  expect([...seen].sort()).toEqual([
+    "artikel-rcs-exempel-bransch", "artikel-vad-ar-rcs", "bok-bekrafta", "bok-bokaom", "bok-kalender", "erb-paminn", "ex-bokning", "ex-erbjudande", "ex-leverans",
+    "exempel", "kontakt", "lev-dorr", "lev-hamta", "lev-karta", "oppnade-priser", "oppnade-skapa-konto", "pris", "stopp", "tid-fredag", "tid-onsdag", "tid-torsdag",
+  ]);
+  // A button from the old first message still gets an answer.
+  expect(decide({ postbackData: "exempel-svar" })?.answer).toBeDefined();
+});
+
+test("the calendar button books 14.00 Stockholm time on the coming Tuesday", () => {
+  // Wednesday 9 December 2026 (winter time, UTC+1) → Tuesday 15 December 13.00 UTC.
+  expect(nextTuesdayAt14(new Date("2026-12-09T15:00:00Z"))).toEqual({ start: "2026-12-15T13:00:00.000Z", end: "2026-12-15T13:30:00.000Z" });
+  // On a Tuesday it is the week after; in summer time it is 12.00 UTC.
+  expect(nextTuesdayAt14(new Date("2027-06-08T08:00:00Z")).start).toBe("2027-06-15T12:00:00.000Z");
+});
+
+test("a rich message has a plain version with ordinary buttons", () => {
+  const carousel = decide({ postbackData: "exempel" })!.answer!;
+  const plain = plainVersion(carousel)!;
+  expect(plain.type).toBe("TEXT");
+  expect(plain.suggestions?.every((item) => item.type === "REPLY" || item.type === "OPEN_URL")).toBe(true);
+  const booking = plainVersion(decide({ postbackData: "ex-bokning" })!.answer!)!;
+  expect(booking.suggestions?.map((item) => item.postbackData)).toEqual(["bok-bekrafta", "bok-bokaom"]);
+  expect(plainVersion({ type: "TEXT", text: "x" })).toBeUndefined();
 });
 
 test("decide tells buttons, contact, stop and free text apart", () => {

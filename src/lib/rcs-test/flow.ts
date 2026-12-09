@@ -5,53 +5,63 @@
 // The content objects follow the provider's message format (POST /rcs/2/messages, see /utvecklare).
 
 const SITE = "https://rcsdirekt.se";
+const IMAGES = `${SITE}/rcs-test`;
 
 export type Suggestion =
   | { type: "REPLY"; text: string; postbackData: string }
-  | { type: "OPEN_URL"; text: string; postbackData: string; url: string };
+  | { type: "OPEN_URL"; text: string; postbackData: string; url: string }
+  | { type: "SHOW_LOCATION"; text: string; postbackData: string; latitude: number; longitude: number; label: string }
+  | { type: "CREATE_CALENDAR_EVENT"; text: string; postbackData: string; startTime: string; endTime: string; title: string; description: string };
 
+type Media = { file: { url: string }; height: "SHORT" | "MEDIUM" | "TALL" };
+/** A rich card's content: buttons inside the card, at most four. */
+export type CardContent = { title: string; description: string; media?: Media; suggestions?: Suggestion[] };
+
+/** Quick replies under a message (`suggestions` at the top level) are at most eleven. */
 export type Content =
   | { type: "TEXT"; text: string; suggestions?: Suggestion[] }
-  | {
-      type: "CARD";
-      orientation: "VERTICAL";
-      alignment: "LEFT";
-      /** Buttons inside the card, at most four. */
-      content: { title: string; description: string; media?: { file: { url: string }; height: "SHORT" | "MEDIUM" | "TALL" }; suggestions?: Suggestion[] };
-      /** Quick replies under the card, at most eleven. */
-      suggestions?: Suggestion[];
-    };
+  | { type: "CARD"; orientation: "VERTICAL"; alignment: "LEFT"; content: CardContent; suggestions?: Suggestion[] }
+  | { type: "CAROUSEL"; cardWidth: "SMALL" | "MEDIUM"; contents: CardContent[]; suggestions?: Suggestion[] };
 
 const reply = (text: string, postbackData: string): Suggestion => ({ type: "REPLY", text, postbackData });
+const card = (content: CardContent, suggestions?: Suggestion[]): Content => ({ type: "CARD", orientation: "VERTICAL", alignment: "LEFT", content, ...(suggestions ? { suggestions } : {}) });
+const image = (name: string, height: Media["height"] = "MEDIUM"): Media => ({ file: { url: `${IMAGES}/${name}.png` }, height });
+/** A link. Opening it is reported back with its postbackData (`oppnade-…` or `artikel-…`) and only logged. */
+const link = (text: string, postbackData: string, url: string): Suggestion => ({ type: "OPEN_URL", text, postbackData, url });
+const article = (text: string, slug: string): Suggestion => link(text, `artikel-${slug}`, `${SITE}/blogg/${slug}`);
 
 // Button labels are at most 25 characters.
 const PRICE = reply("Vad kostar det?", "pris");
-const EXAMPLE = reply("Visa ett exempel", "exempel");
+const EXAMPLES = reply("Visa exempel", "exempel");
+const MORE = reply("Fler exempel", "exempel");
 const CONTACT = reply("Kontakta mig", "kontakt");
 const NO_THANKS = reply("Nej tack", "stopp");
+const SIGN_UP = link("Skapa konto", "oppnade-skapa-konto", `${SITE}/skapa-konto`);
+/** What follows each finished example. */
+const NEXT = [MORE, PRICE, CONTACT];
 
-/** A button that opens one of our articles. Opening it is reported back as `artikel-<slug>` and only logged. */
-const article = (text: string, slug: string): Suggestion => ({ type: "OPEN_URL", text, postbackData: `artikel-${slug}`, url: `${SITE}/blogg/${slug}` });
-
-/** The message the form on the start page sends. */
-export const firstMessage: Content = {
-  type: "CARD",
-  orientation: "VERTICAL",
-  alignment: "LEFT",
-  content: {
-    title: "Så här ser RCS ut",
-    description: "Ni bad om ett test på rcsdirekt.se. Läs mer om RCS här, eller välj ett svar nedanför, så svarar vi direkt. Svara STOPP om ni inte vill ha fler meddelanden.",
-    media: { file: { url: `${SITE}/og.png` }, height: "MEDIUM" },
-    suggestions: [article("Vad är RCS?", "vad-ar-rcs"), article("RCS eller sms?", "rcs-vs-sms"), article("Exempel per bransch", "rcs-exempel-bransch")],
+/**
+ * The message the form on the start page sends. The conversation shows one thing RCS can do at a
+ * time: a verified sender with a card and buttons, then a carousel, then examples with calendar,
+ * map and two-way replies, and each answer arrives in the same moment, as it would in a business's
+ * own system. Examples are always labelled as examples.
+ */
+export const firstMessage: Content = card(
+  {
+    title: "Hej! Det här är RCS",
+    description:
+      "Du bad om ett test på rcsdirekt.se. Meddelandet kommer från en verifierad avsändare med namn och logotyp, och du svarar med knapparna. Välj vad du vill se. Svara STOPP om du inte vill ha fler meddelanden.",
+    media: image("valkommen"),
+    suggestions: [EXAMPLES, article("Vad är RCS?", "vad-ar-rcs")],
   },
-  suggestions: [PRICE, EXAMPLE, CONTACT],
-};
+  [PRICE, CONTACT],
+);
 
-/** The one follow-up, sent a day later to those who ticked the box and have not answered. */
+/** The one follow-up, sent a day or two later to those who have not answered. */
 export const reminderMessage: Content = {
   type: "TEXT",
-  text: "Hej igen från rcsdirekt.se. Ni testade RCS hos oss nyligen. Vill ni veta mer?",
-  suggestions: [PRICE, CONTACT, NO_THANKS],
+  text: "Hej igen från rcsdirekt.se. Du testade RCS hos oss häromdagen. Vill du se några exempel eller veta vad det kostar?",
+  suggestions: [EXAMPLES, PRICE, CONTACT, NO_THANKS],
 };
 
 /** What the customer did, as the CMS records it. */
@@ -69,43 +79,115 @@ export type Decision = {
 
 const STOP_WORDS = /^(stopp?|avsluta|avregistrera|avanmäl|sluta|nej tack)[.! ]*$/i;
 
-const answers = (fromPrice?: string): Record<string, { name: string; content: Content }> => ({
-  pris: {
-    name: "Priser",
-    content: {
-      type: "TEXT",
-      text: fromPrice
-        ? `Ni betalar per meddelande. Listpriset är från ${fromPrice} per meddelande och beror på meddelandetyp och mottagarens operatör.`
-        : "Ni betalar per meddelande. Priset beror på meddelandetyp och mottagarens operatör.",
-      suggestions: [{ type: "OPEN_URL", text: "Se priser", postbackData: "oppnade-priser", url: `${SITE}/priser` }, EXAMPLE, CONTACT],
-    },
-  },
-  exempel: {
-    name: "Exempel",
-    content: {
-      type: "CARD",
-      orientation: "VERTICAL",
-      alignment: "LEFT",
+/** 14.00 on the coming Tuesday in Stockholm (a week ahead if today is Tuesday), as UTC. */
+export function nextTuesdayAt14(now: Date): { start: string; end: string } {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short", timeZoneName: "longOffset" })
+      .formatToParts(now)
+      .map((part) => [part.type, part.value]),
+  ) as Record<string, string>;
+  const days = ((2 - ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts["weekday"] ?? "") + 7) % 7) || 7;
+  const offset = /GMT([+-])(\d{2}):(\d{2})/.exec(parts["timeZoneName"] ?? "");
+  const offsetMinutes = offset ? (offset[1] === "-" ? -1 : 1) * (Number(offset[2]) * 60 + Number(offset[3])) : 60;
+  const start = Date.UTC(Number(parts["year"]), Number(parts["month"]) - 1, Number(parts["day"]) + days, 14, 0) - offsetMinutes * 60_000;
+  return { start: new Date(start).toISOString(), end: new Date(start + 30 * 60_000).toISOString() };
+}
+
+const answers = (fromPrice: string | undefined, now: Date): Record<string, { name: string; content: Content }> => {
+  const tuesday = nextTuesdayAt14(now);
+  const rebooked = (day: string): Content => ({
+    type: "TEXT",
+    text: `Klart, din nya tid är ${day}. Så kan kunden boka om själv, utan att ringa. I ett riktigt utskick hade ert bokningssystem fått den nya tiden direkt.`,
+    suggestions: NEXT,
+  });
+  const delivery = (choice: string): Content => ({
+    type: "TEXT",
+    text: `Noterat, ${choice}. I ett riktigt utskick hade valet gått direkt till ert system, och kunden hade sluppit ringa.`,
+    suggestions: NEXT,
+  });
+  return {
+    pris: {
+      name: "Priser",
       content: {
-        title: "Exempel: er tid på tisdag",
-        description: "Så kan en bokningsbekräftelse se ut. Kunden svarar med en knapp i stället för att ringa.",
-        suggestions: [reply("Bekräfta", "exempel-svar"), reply("Boka om", "exempel-svar")],
+        type: "TEXT",
+        text: fromPrice
+          ? `Ni betalar per meddelande, utan månadsavgift. Listpriset är från ${fromPrice} per meddelande och beror på meddelandetyp och mottagarens operatör.`
+          : "Ni betalar per meddelande, utan månadsavgift. Priset beror på meddelandetyp och mottagarens operatör.",
+        suggestions: [link("Se priser", "oppnade-priser", `${SITE}/priser`), SIGN_UP, EXAMPLES, CONTACT],
       },
     },
-  },
-  "exempel-svar": {
-    name: "Exempel, svar",
-    content: {
-      type: "TEXT",
-      text: "I ett riktigt utskick hade ert system fått svaret i samma stund. Det var hela exemplet.",
-      suggestions: [PRICE, CONTACT],
+    exempel: {
+      name: "Exempel (karusell)",
+      content: {
+        type: "CAROUSEL",
+        cardWidth: "MEDIUM",
+        contents: [
+          { title: "Bokning", description: "Påminn om tiden och låt kunden bekräfta, boka om eller spara den i kalendern.", media: image("bokning"), suggestions: [reply("Prova bokning", "ex-bokning")] },
+          { title: "Leverans", description: "Berätta när paketet kommer och låt kunden välja hur det ska lämnas.", media: image("leverans"), suggestions: [reply("Prova leverans", "ex-leverans")] },
+          { title: "Erbjudande", description: "Visa erbjudandet med bild och en knapp som leder vidare.", media: image("erbjudande"), suggestions: [reply("Prova erbjudande", "ex-erbjudande")] },
+        ],
+        suggestions: [PRICE, CONTACT],
+      },
     },
-  },
-  kontakt: {
-    name: "Kontakt",
-    content: { type: "TEXT", text: "Tack. Vi hör av oss till er på det här numret." },
-  },
-});
+    "ex-bokning": {
+      name: "Exempel: bokning",
+      content: card({
+        title: "Exempel: din tid på tisdag kl. 14.00",
+        description: "Så kan en påminnelse se ut. Kunden bekräftar, bokar om eller lägger tiden i sin kalender med ett tryck.",
+        suggestions: [
+          reply("Bekräfta", "bok-bekrafta"),
+          reply("Boka om", "bok-bokaom"),
+          { type: "CREATE_CALENDAR_EVENT", text: "Lägg i kalendern", postbackData: "bok-kalender", startTime: tuesday.start, endTime: tuesday.end, title: "Exempeltid från rcsdirekt.se", description: "En påhittad tid från testet på rcsdirekt.se." },
+        ],
+      }),
+    },
+    "bok-bekrafta": {
+      name: "Bokning bekräftad",
+      content: { type: "TEXT", text: "Tack, vi ses på tisdag kl. 14.00! I ett riktigt utskick hade ert bokningssystem fått svaret i samma stund och markerat tiden som bekräftad.", suggestions: NEXT },
+    },
+    "bok-bokaom": {
+      name: "Boka om",
+      content: { type: "TEXT", text: "Vilken tid passar bättre?", suggestions: [reply("Onsdag kl. 10.00", "tid-onsdag"), reply("Torsdag kl. 15.30", "tid-torsdag"), reply("Fredag kl. 9.00", "tid-fredag")] },
+    },
+    "tid-onsdag": { name: "Ny tid", content: rebooked("onsdag kl. 10.00") },
+    "tid-torsdag": { name: "Ny tid", content: rebooked("torsdag kl. 15.30") },
+    "tid-fredag": { name: "Ny tid", content: rebooked("fredag kl. 9.00") },
+    "ex-leverans": {
+      name: "Exempel: leverans",
+      content: card({
+        title: "Exempel: ditt paket kommer i dag",
+        description: "Paketet kommer mellan kl. 16 och 18. Välj hur du vill få det, eller se var utlämningsstället ligger.",
+        suggestions: [
+          reply("Lämna vid dörren", "lev-dorr"),
+          reply("Hämta själv", "lev-hamta"),
+          { type: "SHOW_LOCATION", text: "Visa utlämningsstället", postbackData: "lev-karta", latitude: 59.3326, longitude: 18.0649, label: "Utlämningsställe (exempel)" },
+        ],
+      }),
+    },
+    "lev-dorr": { name: "Leverans vald", content: delivery("paketet lämnas vid dörren") },
+    "lev-hamta": { name: "Leverans vald", content: delivery("paketet väntar på utlämningsstället från kl. 18") },
+    "ex-erbjudande": {
+      name: "Exempel: erbjudande",
+      content: card({
+        title: "Exempel: 20 % på vinterjackor",
+        description: "Gäller i butiken och på webben till och med söndag. Så kan ett erbjudande se ut, med bild och knappar.",
+        media: image("erbjudande"),
+        suggestions: [article("Fler idéer per bransch", "rcs-exempel-bransch"), reply("Påminn mig på fredag", "erb-paminn")],
+      }),
+    },
+    "erb-paminn": {
+      name: "Påminnelse vald",
+      content: { type: "TEXT", text: "Det här är ett exempel, så ingen påminnelse kommer. I ett riktigt utskick hade ni schemalagt den till fredag, bara för de kunder som bad om den.", suggestions: NEXT },
+    },
+    kontakt: {
+      name: "Kontakt",
+      content: { type: "TEXT", text: "Tack! Vi hör av oss till dig på det här numret.", suggestions: [SIGN_UP, MORE] },
+    },
+  };
+};
+
+/** Buttons from messages sent before the flow changed, so old threads still get an answer. */
+const OLD_POSTBACKS: Record<string, string> = { "exempel-svar": "bok-bekrafta" };
 
 // The opt-out and help answers are word for word the ones in the launch application (docs/rcs-lansering.md).
 const STOPPED: Content = {
@@ -114,7 +196,10 @@ const STOPPED: Content = {
 };
 const HELP: Content = { type: "TEXT", text: "Behöver du hjälp? Kontakta rcsdirekt.se på info@rcsdirekt.se." };
 const HELP_WORDS = /^(hjälp|hjalp|help)[.!? ]*$/i;
-const RECEIVED: Content = { type: "TEXT", text: "Tack för ert meddelande. Vi läser det och svarar här." };
+const RECEIVED: Content = { type: "TEXT", text: "Tack för ditt meddelande. Vi läser det och svarar här." };
+
+/** Actions that open something on the phone; they are reported back, but answering would interrupt. */
+const OPENED = /^(oppnade-|artikel-)|^(bok-kalender|lev-karta)$/;
 
 /**
  * Decides what an incoming message means and what to answer.
@@ -123,7 +208,7 @@ const RECEIVED: Content = { type: "TEXT", text: "Tack för ert meddelande. Vi l�
  */
 export function decide(
   incoming: { text?: string | undefined; postbackData?: string | undefined },
-  { earlierTexts = 0, fromPrice }: { earlierTexts?: number; fromPrice?: string | undefined } = {},
+  { earlierTexts = 0, fromPrice, now = new Date() }: { earlierTexts?: number; fromPrice?: string | undefined; now?: Date } = {},
 ): Decision | undefined {
   const text = (incoming.text ?? "").trim();
   const postback = (incoming.postbackData ?? "").trim();
@@ -131,15 +216,25 @@ export function decide(
   if (!postback && HELP_WORDS.test(text)) return { kind: "button", said: text, answer: HELP, answerName: "Hjälp" };
   if (postback) {
     const said = text || postback;
-    // Opening a link is reported back too; it is worth a line in the log but needs no answer.
-    if (postback === "oppnade-priser") return { kind: "button", said: "Se priser (öppnade prissidan)" };
-    if (postback.startsWith("artikel-")) return { kind: "button", said: `${text || postback} (öppnade artikeln)` };
-    const answer = answers(fromPrice)[postback];
+    if (OPENED.test(postback)) return { kind: "button", said: `${said} (öppnade)` };
+    const answer = answers(fromPrice, now)[OLD_POSTBACKS[postback] ?? postback];
     if (!answer) return { kind: "button", said };
     return { kind: postback === "kontakt" ? "contact" : "button", said, answer: answer.content, answerName: answer.name };
   }
   if (!text) return undefined;
   return earlierTexts === 0 ? { kind: "text", said: text, answer: RECEIVED, answerName: "Kvitto" } : { kind: "text", said: text };
+}
+
+/**
+ * The same message as plain text with ordinary buttons, for when the provider turns down a richer
+ * one (a carousel, or a calendar or map button): the customer still gets an answer.
+ */
+export function plainVersion(content: Content): Content | undefined {
+  if (content.type === "TEXT") return undefined;
+  const cards = content.type === "CARD" ? [content.content] : content.contents;
+  const text = cards.map((item) => [item.title, item.description].filter(Boolean).join("\n")).join("\n\n");
+  const simple = [...cards.flatMap((item) => item.suggestions ?? []), ...(content.suggestions ?? [])].filter((item) => item.type === "REPLY" || item.type === "OPEN_URL");
+  return { type: "TEXT", text, ...(simple.length ? { suggestions: simple.slice(0, 11) } : {}) };
 }
 
 /** One incoming message as the provider's webhook delivers it. */
