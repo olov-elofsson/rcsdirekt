@@ -23,10 +23,10 @@ export const RCS_TEST_OVERHANG = "3.5rem";
 export function RcsTestCard() {
   return (
     <div className="relative z-10 mx-auto w-full max-w-5xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
-      <div className="grid items-center gap-x-10 gap-y-5 rounded-3xl border border-border bg-card px-6 py-6 text-left text-foreground shadow-card sm:px-8 sm:py-7 lg:grid-cols-[1fr_minmax(0,27rem)]">
+      <div className="grid items-center gap-x-10 gap-y-4 rounded-3xl border border-border bg-card px-5 pt-5 pb-4 text-left text-foreground shadow-card sm:px-8 sm:pt-7 sm:pb-6 lg:grid-cols-[1fr_minmax(0,27rem)]">
         <div>
-          <h2 className="text-2xl font-extrabold leading-[1.1] text-balance sm:text-[1.75rem]">Testa RCS i er mobil</h2>
-          <p className="mt-2 text-base leading-relaxed text-pretty text-muted-foreground">Skriv in ert nummer, så skickar vi ett meddelande med knappar.</p>
+          <h2 className="text-[1.375rem] font-extrabold leading-[1.15] text-balance sm:text-[1.75rem]">Upplev RCS i er egen mobil</h2>
+          <p className="mt-1.5 text-[15px] leading-relaxed text-pretty text-muted-foreground sm:mt-2 sm:text-base">Ange ert nummer, så får ni ett meddelande med knappar att trycka på.</p>
         </div>
         <RcsTestForm />
       </div>
@@ -98,7 +98,7 @@ function RcsTestForm() {
         <input id={fid("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {/* The whole row is the target, so the small box is easy to hit on a phone. */}
-      <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2.5 pl-2 text-sm text-muted-foreground">
+      <label className="mt-1.5 flex min-h-11 cursor-pointer items-center gap-2.5 pl-2 text-sm leading-snug text-muted-foreground">
         <input id={fid("consent")} type="checkbox" name="consent" className="size-4 shrink-0 accent-primary" {...described("consent")} />
         <span>
           Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={policyLink}>Integritetspolicy</Link>
