@@ -20,7 +20,7 @@ Allt ligger i Google Cloud-projektet `rcsdirekt` (europe-west1).
 | Mapp eller fil | Vad det är |
 | --- | --- |
 | `src/routes/` | En fil per sida. Filnamnet blir adressen: `priser.tsx` är /priser, `blogg.$slug.tsx` är varje artikel, `index.tsx` är startsidan och `__root.tsx` ramen runt alla sidor. |
-| `src/routes/api/` | Serveranrop: `lead.ts` tar emot formulären, `rcs-video.ts` laddar upp videor. |
+| `src/routes/api/` | Serveranrop: `lead.ts` tar emot formulären, `rcs-video.ts` laddar upp videor, `rcs-test.ts`, `rcs-inbound.ts` och `rcs-reminders.ts` sköter testmeddelandet på startsidan (se `docs/rcs-test.md`). |
 | `src/components/` | Delar som sidorna byggs av, se nedan. |
 | `src/components/ui/` | Grundkomponenter: knapp, fält, etikett, kryssruta, märke, förloppsmätare. |
 | `src/content/` | Innehållet från CMS:et (`content.json`) och dess typer. |
