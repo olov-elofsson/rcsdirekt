@@ -6,7 +6,7 @@ Besökaren skriver sitt mobilnummer på startsidan och får ett RCS från avsän
 
 | Del | Fil | Vad den gör |
 | --- | --- | --- |
-| Formuläret | `src/components/RcsTest.tsx` | Ligger i startsidans hjälte. Visas bara när testet är påslaget (loadern i `src/routes/index.tsx`); annars har hjälten knappen Skapa konto. |
+| Formuläret | `src/components/RcsTest.tsx` | Ett vitt kort som hänger över hjältens nederkant på startsidan. Visas bara när testet är påslaget (loadern i `src/routes/index.tsx`); annars ser hjälten ut som förut. |
 | Skicka | `src/routes/api/rcs-test.ts` | Kontrollerar numret, att det kan ta emot RCS och att det inte fått ett test det senaste dygnet. Skickar sedan första meddelandet. |
 | Ta emot svar | `src/routes/api/rcs-inbound.ts` | Leverantörens webhook. Sparar svaret och skickar det automatiska svaret. |
 | Påminnelse | `src/routes/api/rcs-reminders.ts` | Anropas en gång i timmen. Skickar en påminnelse till den som fick testet för ett dygn sedan och inte har svarat. Bara mellan 9 och 19. |

@@ -5,7 +5,7 @@ import { SiteFooter, SiteHeader } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CustomerExamples } from "@/components/CustomerExamples";
-import { RcsTestForm } from "@/components/RcsTest";
+import { RCS_TEST_OVERHANG, RcsTestCard } from "@/components/RcsTest";
 import { CtaBox, Difference, Entrances, Plans, Steps } from "@/components/HomeRows";
 import { FaqSection } from "@/components/HomepageSections";
 import { useReveal } from "@/hooks/use-reveal";
@@ -36,9 +36,11 @@ function HeroFirst() {
   const { rcsTest } = homeRoute.useLoaderData();
   const labelLink = "group -my-2 inline-flex min-h-10 items-center gap-2 rounded-full bg-ink-foreground/10 px-3.5 text-[13px] font-semibold sm:text-sm text-ink-foreground transition-colors duration-150 hover:bg-ink-foreground/15";
   return (
-    // Marin, centred, with one action, as Fortnox's hero; pulled up under the floating header.
+    <>
+    {/* Marin, centred, with one action, as Fortnox's hero; pulled up under the floating header. */}
     <section id="top" className="-mt-[4.75rem] bg-ink text-ink-foreground">
-      <div className="mx-auto flex max-w-4xl flex-col items-center px-5 pt-36 pb-20 text-center sm:pt-44 sm:pb-28 lg:px-8">
+      {/* With the test card under it the hero is lower, so the card is in view without scrolling. */}
+      <div className={cn("mx-auto flex max-w-4xl flex-col items-center px-5 text-center lg:px-8", rcsTest ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "pt-36 pb-14 sm:pt-44 sm:pb-[4.5rem]")}>
         {/* One line on where RCS stands, leading to the article with each operator's status. */}
         <p className="mb-7">
           <Link to="/blogg/$slug" params={{ slug: NEWS_SLUG }} className={labelLink}>
@@ -51,17 +53,14 @@ function HeroFirst() {
           {home.hero.title} <span className="sm:block">{home.hero.highlight}</span>
         </h1>
         <p className="mt-7 max-w-2xl text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl">{home.hero.description}</p>
-        {rcsTest ? (
-          // The test is the hero's one action; the account is a quiet link under it.
-          <div className="mt-10 w-full">
-            <RcsTestForm />
-            <p className="mt-3 text-sm text-ink-muted">Eller <Link to="/skapa-konto" className="font-semibold text-ink-foreground underline decoration-ink-foreground/40 underline-offset-4 hover:decoration-ink-foreground">skapa ett konto</Link> direkt.</p>
-          </div>
-        ) : (
-          <div className="mt-10 flex justify-center"><Button className="home-cta border-transparent" asChild size="lg" variant="outline"><Link to="/skapa-konto">Skapa konto</Link></Button></div>
-        )}
+        <div className="mt-10 flex justify-center"><Button className="home-cta border-transparent" asChild size="lg" variant="outline"><Link to="/skapa-konto">Skapa konto</Link></Button></div>
       </div>
+      {/* The test hangs over the hero's lower edge; without it the hero keeps its own bottom space. */}
+      {rcsTest ? <RcsTestCard /> : <div aria-hidden className="h-6 sm:h-10" />}
     </section>
+    {/* White room for the part of the card that hangs below the hero. */}
+    {rcsTest ? <div aria-hidden className="bg-background" style={{ height: RCS_TEST_OVERHANG }} /> : null}
+    </>
   );
 }
 

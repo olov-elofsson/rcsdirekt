@@ -7,16 +7,34 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RCS_TEST_ERRORS, rcsTestSchema } from "@/lib/rcs-test/phone";
 
-// The start page's test, in the hero: the visitor writes a mobile number and gets an RCS from our
-// own sender, with buttons that answer (src/lib/rcs-test/flow.ts). The route's loader tells whether
-// the test is switched on; when it is not, the hero shows its usual button instead.
+// The start page's test: the visitor writes a mobile number and gets an RCS from our own sender,
+// with buttons that answer (src/lib/rcs-test/flow.ts). It is a white card that hangs over the
+// hero's lower edge, so it is the first thing after the heading. The route's loader tells whether
+// the test is switched on; when it is not, the card is not rendered.
 
 type Status = "idle" | "sending" | "sent";
 
-const heroLink = "font-semibold text-ink-foreground underline decoration-ink-foreground/40 underline-offset-4 hover:decoration-ink-foreground";
+const policyLink = "font-semibold text-foreground underline underline-offset-4 hover:text-logo-blue";
 
-/** The number field for the Marin hero: one white pill with the field and the button in it. */
-export function RcsTestForm() {
+/** How far the card hangs below the hero; the spacer after the hero is as tall. */
+export const RCS_TEST_OVERHANG = "3.5rem";
+
+/** The card itself: what you get on the left, the field and the button on the right. */
+export function RcsTestCard() {
+  return (
+    <div className="relative z-10 mx-auto w-full max-w-5xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
+      <div className="grid items-center gap-x-10 gap-y-5 rounded-3xl border border-border bg-card px-6 py-6 text-left text-foreground shadow-card sm:px-8 sm:py-7 lg:grid-cols-[1fr_minmax(0,27rem)]">
+        <div>
+          <h2 className="text-2xl font-extrabold leading-[1.1] text-balance sm:text-[1.75rem]">Testa RCS i er mobil</h2>
+          <p className="mt-2 text-base leading-relaxed text-pretty text-muted-foreground">Skriv in ert nummer, så skickar vi ett meddelande med knappar.</p>
+        </div>
+        <RcsTestForm />
+      </div>
+    </div>
+  );
+}
+
+function RcsTestForm() {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [failure, setFailure] = useState<string>();
@@ -54,8 +72,8 @@ export function RcsTestForm() {
 
   if (status === "sent") {
     return (
-      <p role="status" className="flex min-h-14 items-center justify-center gap-3 text-lg font-semibold text-ink-foreground">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink-foreground text-ink"><Check aria-hidden className="size-4" /></span>
+      <p role="status" className="flex min-h-14 items-center gap-3 text-base font-semibold text-foreground">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft ring-1 ring-border/60"><Check aria-hidden className="size-4" /></span>
         Meddelandet är på väg från rcsdirekt.se.
       </p>
     );
@@ -65,11 +83,11 @@ export function RcsTestForm() {
   const problem = errors["phone"] ?? errors["consent"] ?? failure;
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative mx-auto w-full max-w-md text-left">
+    <form noValidate onSubmit={onSubmit} className="relative w-full">
       <Label htmlFor={fid("phone")} className="sr-only">Mobilnummer</Label>
-      {/* Field and button share one white pill; the ring shows focus for the field inside it. */}
-      <div className="flex items-center gap-1 rounded-full bg-background p-1.5 shadow-card transition-shadow duration-150 focus-within:ring-2 focus-within:ring-logo-blue focus-within:ring-offset-2 focus-within:ring-offset-ink">
-        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Ert mobilnummer" className="h-11 min-w-0 flex-1 border-0 bg-transparent px-4 text-base text-foreground shadow-none focus-visible:ring-0 md:text-base" {...described("phone")} />
+      {/* Field and button share one pill; the ring shows focus for the field inside it. */}
+      <div className="flex items-center gap-1 rounded-full border border-input bg-background p-1.5 shadow-sm transition-[border-color,box-shadow] duration-150 ease-out focus-within:border-logo-blue focus-within:ring-2 focus-within:ring-logo-blue/30">
+        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobilnummer" className="h-11 min-w-0 flex-1 border-0 bg-transparent px-4 text-base shadow-none focus-visible:ring-0 md:text-base" {...described("phone")} />
         <Button type="submit" className="shrink-0" disabled={status === "sending"} aria-busy={status === "sending"}>
           {status === "sending" ? "Skickar…" : "Skicka ett RCS"}
         </Button>
@@ -80,13 +98,13 @@ export function RcsTestForm() {
         <input id={fid("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {/* The whole row is the target, so the small box is easy to hit on a phone. */}
-      <label className="mt-2 flex min-h-11 cursor-pointer items-center justify-center gap-2.5 text-sm text-ink-muted">
-        <input id={fid("consent")} type="checkbox" name="consent" className="size-4 shrink-0 accent-logo-blue" {...described("consent")} />
+      <label className="mt-1 flex min-h-11 cursor-pointer items-center gap-2.5 pl-2 text-sm text-muted-foreground">
+        <input id={fid("consent")} type="checkbox" name="consent" className="size-4 shrink-0 accent-primary" {...described("consent")} />
         <span>
-          Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={heroLink}>Integritetspolicy</Link>
+          Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={policyLink}>Integritetspolicy</Link>
         </span>
       </label>
-      {problem ? <p id={errors["phone"] ? errorId("phone") : errors["consent"] ? errorId("consent") : undefined} role="alert" className="mt-1 rounded-2xl bg-ink-foreground/10 px-4 py-2.5 text-center text-sm font-semibold text-pretty text-ink-foreground">{problem}</p> : null}
+      {problem ? <p id={errors["phone"] ? errorId("phone") : errors["consent"] ? errorId("consent") : undefined} role="alert" className="mt-1 rounded-2xl bg-destructive/10 px-4 py-2.5 text-sm font-semibold text-pretty text-destructive">{problem}</p> : null}
     </form>
   );
 }
