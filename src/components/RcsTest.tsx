@@ -23,7 +23,7 @@ export const RCS_TEST_OVERHANG = "2.75rem";
 export function RcsTestCard() {
   return (
     <div className="relative z-10 mx-auto w-full max-w-4xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
-      <div className="grid items-center gap-x-8 gap-y-3 rounded-[1.25rem] border border-border bg-primary-soft px-5 pt-4 pb-2.5 text-left text-foreground shadow-card sm:px-6 sm:pt-5 sm:pb-3 lg:grid-cols-[1fr_minmax(0,23rem)]">
+      <div className="grid items-center gap-x-8 gap-y-3 rounded-[1.25rem] border border-border bg-card px-5 pt-4 pb-2.5 text-left text-foreground shadow-card sm:px-6 sm:pt-5 sm:pb-3 lg:grid-cols-[1fr_minmax(0,23rem)]">
         <div>
           <h2 className="text-lg font-extrabold leading-[1.2] text-balance sm:text-xl">Upplev RCS i din mobil</h2>
           <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt mobilnummer, så skickar vi ett meddelande.</p>
@@ -73,7 +73,7 @@ function RcsTestForm() {
   if (status === "sent") {
     return (
       <p role="status" className="flex min-h-[5.25rem] items-center gap-3 text-[15px] font-semibold text-foreground">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-background ring-1 ring-border/60"><Check aria-hidden className="size-4" /></span>
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft ring-1 ring-border/60"><Check aria-hidden className="size-4" /></span>
         Meddelandet är på väg från rcsdirekt.se.
       </p>
     );
