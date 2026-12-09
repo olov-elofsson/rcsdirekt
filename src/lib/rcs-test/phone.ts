@@ -21,7 +21,7 @@ export const rcsTestSchema = z.object({
     .max(30)
     .refine((value) => swedishMobile(value) !== undefined, "Ange ett svenskt mobilnummer, till exempel 070 123 45 67"),
   // One approval covers the test, the answers to the buttons and the one reminder.
-  consent: z.literal("on", { errorMap: () => ({ message: "Godkänn att vi får skicka till numret" }) }),
+  consent: z.literal("on", { errorMap: () => ({ message: "Kryssa i att vi får skicka" }) }),
 });
 
 /** What /api/rcs-test answers when it refuses, and what the form says then. */

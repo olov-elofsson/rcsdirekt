@@ -27,16 +27,12 @@ export function RcsTest() {
   }, []);
   if (!enabled) return null;
   return (
-    <section id="testa" aria-labelledby="testa-title" className="scroll-mt-24 bg-muted">
-      <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20 lg:px-8">
+    // Lower than the other bands: one line and one field, so it does not take over the page.
+    <section id="testa" aria-labelledby="testa-title" className="scroll-mt-24 bg-muted" style={{ paddingBlock: "3rem" }}>
+      <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 lg:grid-cols-[1fr_minmax(0,30rem)] lg:gap-16 lg:px-8">
         <div>
-          <h2 id="testa-title" className="-ml-[0.04em] max-w-3xl text-[2.1rem] font-extrabold leading-[1.1] text-balance sm:text-[2.65rem]">Få ett RCS till er egen mobil</h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:text-[17px]">
-            Skriv in ert nummer, så skickar vi ett meddelande med knappar. Tryck på dem och se hur en kund kan svara er.
-          </p>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-pretty text-muted-foreground">
-            Testet går till svenska mobilnummer där RCS är påslaget. <Link to="/blogg/$slug" params={{ slug: "rcs-pa-iphone" }} className={policyLink}>Så fungerar RCS på iPhone</Link>
-          </p>
+          <h2 id="testa-title" className="-ml-[0.04em] text-[1.75rem] font-extrabold leading-[1.1] text-balance sm:text-[2rem]">Testa RCS i er mobil</h2>
+          <p className="mt-2 text-base leading-relaxed text-pretty text-muted-foreground">Skriv in ert nummer, så skickar vi ett meddelande.</p>
         </div>
         <RcsTestForm />
       </div>
@@ -82,47 +78,41 @@ function RcsTestForm() {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-2xl border border-border bg-card p-8 text-center sm:p-10">
-        <span className="mx-auto grid size-12 place-items-center rounded-full bg-primary-soft ring-1 ring-border/60"><Check aria-hidden className="size-5" /></span>
-        <h3 className="mt-5 text-2xl font-extrabold">Meddelandet är på väg</h3>
-        <p className="mt-3 text-pretty text-muted-foreground">Öppna meddelandeappen i mobilen. Avsändaren heter rcsdirekt.se.</p>
-      </div>
+      <p role="status" className="flex items-center gap-3 text-base font-semibold">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-primary-soft ring-1 ring-border/60"><Check aria-hidden className="size-4" /></span>
+        Meddelandet är på väg från rcsdirekt.se.
+      </p>
     );
   }
 
   const fieldError = (name: string) =>
-    errors[name] ? <p id={errorId(name)} className="text-sm font-semibold text-destructive">{errors[name]}</p> : null;
+    errors[name] ? <p id={errorId(name)} className="mt-2 text-sm font-semibold text-destructive">{errors[name]}</p> : null;
   const described = (name: string) => (errors[name] ? { "aria-invalid": true, "aria-describedby": errorId(name) } : {});
-  // The whole row is the target, so the small box is easy to hit on a phone.
-  const checkRow = "flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm leading-relaxed text-muted-foreground";
 
   return (
-    <form noValidate onSubmit={onSubmit} className="relative space-y-4 rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <div className="space-y-2">
-        <Label htmlFor={fid("phone")}>Mobilnummer</Label>
-        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="070 123 45 67" className="h-12 bg-background px-5" {...described("phone")} />
-        {fieldError("phone")}
+    <form noValidate onSubmit={onSubmit} className="relative">
+      <Label htmlFor={fid("phone")} className="sr-only">Mobilnummer</Label>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Input id={fid("phone")} name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Mobilnummer" className="h-12 shrink-0 bg-background px-5 sm:flex-1" {...described("phone")} />
+        <Button type="submit" size="lg" className="shrink-0" disabled={status === "sending"} aria-busy={status === "sending"}>
+          {status === "sending" ? "Skickar…" : "Skicka testet"}
+        </Button>
       </div>
+      {fieldError("phone")}
       {/* Hidden from people; bots that fill in every field give themselves away. */}
       <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
         <label htmlFor={fid("website")}>Webbplats</label>
         <input id={fid("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <div>
-        <label className={checkRow}>
-          <input id={fid("consent")} type="checkbox" name="consent" className="mt-1 size-4 shrink-0 accent-primary" {...described("consent")} />
-          <span>
-            Jag godkänner att rcsdirekt.se skickar RCS till mitt nummer. Vi sparar numret och svaren enligt vår{" "}
-            <Link to="/integritetspolicy" target="_blank" className={policyLink}>integritetspolicy</Link>.
-          </span>
-        </label>
-        {fieldError("consent")}
-      </div>
-      <p className="text-xs leading-relaxed text-pretty text-muted-foreground">Svara STOPP i chatten för att slippa fler meddelanden.</p>
-      {failure ? <p role="alert" className="rounded-lg bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive">{failure}</p> : null}
-      <Button type="submit" size="lg" className="w-full" disabled={status === "sending"} aria-busy={status === "sending"}>
-        {status === "sending" ? "Skickar…" : "Skicka testet"}
-      </Button>
+      {/* The whole row is the target, so the small box is easy to hit on a phone. */}
+      <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-sm text-muted-foreground">
+        <input id={fid("consent")} type="checkbox" name="consent" className="size-4 shrink-0 accent-primary" {...described("consent")} />
+        <span>
+          Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={policyLink}>Integritetspolicy</Link>
+        </span>
+      </label>
+      {errors["consent"] ? <p id={errorId("consent")} className="text-sm font-semibold text-destructive">{errors["consent"]}</p> : null}
+      {failure ? <p role="alert" className="mt-3 rounded-lg bg-destructive/10 px-4 py-3 text-sm font-semibold text-destructive">{failure}</p> : null}
     </form>
   );
 }
