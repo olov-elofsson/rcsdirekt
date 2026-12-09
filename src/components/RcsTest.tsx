@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
+import { Check, CircleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -104,7 +104,13 @@ function RcsTestForm() {
           Ni får skicka RCS till mitt nummer. <Link to="/integritetspolicy" target="_blank" className={policyLink}>Integritetspolicy</Link>
         </span>
       </label>
-      {problem ? <p id={errors["phone"] ? errorId("phone") : errors["consent"] ? errorId("consent") : undefined} role="alert" className="mt-1 rounded-2xl bg-destructive/10 px-4 py-2.5 text-sm font-semibold text-pretty text-destructive">{problem}</p> : null}
+      {/* One quiet line under the box, so a refusal does not turn the card into a warning. */}
+      {problem ? (
+        <p id={errors["phone"] ? errorId("phone") : errors["consent"] ? errorId("consent") : undefined} role="alert" className="flex items-start gap-2 pb-2 pl-2 text-[13px] leading-snug font-semibold text-pretty text-destructive">
+          <CircleAlert aria-hidden className="mt-px size-3.5 shrink-0" />
+          {problem}
+        </p>
+      ) : null}
     </form>
   );
 }

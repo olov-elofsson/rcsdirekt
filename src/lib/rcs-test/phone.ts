@@ -27,9 +27,9 @@ export const rcsTestSchema = z.object({
 /** What /api/rcs-test answers when it refuses, and what the form says then. */
 export const RCS_TEST_ERRORS: Record<string, string> = {
   invalid: "Kontrollera numret och försök igen.",
-  recent: "Vi har redan skickat ett test till det här numret det senaste dygnet. Titta i era meddelanden.",
-  stopped: "Det här numret har avregistrerat sig från våra meddelanden, så vi skickar inget dit.",
-  norcs: "Numret kan inte ta emot RCS från oss just nu. Det kan bero på telefonen, operatören eller att RCS är avstängt.",
-  limit: "Det har kommit många försök härifrån. Försök igen om en stund.",
-  unavailable: "Det gick inte att skicka just nu. Försök igen om en stund.",
+  recent: "Vi har redan skickat ett test hit det senaste dygnet. Titta bland dina meddelanden.",
+  stopped: "Numret har avregistrerat sig, så vi skickar inget dit.",
+  norcs: "Numret kan inte ta emot RCS just nu. Kontrollera att RCS är påslaget i telefonen.",
+  limit: "För många försök. Prova igen om en stund.",
+  unavailable: "Det gick inte att skicka just nu. Prova igen om en stund.",
 };
