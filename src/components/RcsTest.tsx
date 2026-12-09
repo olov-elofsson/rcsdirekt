@@ -25,8 +25,8 @@ export function RcsTestCard() {
     <div className="relative z-10 mx-auto w-full max-w-4xl px-5 lg:px-8" style={{ marginBottom: `-${RCS_TEST_OVERHANG}` }}>
       <div className="grid items-center gap-x-8 gap-y-3 rounded-[1.25rem] border border-border bg-card px-5 pt-4 pb-2.5 text-left text-foreground shadow-card sm:px-6 sm:pt-5 sm:pb-3 lg:grid-cols-[1fr_minmax(0,23rem)]">
         <div>
-          <h2 className="text-lg font-extrabold leading-[1.2] text-balance sm:text-xl">Upplev RCS i er egen mobil</h2>
-          <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ert nummer, så skickar vi ett meddelande.</p>
+          <h2 className="text-lg font-extrabold leading-[1.2] text-balance sm:text-xl">Upplev RCS i din mobil</h2>
+          <p className="mt-1 text-sm leading-relaxed text-pretty text-muted-foreground">Ange ditt nummer, så skickar vi ett meddelande.</p>
         </div>
         <RcsTestForm />
       </div>
