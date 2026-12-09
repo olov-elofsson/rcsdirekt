@@ -47,6 +47,8 @@ test("decide tells buttons, contact, stop and free text apart", () => {
   expect(decide({ text: "Vad kostar det?", postbackData: "pris" }, { fromPrice: "0,316 SEK" })?.answer).toMatchObject({ type: "TEXT", text: expect.stringContaining("0,316 SEK") });
   for (const word of ["STOPP", "stop", "Stopp!", "avsluta", "Nej tack"]) expect(decide({ text: word })?.kind).toBe("stop");
   expect(decide({ text: "Nej tack", postbackData: "stopp" })?.kind).toBe("stop");
+  expect(decide({ text: "HJÄLP" })?.answer).toMatchObject({ text: expect.stringContaining("info@rcsdirekt.se") });
+  expect(decide({ text: "Hjälp mig med priset" })?.kind).toBe("text");
   // A sentence that only contains the word is a message to read, not an opt-out.
   expect(decide({ text: "Stoppa inte utskicket på fredag" })?.kind).toBe("text");
   expect(decide({ text: "Hej, kan ni ringa?" })?.answer).toBeDefined();

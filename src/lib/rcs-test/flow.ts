@@ -100,7 +100,13 @@ const answers = (fromPrice?: string): Record<string, { name: string; content: Co
   },
 });
 
-const STOPPED: Content = { type: "TEXT", text: "Ni får inga fler meddelanden från oss här." };
+// The opt-out and help answers are word for word the ones in the launch application (docs/rcs-lansering.md).
+const STOPPED: Content = {
+  type: "TEXT",
+  text: "Du är nu avregistrerad från RCS-meddelanden från rcsdirekt.se. Du kommer inte att få fler RCS-meddelanden från denna avsändare om du inte väljer att registrera dig igen.",
+};
+const HELP: Content = { type: "TEXT", text: "Behöver du hjälp? Kontakta rcsdirekt.se på info@rcsdirekt.se." };
+const HELP_WORDS = /^(hjälp|hjalp|help)[.!? ]*$/i;
 const RECEIVED: Content = { type: "TEXT", text: "Tack för ert meddelande. Vi läser det och svarar här." };
 
 /**
@@ -115,6 +121,7 @@ export function decide(
   const text = (incoming.text ?? "").trim();
   const postback = (incoming.postbackData ?? "").trim();
   if (postback === "stopp" || (!postback && STOP_WORDS.test(text))) return { kind: "stop", said: text || "Nej tack", answer: STOPPED, answerName: "Avregistrerad" };
+  if (!postback && HELP_WORDS.test(text)) return { kind: "button", said: text, answer: HELP, answerName: "Hjälp" };
   if (postback) {
     const said = text || postback;
     // Opening a link is reported back too; it is worth a line in the log but needs no answer.
