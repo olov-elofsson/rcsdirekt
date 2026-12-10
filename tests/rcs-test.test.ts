@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { decide, firstMessage, nextTuesdayAt14, parseInbound, plainVersion, reminderMessage, type CardContent, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
+import { decide, firstMessage, nextWeekdayAt, parseInbound, plainVersion, reminderMessage, type CardContent, type Content, type Suggestion } from "../src/lib/rcs-test/flow";
 import { rcsTestSchema, swedishMobile } from "../src/lib/rcs-test/phone";
 import { alwaysAllowed, basicPassword, sameSecret } from "../src/lib/rcs-test/rcs.server";
 import { appendLog, nextStatus, startRefusal } from "../cms/src/lib/rcstest";
@@ -34,9 +34,8 @@ test("every button leads somewhere and fits the limits for RCS", () => {
       expect((card.suggestions ?? []).length).toBeLessThanOrEqual(4);
       expect(card.title.length).toBeLessThanOrEqual(200);
       expect(card.description.length).toBeLessThanOrEqual(2000);
-      if (card.media) expect(card.media.file.url).toStartWith("https://images.unsplash.com/photo-");
+      if (card.media) expect(card.media.file.url).toStartWith("https://rcsdirekt.se/rcs-test/");
     }
-    if (content.type === "FILE") expect(content.file.url).toStartWith("https://images.unsplash.com/photo-");
     for (const suggestion of suggestions(content)) {
       expect(suggestion.text.length).toBeLessThanOrEqual(25);
       if (seen.has(suggestion.postbackData)) continue;
@@ -50,27 +49,23 @@ test("every button leads somewhere and fits the limits for RCS", () => {
     }
   }
   // Every format and every example can be reached from the first message.
-  for (const key of ["fmt-snabbsvar", "fmt-kort", "fmt-karusell", "fmt-fil", "ex-bokning", "ex-evenemang", "ex-erbjudande", "pris", "kontakt", "stopp"]) expect(seen.has(key)).toBe(true);
+  for (const key of ["boka", "tid-tisdag", "tid-onsdag", "tid-torsdag", "tid-kalender", "pris", "kontakt", "stopp"]) expect(seen.has(key)).toBe(true);
   // A button from the old first message still gets an answer.
   expect(decide({ postbackData: "exempel-svar" })?.answer).toBeDefined();
 });
 
-test("the calendar button books 14.00 Stockholm time on the coming Tuesday", () => {
-  // Wednesday 9 December 2026 (winter time, UTC+1) → Tuesday 15 December 13.00 UTC.
-  expect(nextTuesdayAt14(new Date("2026-12-09T15:00:00Z"))).toEqual({ start: "2026-12-15T13:00:00.000Z", end: "2026-12-15T13:30:00.000Z" });
-  // On a Tuesday it is the week after; in summer time it is 12.00 UTC.
-  expect(nextTuesdayAt14(new Date("2027-06-08T08:00:00Z")).start).toBe("2027-06-15T12:00:00.000Z");
+test("the calendar button books the chosen time in Stockholm on the coming weekday", () => {
+  // Wednesday 9 December 2026 (winter time, UTC+1): Tuesday 10.00 → 15 December 09.00 UTC.
+  expect(nextWeekdayAt(new Date("2026-12-09T15:00:00Z"), 2, 10)).toEqual({ start: "2026-12-15T09:00:00.000Z", end: "2026-12-15T09:30:00.000Z" });
+  // The same weekday is a week ahead; in summer time 13.30 is 11.30 UTC.
+  expect(nextWeekdayAt(new Date("2027-06-09T08:00:00Z"), 3, 13, 30).start).toBe("2027-06-16T11:30:00.000Z");
 });
 
 test("a rich message has a plain version with ordinary buttons", () => {
-  const carousel = decide({ postbackData: "exempel" })!.answer!;
-  const plain = plainVersion(carousel)!;
+  const plain = plainVersion(decide({ postbackData: "boka" })!.answer!)!;
   expect(plain.type).toBe("TEXT");
-  expect(plain.suggestions?.every((item) => item.type === "REPLY" || item.type === "OPEN_URL")).toBe(true);
-  expect(plainVersion(decide({ postbackData: "fmt-fil" })!.answer!)).toMatchObject({ type: "TEXT", text: expect.stringContaining("images.unsplash.com") });
-  expect(decide({ postbackData: "fmt-fil" })!.followUp).toMatchObject({ type: "TEXT" });
-  const booking = plainVersion(decide({ postbackData: "ex-bokning" })!.answer!)!;
-  expect(booking.suggestions?.map((item) => item.postbackData)).toEqual(["bok-bekrafta", "bok-bokaom"]);
+  expect(plain.suggestions?.map((item) => item.postbackData)).toEqual(["tid-tisdag", "tid-onsdag", "tid-torsdag"]);
+  expect(plainVersion(firstMessage)!.suggestions?.every((item) => item.type === "REPLY" || item.type === "OPEN_URL")).toBe(true);
   expect(plainVersion({ type: "TEXT", text: "x" })).toBeUndefined();
 });
 
