@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronDown } from "lucide-react";
@@ -247,7 +248,7 @@ export function FaqSection() {
                 <span className="text-pretty">{item.question}</span>
                 <ChevronDown aria-hidden className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-open:rotate-180" />
               </summary>
-              <p className="pb-5 leading-relaxed text-pretty text-muted-foreground">{item.answer}</p>
+              <p className="pb-5 leading-relaxed text-pretty text-muted-foreground"><Prose text={item.answer} /></p>
             </details>
           ))}
         </div>

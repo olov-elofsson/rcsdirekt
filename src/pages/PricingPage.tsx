@@ -1,3 +1,4 @@
+import { Prose } from "@/components/Prose";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
@@ -261,7 +262,7 @@ export function PricingPage() {
                     <span className="text-pretty">{item.question}</span>
                     <ChevronDown aria-hidden className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-open:rotate-180" />
                   </summary>
-                  <p className="mt-3 leading-relaxed text-pretty text-muted-foreground">{item.answer}</p>
+                  <p className="mt-3 leading-relaxed text-pretty text-muted-foreground"><Prose text={item.answer} /></p>
                 </details>
               ))}
             </div>

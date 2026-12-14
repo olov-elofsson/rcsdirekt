@@ -99,14 +99,29 @@ export function Entrances() {
   );
 }
 
+const DIFFERENCES = [
+  { term: "Avsändare", copy: "Ett SMS kommer från ett nummer. Med RCS ser kunden ert namn, er logotyp och att avsändaren är kontrollerad." },
+  { term: "Innehåll", copy: "Ett SMS är text och en länk. Ett RCS kan ha bild, kort, karusell och knappar." },
+  { term: "Svar", copy: "I ett SMS måste kunden skriva. I ett RCS trycker kunden på en knapp." },
+];
+
 /** Why RCS: the text and actions on the left, the SMS/RCS demo on the right. */
 export function Difference() {
   return (
     <section id="rcs-mot-sms" className="scroll-mt-24 bg-muted">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div data-reveal>
-          <h2 className={sectionHeading}>Ert namn i stället för ett nummer</h2>
-          <p className={sectionLead}>Med RCS ser kunden vem som skriver och svarar med en knapp. Växla mellan SMS och RCS och jämför.</p>
+          <h2 className={sectionHeading}>Kunden ser vem som skriver</h2>
+          <p className={sectionLead}>Växla mellan SMS och RCS och jämför samma meddelande.</p>
+          {/* What differs, one row each; only what the demo shows, no claims about results. */}
+          <dl className="mt-8 max-w-xl divide-y divide-border border-y border-border">
+            {DIFFERENCES.map((row) => (
+              <div key={row.term} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
+                <dt className="font-semibold">{row.term}</dt>
+                <dd className="leading-relaxed text-pretty text-muted-foreground">{row.copy}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild size="lg" className="home-cta"><Link to="/skapa-konto">Skapa konto <ArrowRight data-icon="end" /></Link></Button>
             <Link to="/blogg/$slug" params={{ slug: "rcs-vs-sms" }} className="group inline-flex min-h-10 items-center gap-1.5 text-base font-semibold text-logo-blue">Läs om skillnaden <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" /></Link>
