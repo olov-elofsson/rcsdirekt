@@ -5,7 +5,7 @@ import type { PayloadHandler } from 'payload'
 
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 
-function keyMatches(given: string | null): boolean {
+export function keyMatches(given: string | null): boolean {
   const expected = process.env.LEAD_API_KEY
   if (!expected || !given) return false
   const a = Buffer.from(given)

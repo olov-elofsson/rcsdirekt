@@ -73,6 +73,7 @@ export interface Config {
     kallor: Kallor;
     webinarer: Webinarer;
     forfragningar: Forfragningar;
+    rcstest: Rcstest;
     underlag: Underlag;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -87,6 +88,7 @@ export interface Config {
     kallor: KallorSelect<false> | KallorSelect<true>;
     webinarer: WebinarerSelect<false> | WebinarerSelect<true>;
     forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
+    rcstest: RcstestSelect<false> | RcstestSelect<true>;
     underlag: UnderlagSelect<false> | UnderlagSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -360,6 +362,32 @@ export interface Underlag {
   focalY?: number | null;
 }
 /**
+ * Nummer som har bett om testmeddelandet på startsidan, med det de har svarat. "Vill bli kontaktad" betyder att någon väntar på att ni hör av er.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rcstest".
+ */
+export interface Rcstest {
+  id: number;
+  phone: string;
+  status: 'sent' | 'replied' | 'contact' | 'done' | 'stopped' | 'failed';
+  lastSentAt?: string | null;
+  lastReplyAt?: string | null;
+  remind?: boolean | null;
+  remindedAt?: string | null;
+  textReplies?: number | null;
+  /**
+   * Det som har skickats och det kunden har svarat, äldst först.
+   */
+  log?: string | null;
+  /**
+   * Syns bara här i CMS:et.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -406,6 +434,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'forfragningar';
         value: number | Forfragningar;
+      } | null)
+    | ({
+        relationTo: 'rcstest';
+        value: number | Rcstest;
       } | null)
     | ({
         relationTo: 'underlag';
@@ -594,6 +626,23 @@ export interface ForfragningarSelect<T extends boolean = true> {
   phone?: T;
   message?: T;
   files?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rcstest_select".
+ */
+export interface RcstestSelect<T extends boolean = true> {
+  phone?: T;
+  status?: T;
+  lastSentAt?: T;
+  lastReplyAt?: T;
+  remind?: T;
+  remindedAt?: T;
+  textReplies?: T;
+  log?: T;
   note?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 
 import { Articles } from './collections/Articles'
 import { Inquiries } from './collections/Inquiries'
+import { RcsTests } from './collections/RcsTests'
 import { Underlag } from './collections/Underlag'
 import { Media } from './collections/Media'
 import { Sources } from './collections/Sources'
@@ -20,6 +21,7 @@ import { Priser } from './globals/Priser'
 import { Startsida } from './globals/Startsida'
 import { rebuildAfterChange, rebuildAfterDelete, rebuildAfterGlobalChange } from './lib/rebuild'
 import { createLead, createOnboarding } from './lib/leads'
+import { dueRcsReminders, rcsTestEvent, startRcsTest } from './lib/rcstest'
 import { buildSiteContent } from './lib/siteContent'
 
 import { migrations } from './migrations'
@@ -108,6 +110,7 @@ export default buildConfig({
     publishing(Sources),
     publishing(Webinars),
     Inquiries,
+    RcsTests,
     Underlag,
   ],
   globals: [publishingGlobal(Startsida), publishingGlobal(Priser), publishingGlobal(Juridiskt)],
@@ -125,6 +128,10 @@ export default buildConfig({
     },
     { path: '/leads', method: 'post', handler: createLead },
     { path: '/onboarding', method: 'post', handler: createOnboarding },
+    // The test message on the start page (lib/rcstest.ts).
+    { path: '/rcs-test/start', method: 'post', handler: startRcsTest },
+    { path: '/rcs-test/event', method: 'post', handler: rcsTestEvent },
+    { path: '/rcs-test/due', method: 'post', handler: dueRcsReminders },
   ],
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
