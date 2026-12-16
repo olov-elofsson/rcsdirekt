@@ -11,8 +11,8 @@ export const Inquiries: CollectionConfig = {
   admin: {
     group: 'Kunder',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'company', 'type', 'status', 'createdAt'],
-    description: 'Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Markera dem som hanterade när ni har svarat.',
+    defaultColumns: ['name', 'company', 'type', 'status', 'owner', 'followUp', 'createdAt'],
+    description: 'Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Sätt status, ansvarig och ett datum att följa upp, och skriv anteckningar om vad som har sagts.',
   },
   defaultSort: '-createdAt',
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },
@@ -31,18 +31,36 @@ export const Inquiries: CollectionConfig = {
             { label: 'Webinar', value: 'webinar' },
             { label: 'Uppstart', value: 'onboarding' },
           ],
-          admin: { readOnly: true },
+          admin: { readOnly: true, components: { Cell: '/components/admin/Chip#Chip' } },
         },
         {
           name: 'status',
           label: 'Status',
           type: 'select',
+          admin: { components: { Cell: '/components/admin/Chip#Chip' } },
           required: true,
           defaultValue: 'new',
+          // The steps of a lead, so the CMS can stand in for a CRM while there are few customers.
           options: [
             { label: 'Ny', value: 'new' },
+            { label: 'Kontaktad', value: 'contacted' },
+            { label: 'Pågår', value: 'ongoing' },
+            { label: 'Kund', value: 'customer' },
+            { label: 'Ej aktuell', value: 'lost' },
             { label: 'Hanterad', value: 'done' },
           ],
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        { name: 'owner', label: 'Ansvarig', type: 'relationship', relationTo: 'users' },
+        {
+          name: 'followUp',
+          label: 'Följ upp',
+          type: 'date',
+          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' }, description: 'Dagen då någon ska höra av sig igen.' },
         },
       ],
     },

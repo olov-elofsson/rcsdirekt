@@ -25,6 +25,7 @@ export const RcsTests: CollectionConfig = {
           name: 'status',
           label: 'Status',
           type: 'select',
+          admin: { components: { Cell: '/components/admin/Chip#Chip' } },
           required: true,
           defaultValue: 'sent',
           options: [

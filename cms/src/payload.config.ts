@@ -11,6 +11,7 @@ import { fileURLToPath } from 'url'
 import { Articles } from './collections/Articles'
 import { Inquiries } from './collections/Inquiries'
 import { RcsTests } from './collections/RcsTests'
+import { Campaigns } from './collections/Campaigns'
 import { Underlag } from './collections/Underlag'
 import { Media } from './collections/Media'
 import { Sources } from './collections/Sources'
@@ -99,6 +100,9 @@ export default buildConfig({
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
       beforeDashboard: ['/components/admin/Greeting#Greeting'],
       beforeNavLinks: ['/components/admin/Brand#NavTop'],
+      views: {
+        kampanjkalender: { Component: '/components/admin/CampaignCalendar#CampaignCalendar', path: '/kampanjkalender' },
+      },
     },
     importMap: { baseDir: path.resolve(dirname) },
   },
@@ -111,6 +115,7 @@ export default buildConfig({
     publishing(Webinars),
     Inquiries,
     RcsTests,
+    Campaigns,
     Underlag,
   ],
   globals: [publishingGlobal(Startsida), publishingGlobal(Priser), publishingGlobal(Juridiskt)],

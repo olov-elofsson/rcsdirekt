@@ -4,7 +4,8 @@ import { loggedIn } from '../lib/access'
 
 // Files customers send with the start-up guide on rcsdirekt.se/uppstart: logo, banner and the
 // pictures or film for the first campaign. Private: only logged-in users can see them, and they
-// are never published on the website. Created only by the /api/onboarding endpoint.
+// are never published on the website. Created by the /api/onboarding endpoint, and by logged-in
+// users who attach material to a planned campaign (Kampanjer).
 export const Underlag: CollectionConfig = {
   slug: 'underlag',
   labels: { singular: 'Underlag', plural: 'Underlag' },
@@ -12,10 +13,10 @@ export const Underlag: CollectionConfig = {
     group: 'Kunder',
     useAsTitle: 'filename',
     defaultColumns: ['filename', 'purpose', 'createdAt'],
-    description: 'Filer från uppstartsguiden. De hör till en förfrågan av typen Uppstart.',
+    description: 'Filer från uppstartsguiden och material till planerade kampanjer. De publiceras aldrig på sajten.',
   },
   defaultSort: '-createdAt',
-  access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },
+  access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   upload: {
     mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'video/mp4', 'video/quicktime', 'application/pdf'],
   },

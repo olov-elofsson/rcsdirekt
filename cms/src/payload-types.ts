@@ -74,6 +74,7 @@ export interface Config {
     webinarer: Webinarer;
     forfragningar: Forfragningar;
     rcstest: Rcstest;
+    kampanjer: Kampanjer;
     underlag: Underlag;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
@@ -89,6 +90,7 @@ export interface Config {
     webinarer: WebinarerSelect<false> | WebinarerSelect<true>;
     forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
     rcstest: RcstestSelect<false> | RcstestSelect<true>;
+    kampanjer: KampanjerSelect<false> | KampanjerSelect<true>;
     underlag: UnderlagSelect<false> | UnderlagSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -318,7 +320,7 @@ export interface Webinarer {
   createdAt: string;
 }
 /**
- * Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Markera dem som hanterade när ni har svarat.
+ * Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Sätt status, ansvarig och ett datum att följa upp, och skriv anteckningar om vad som har sagts.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forfragningar".
@@ -326,7 +328,12 @@ export interface Webinarer {
 export interface Forfragningar {
   id: number;
   type: 'contact' | 'signup' | 'webinar' | 'onboarding';
-  status: 'new' | 'done';
+  status: 'new' | 'contacted' | 'ongoing' | 'customer' | 'lost' | 'done';
+  owner?: (number | null) | User;
+  /**
+   * Dagen då någon ska höra av sig igen.
+   */
+  followUp?: string | null;
   name: string;
   company?: string | null;
   email: string;
@@ -341,7 +348,7 @@ export interface Forfragningar {
   createdAt: string;
 }
 /**
- * Filer från uppstartsguiden. De hör till en förfrågan av typen Uppstart.
+ * Filer från uppstartsguiden och material till planerade kampanjer. De publiceras aldrig på sajten.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "underlag".
@@ -383,6 +390,49 @@ export interface Rcstest {
   /**
    * Syns bara här i CMS:et.
    */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Planerade RCS-utskick. Själva utskicket görs i portalen. Se dem per dag i Kampanjkalendern.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kampanjer".
+ */
+export interface Kampanjer {
+  id: number;
+  name: string;
+  customer: string;
+  /**
+   * Förfrågan som kampanjen hör till, om det finns en.
+   */
+  contact?: (number | null) | Forfragningar;
+  sendAt?: string | null;
+  status: 'idea' | 'draft' | 'review' | 'approved' | 'sent' | 'cancelled';
+  messageType?: ('basic' | 'single' | 'conversation') | null;
+  owner?: (number | null) | User;
+  /**
+   * Vilken lista eller grupp, i ord.
+   */
+  audience?: string | null;
+  recipients?: number | null;
+  text?: string | null;
+  image?: (number | null) | Underlag;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Länk, telefonnummer eller svar.
+         */
+        action?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Går som SMS till dem som inte kan ta emot RCS.
+   */
+  fallback?: string | null;
   note?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -438,6 +488,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'rcstest';
         value: number | Rcstest;
+      } | null)
+    | ({
+        relationTo: 'kampanjer';
+        value: number | Kampanjer;
       } | null)
     | ({
         relationTo: 'underlag';
@@ -620,6 +674,8 @@ export interface WebinarerSelect<T extends boolean = true> {
 export interface ForfragningarSelect<T extends boolean = true> {
   type?: T;
   status?: T;
+  owner?: T;
+  followUp?: T;
   name?: T;
   company?: T;
   email?: T;
@@ -643,6 +699,34 @@ export interface RcstestSelect<T extends boolean = true> {
   remindedAt?: T;
   textReplies?: T;
   log?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kampanjer_select".
+ */
+export interface KampanjerSelect<T extends boolean = true> {
+  name?: T;
+  customer?: T;
+  contact?: T;
+  sendAt?: T;
+  status?: T;
+  messageType?: T;
+  owner?: T;
+  audience?: T;
+  recipients?: T;
+  text?: T;
+  image?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        action?: T;
+        id?: T;
+      };
+  fallback?: T;
   note?: T;
   updatedAt?: T;
   createdAt?: T;

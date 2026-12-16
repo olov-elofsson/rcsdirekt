@@ -62,11 +62,11 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
     min-height: calc(100vh - 24px);
     background: #fff;
     border: 1px solid var(--rd-linje);
-    border-radius: 20px;
-    box-shadow: var(--rd-shadow);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgb(21 17 95 / 4%);
     overflow: clip;
   }
-  .app-header__bg { border-start-start-radius: 20px; border-start-end-radius: 20px; }
+  .app-header__bg { border-start-start-radius: 12px; border-start-end-radius: 12px; }
 }
 
 // Sidebar: on the canvas, no border, rounded items; the open page is a white pill with a ring.
@@ -77,9 +77,7 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
 
 .nav-group__toggle {
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 500;
   color: var(--rd-muted);
   padding-inline: 12px;
 }
@@ -88,19 +86,18 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
   display: flex;
   align-items: center;
   margin-inline: -8px;
-  padding: 6px 12px;
-  border-radius: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
   line-height: 1.4;
   color: var(--rd-marin);
   transition: background-color 150ms var(--rd-ease), box-shadow 150ms var(--rd-ease);
 
-  &:hover { background: rgb(255 255 255 / 70%); }
+  &:hover { background: rgb(21 17 95 / 5%); }
 }
 
 .nav__link:has(.nav__link-indicator) {
-  background: #fff;
+  background: rgb(21 17 95 / 7%);
   font-weight: 600;
-  box-shadow: var(--rd-shadow);
 }
 
 .nav__link-indicator { display: none; }
@@ -132,7 +129,7 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
 
 // Buttons are pills, as on the site. The primary one is already Marin (the darkest shade in the
 // scale), so its colours, including the disabled state, stay Payload's.
-.btn { border-radius: 999px; }
+.btn { border-radius: 8px; }
 
 // Fields: a little rounder, with the brand's focus ring.
 .field-type input,
@@ -226,17 +223,17 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
 
 .nav__link,
 .rd-nav-home {
-  gap: 12px;
-  min-height: 44px;
-  font-size: 16px;
+  gap: 10px;
+  min-height: 32px;
+  font-size: 14px;
 }
 
 .nav__link::before,
 .rd-nav-home::before {
   content: '';
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   background-color: currentColor;
   -webkit-mask: var(--rd-icon) center / contain no-repeat;
   mask: var(--rd-icon) center / contain no-repeat;
@@ -269,18 +266,17 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
   box-sizing: border-box;
   width: calc(100% + 16px);
   margin: 0 -8px 16px;
-  padding: 6px 12px;
-  border-radius: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
   color: var(--rd-marin);
   text-decoration: none;
   transition: background-color 150ms var(--rd-ease), box-shadow 150ms var(--rd-ease);
 
-  &:hover { background: rgb(255 255 255 / 70%); }
+  &:hover { background: rgb(21 17 95 / 5%); }
 
   &[aria-current='page'] {
-    background: #fff;
+    background: rgb(21 17 95 / 7%);
     font-weight: 600;
-    box-shadow: var(--rd-shadow);
   }
 }
 
@@ -288,18 +284,256 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
 #nav-forfragningar::after {
   content: var(--rd-count, none);
   margin-inline-start: auto;
-  min-width: 26px;
-  padding: 1px 7px;
-  border: 1px solid rgb(47 123 255 / 25%);
-  border-radius: 8px;
-  background: rgb(47 123 255 / 8%);
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: rgb(47 123 255 / 12%);
   color: var(--rd-bla);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 // Group names: quieter, so the items carry the menu.
-.nav-group { margin-bottom: 18px; }
+.nav-group { margin-bottom: 14px; }
 .nav-group__toggle { margin-bottom: 4px; padding-inline: 4px; }
+
+#nav-rcstest { --rd-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2214%22%20height%3D%2220%22%20x%3D%225%22%20y%3D%222%22%20rx%3D%222%22%20ry%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2018h.01%22%2F%3E%3C%2Fsvg%3E'); }
+#nav-underlag { --rd-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%2F%3E%3C%2Fsvg%3E'); }
+
+// ---------------------------------------------------------------------------------------------
+// Working views in the manner of Twenty (owner's wish, December 2026): small page titles, dense
+// tables with a thin grid, select values as coloured tags (components/admin/Chip.tsx) and quiet
+// read-only fields. Colours and type stay the brand's.
+// ---------------------------------------------------------------------------------------------
+
+.list-header__title,
+.doc-header__title { font-size: 24px; line-height: 1.2; }
+
+.view-description,
+.list-header__description,
+.doc-header .view-description { font-size: 13px; color: var(--rd-muted); max-width: 72ch; }
+
+// The search and column bar: one bordered line, as Twenty's view bar.
+.list-controls__wrap {
+  background: #fff;
+  border: 1px solid var(--rd-linje);
+  border-radius: 8px;
+  padding-block: 4px;
+}
+
+// Tables: a thin grid on white, no stripes or rounded rows, rows about 36px high.
+.table {
+  border: 1px solid var(--rd-linje);
+  border-radius: 8px;
+  overflow: auto;
+
+  table { border-collapse: collapse; border-spacing: 0; }
+
+  th,
+  td {
+    padding: 7px 12px;
+    border-inline-end: 1px solid var(--rd-linje);
+    border-block-end: 1px solid var(--rd-linje);
+    background: #fff !important;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  th:last-child,
+  td:last-child { border-inline-end: 0; }
+  tbody tr:last-child td { border-block-end: 0; }
+
+  th {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--rd-muted);
+    background: #fbfbfe !important;
+  }
+
+  tbody tr { transition: background-color 120ms var(--rd-ease); }
+  tbody tr:hover td { background: #f7f7fc !important; }
+
+  td:first-child,
+  th:first-child { border-radius: 0 !important; }
+
+  td a { color: var(--rd-marin); font-weight: 600; text-decoration: none; }
+  td a:hover { color: var(--rd-bla); }
+}
+
+// Tags for select values. Blue is the brand's accent; the other hues are muted so a list reads calmly.
+.rd-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: #efeefc;
+  color: var(--rd-marin);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rd-chip--status-new,
+.rd-chip--status-replied { background: #e3edff; color: #1856c7; }
+.rd-chip--status-contacted { background: #ece9ff; color: #4b3fc0; }
+.rd-chip--status-ongoing,
+.rd-chip--status-contact { background: #dff3f7; color: #0b6b80; }
+.rd-chip--status-customer { background: #e1f5e8; color: #1c7a43; }
+.rd-chip--status-lost,
+.rd-chip--status-done,
+.rd-chip--status-sent { background: #f0f0f4; color: #5d5b73; }
+.rd-chip--status-stopped,
+.rd-chip--status-failed { background: #fde8ea; color: #b4233a; }
+
+// Read-only fields (what the website sent) look like values, not like inputs to fill in.
+.field-type.read-only input,
+.field-type.read-only textarea,
+.field-type input:read-only,
+.field-type textarea:read-only {
+  background: #f9f9fd;
+  border-color: transparent;
+  color: var(--rd-marin);
+  -webkit-text-fill-color: var(--rd-marin);
+}
+
+.field-type input,
+.field-type textarea,
+.react-select .rs__control { border-radius: 8px; font-size: 14px; }
+
+.field-label { font-size: 13px; font-weight: 500; color: var(--rd-muted); }
+
+#nav-kampanjer { --rd-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2011%2018-5v12L3%2014v-3z%22%2F%3E%3Cpath%20d%3D%22M11.6%2016.8a3%203%200%201%201-5.8-1.6%22%2F%3E%3C%2Fsvg%3E'); }
+.rd-nav-calendar { --rd-icon: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%202v4%22%2F%3E%3Cpath%20d%3D%22M16%202v4%22%2F%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%224%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%2010h18%22%2F%3E%3C%2Fsvg%3E'); margin-top: -14px; }
+
+.rd-chip--status-idea { background: #f0f0f4; color: #5d5b73; }
+.rd-chip--status-draft { background: #ece9ff; color: #4b3fc0; }
+.rd-chip--status-review { background: #dff3f7; color: #0b6b80; }
+.rd-chip--status-approved { background: #e3edff; color: #1856c7; }
+.rd-chip--status-sent { background: #e1f5e8; color: #1c7a43; }
+.rd-chip--status-cancelled { background: #f0f0f4; color: #8a889c; text-decoration: line-through; }
+
+// ---------------------------------------------------------------------------------------------
+// The campaign calendar (components/admin/CampaignCalendar.tsx): a month grid with thin lines,
+// like the tables, and each campaign as a tag in its status colour.
+// ---------------------------------------------------------------------------------------------
+
+.rd-calendar { padding: 24px var(--gutter-h, 60px) 48px; }
+
+.rd-calendar__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.rd-calendar__title { margin: 0; font-size: 24px; line-height: 1.2; }
+.rd-calendar__month { margin: 4px 0 0; font-size: 15px; color: var(--rd-muted); }
+.rd-calendar__month::first-letter { text-transform: uppercase; }
+
+.rd-calendar__nav { display: flex; align-items: center; gap: 6px; }
+
+.rd-calendar__step,
+.rd-calendar__today {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--rd-linje);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--rd-marin);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 120ms var(--rd-ease);
+
+  &:hover { background: #f7f7fc; }
+}
+
+.rd-calendar__step { font-size: 18px; line-height: 1; }
+.rd-calendar__new { margin: 0 0 0 8px; }
+
+.rd-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 1px solid var(--rd-linje);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--rd-linje);
+  gap: 1px;
+}
+
+.rd-calendar__weekday {
+  padding: 6px 10px;
+  background: #fbfbfe;
+  color: var(--rd-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.rd-calendar__day {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 112px;
+  padding: 6px 6px 8px;
+  background: #fff;
+  min-width: 0;
+
+  &.is-outside { background: #fbfbfe; }
+  &.is-outside .rd-calendar__date { color: var(--color-base-350); }
+}
+
+.rd-calendar__date {
+  display: inline-grid;
+  place-items: center;
+  align-self: flex-start;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--rd-marin);
+}
+
+.rd-calendar__day.is-today .rd-calendar__date { background: var(--rd-bla); color: #fff; font-weight: 600; }
+
+.rd-calendar__item {
+  display: block;
+  height: auto;
+  padding: 3px 6px;
+  overflow: hidden;
+  text-decoration: none;
+  font-size: 12px;
+  line-height: 1.4;
+  transition: filter 120ms var(--rd-ease);
+
+  &:hover { filter: brightness(0.96); }
+}
+
+.rd-calendar__time { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.rd-calendar__line,
+.rd-calendar__customer {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rd-calendar__customer { opacity: 0.75; font-weight: 400; }
+
+@media (max-width: 768px) {
+  .rd-calendar { padding-inline: 16px; }
+  .rd-calendar__day { min-height: 72px; }
+  .rd-calendar__item { font-size: 11px; padding: 2px 4px; }
+}
