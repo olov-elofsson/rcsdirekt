@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { loggedIn } from '../lib/access'
+import { createCustomerFromInquiry } from './Customers'
 
 // Messages from the contact form, account requests from "Skapa konto", webinar sign-ups and the answers
 // from the start-up guide (/uppstart) on the website. The website sends them through /api/leads and
@@ -15,6 +16,7 @@ export const Inquiries: CollectionConfig = {
     description: 'Det som kommer in från sajten: kontakt, nya konton, webinaranmälningar och uppstartsguiden. Sätt status och ansvarig, och ett datum om någon ska höra av sig igen.',
   },
   defaultSort: '-createdAt',
+  hooks: { afterChange: [createCustomerFromInquiry] },
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },
   fields: [
     {

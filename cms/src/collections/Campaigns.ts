@@ -21,14 +21,8 @@ export const Campaigns: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'customer', label: 'Kund', type: 'text', required: true, maxLength: 120 },
-        {
-          name: 'contact',
-          label: 'Kontakt i CRM:et',
-          type: 'relationship',
-          relationTo: 'forfragningar',
-          admin: { description: 'Förfrågan som kampanjen hör till, om det finns en.' },
-        },
+        { name: 'customer', label: 'Kund', type: 'relationship', relationTo: 'kunder', required: true, index: true },
+        { name: 'owner', label: 'Ansvarig', type: 'relationship', relationTo: 'users' },
       ],
     },
     {
@@ -73,7 +67,6 @@ export const Campaigns: CollectionConfig = {
             { label: 'Conversation', value: 'conversation' },
           ],
         },
-        { name: 'owner', label: 'Ansvarig', type: 'relationship', relationTo: 'users' },
       ],
     },
     {

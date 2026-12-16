@@ -12,6 +12,7 @@ import { Articles } from './collections/Articles'
 import { Inquiries } from './collections/Inquiries'
 import { RcsTests } from './collections/RcsTests'
 import { Campaigns } from './collections/Campaigns'
+import { Customers } from './collections/Customers'
 import { Underlag } from './collections/Underlag'
 import { Media } from './collections/Media'
 import { Sources } from './collections/Sources'
@@ -101,6 +102,7 @@ export default buildConfig({
       beforeDashboard: ['/components/admin/Greeting#Greeting'],
       beforeNavLinks: ['/components/admin/Brand#NavTop'],
       views: {
+        kundoversikt: { Component: '/components/admin/CustomerOverview#CustomerOverview', path: '/kundoversikt' },
         kampanjkalender: { Component: '/components/admin/CampaignCalendar#CampaignCalendar', path: '/kampanjkalender' },
       },
     },
@@ -109,8 +111,9 @@ export default buildConfig({
   i18n: { supportedLanguages: { sv, en }, fallbackLanguage: 'sv' },
   // The order is the menu's: customers first, then what the website shows, then settings.
   collections: [
-    Inquiries,
+    Customers,
     Campaigns,
+    Inquiries,
     RcsTests,
     Underlag,
     publishing(Articles),

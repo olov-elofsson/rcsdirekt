@@ -7,7 +7,7 @@ import { DAYS, dayKey, monthOf, pad, shift, time, weeksOf } from '../../lib/cale
 
 // Planned campaigns (Kampanjer) on a month calendar, Monday first, in Swedish time. ?manad=2026-12
 // picks the month; the arrows step one month.
-type Campaign = { id: number | string; name: string; customer?: string; sendAt?: string; status?: string }
+type Campaign = { id: number | string; name: string; customer?: { name?: string } | number | null; sendAt?: string; status?: string }
 
 export async function CampaignCalendar({ initPageResult, params, searchParams }: AdminViewServerProps) {
   const { req, permissions, locale, visibleEntities } = initPageResult
@@ -26,7 +26,8 @@ export async function CampaignCalendar({ initPageResult, params, searchParams }:
     where: { sendAt: { greater_than_equal: from.toISOString(), less_than: to.toISOString() } },
     sort: 'sendAt',
     limit: 500,
-    depth: 0,
+    depth: 1,
+    populate: { kunder: { name: true } },
     req,
   })
   const byDay = new Map<string, Campaign[]>()
@@ -73,12 +74,15 @@ export async function CampaignCalendar({ initPageResult, params, searchParams }:
             return (
               <div key={day} role="gridcell" className={`rd-calendar__day${outside ? ' is-outside' : ''}${day === today ? ' is-today' : ''}`}>
                 <span className="rd-calendar__date">{Number(day.slice(8))}</span>
-                {items.map((item) => (
-                  <a key={item.id} href={`/admin/collections/kampanjer/${item.id}`} title={item.customer ? `${item.name}, ${item.customer}` : item.name} className={`rd-calendar__item rd-chip rd-chip--status-${item.status ?? 'idea'}`}>
+                {items.map((item) => {
+                  const customer = typeof item.customer === 'object' ? item.customer?.name : undefined
+                  return (
+                  <a key={item.id} href={`/admin/collections/kampanjer/${item.id}`} title={customer ? `${item.name}, ${customer}` : item.name} className={`rd-calendar__item rd-chip rd-chip--status-${item.status ?? 'idea'}`}>
                     <span className="rd-calendar__line"><span className="rd-calendar__time">{time(new Date(item.sendAt!))}</span> {item.name}</span>
-                    {item.customer ? <span className="rd-calendar__customer">{item.customer}</span> : null}
+                    {customer ? <span className="rd-calendar__customer">{customer}</span> : null}
                   </a>
-                ))}
+                  )
+                })}
               </div>
             )
           })}

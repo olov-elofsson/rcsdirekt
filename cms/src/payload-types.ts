@@ -67,8 +67,9 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    forfragningar: Forfragningar;
+    kunder: Kunder;
     kampanjer: Kampanjer;
+    forfragningar: Forfragningar;
     rcstest: Rcstest;
     underlag: Underlag;
     artiklar: Artiklar;
@@ -81,10 +82,15 @@ export interface Config {
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    kunder: {
+      campaigns: 'kampanjer';
+    };
+  };
   collectionsSelect: {
-    forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
+    kunder: KunderSelect<false> | KunderSelect<true>;
     kampanjer: KampanjerSelect<false> | KampanjerSelect<true>;
+    forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
     rcstest: RcstestSelect<false> | RcstestSelect<true>;
     underlag: UnderlagSelect<false> | UnderlagSelect<true>;
     artiklar: ArtiklarSelect<false> | ArtiklarSelect<true>;
@@ -140,30 +146,34 @@ export interface UserAuthOperations {
   };
 }
 /**
- * Det som kommer in från sajten: kontakt, nya konton, webinaranmälningar och uppstartsguiden. Sätt status och ansvarig, och ett datum om någon ska höra av sig igen.
+ * Företagen som skickar RCS genom oss. Kundöversikten visar vilka som behöver en ny kampanj.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "forfragningar".
+ * via the `definition` "kunder".
  */
-export interface Forfragningar {
+export interface Kunder {
   id: number;
-  type: 'contact' | 'signup' | 'webinar' | 'onboarding';
-  status: 'new' | 'contacted' | 'ongoing' | 'customer' | 'lost' | 'done';
-  owner?: (number | null) | User;
-  /**
-   * Dagen då någon ska höra av sig igen.
-   */
-  followUp?: string | null;
   name: string;
-  company?: string | null;
-  email: string;
-  phone?: string | null;
-  message?: string | null;
-  files?: (number | Underlag)[] | null;
+  status: 'onboarding' | 'active' | 'paused' | 'ended';
   /**
-   * Syns bara här i CMS:et.
+   * Var registreringen av kundens RCS-agent står.
    */
+  sender: 'none' | 'submitted' | 'approved';
+  /**
+   * Styr när kunden dyker upp under Behöver planeras.
+   */
+  rhythm?: ('week' | 'twoWeeks' | 'month' | 'quarter' | 'adhoc') | null;
+  owner?: (number | null) | User;
+  contactName?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  inquiry?: (number | null) | Forfragningar;
   note?: string | null;
+  campaigns?: {
+    docs?: (number | Kampanjer)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -195,6 +205,34 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Det som kommer in från sajten: kontakt, nya konton, webinaranmälningar och uppstartsguiden. Sätt status och ansvarig, och ett datum om någon ska höra av sig igen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forfragningar".
+ */
+export interface Forfragningar {
+  id: number;
+  type: 'contact' | 'signup' | 'webinar' | 'onboarding';
+  status: 'new' | 'contacted' | 'ongoing' | 'customer' | 'lost' | 'done';
+  owner?: (number | null) | User;
+  /**
+   * Dagen då någon ska höra av sig igen.
+   */
+  followUp?: string | null;
+  name: string;
+  company?: string | null;
+  email: string;
+  phone?: string | null;
+  message?: string | null;
+  files?: (number | Underlag)[] | null;
+  /**
+   * Syns bara här i CMS:et.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Logotyper, bilder och filer från kunderna, från uppstartsguiden eller till en kampanj. De publiceras aldrig på sajten.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -224,15 +262,11 @@ export interface Underlag {
 export interface Kampanjer {
   id: number;
   name: string;
-  customer: string;
-  /**
-   * Förfrågan som kampanjen hör till, om det finns en.
-   */
-  contact?: (number | null) | Forfragningar;
+  customer: number | Kunder;
+  owner?: (number | null) | User;
   sendAt?: string | null;
   status: 'idea' | 'draft' | 'review' | 'approved' | 'sent' | 'cancelled';
   messageType?: ('basic' | 'single' | 'conversation') | null;
-  owner?: (number | null) | User;
   /**
    * Vilken lista eller grupp, i ord.
    */
@@ -462,12 +496,16 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'forfragningar';
-        value: number | Forfragningar;
+        relationTo: 'kunder';
+        value: number | Kunder;
       } | null)
     | ({
         relationTo: 'kampanjer';
         value: number | Kampanjer;
+      } | null)
+    | ({
+        relationTo: 'forfragningar';
+        value: number | Forfragningar;
       } | null)
     | ({
         relationTo: 'rcstest';
@@ -541,6 +579,52 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kunder_select".
+ */
+export interface KunderSelect<T extends boolean = true> {
+  name?: T;
+  status?: T;
+  sender?: T;
+  rhythm?: T;
+  owner?: T;
+  contactName?: T;
+  email?: T;
+  phone?: T;
+  inquiry?: T;
+  note?: T;
+  campaigns?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kampanjer_select".
+ */
+export interface KampanjerSelect<T extends boolean = true> {
+  name?: T;
+  customer?: T;
+  owner?: T;
+  sendAt?: T;
+  status?: T;
+  messageType?: T;
+  audience?: T;
+  recipients?: T;
+  text?: T;
+  image?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        action?: T;
+        id?: T;
+      };
+  fallback?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "forfragningar_select".
  */
 export interface ForfragningarSelect<T extends boolean = true> {
@@ -554,34 +638,6 @@ export interface ForfragningarSelect<T extends boolean = true> {
   phone?: T;
   message?: T;
   files?: T;
-  note?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "kampanjer_select".
- */
-export interface KampanjerSelect<T extends boolean = true> {
-  name?: T;
-  customer?: T;
-  contact?: T;
-  sendAt?: T;
-  status?: T;
-  messageType?: T;
-  owner?: T;
-  audience?: T;
-  recipients?: T;
-  text?: T;
-  image?: T;
-  buttons?:
-    | T
-    | {
-        label?: T;
-        action?: T;
-        id?: T;
-      };
-  fallback?: T;
   note?: T;
   updatedAt?: T;
   createdAt?: T;

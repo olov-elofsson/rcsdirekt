@@ -1,9 +1,10 @@
 import type { Payload } from 'payload'
 
+import { loadOverview } from '../../lib/customers'
+
 // The top of the CMS dashboard: today's date, one question and what is waiting. A server component, so the counts come straight from the database on every visit.
 
 const dateFormat = new Intl.DateTimeFormat('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' })
-const shortDate = new Intl.DateTimeFormat('sv-SE', { day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' })
 
 type Card = { count: string; title: string; text: string; href: string }
 
@@ -11,22 +12,16 @@ export async function Greeting({ payload }: { payload: Payload }) {
   const now = new Date()
   // End of today in Sweden, so a follow-up dated today counts as due all day.
   const endOfToday = new Date(`${new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(now)}T23:59:59+01:00`)
-  const [newInquiries, followUps, contactWishes, campaigns] = await Promise.all([
+  const [newInquiries, followUps, contactWishes, overview] = await Promise.all([
     payload.count({ collection: 'forfragningar', where: { status: { equals: 'new' } } }),
     payload.count({
       collection: 'forfragningar',
       where: { and: [{ followUp: { less_than_equal: endOfToday.toISOString() } }, { status: { not_in: ['customer', 'lost', 'done'] } }] },
     }),
     payload.count({ collection: 'rcstest', where: { status: { equals: 'contact' } } }),
-    payload.find({
-      collection: 'kampanjer',
-      where: { and: [{ sendAt: { greater_than_equal: now.toISOString() } }, { status: { not_in: ['sent', 'cancelled'] } }] },
-      sort: 'sendAt',
-      limit: 1,
-      depth: 0,
-    }),
+    loadOverview(payload, undefined, now),
   ])
-  const next = campaigns.docs[0] as { id: number; sendAt?: string; name?: string; customer?: string } | undefined
+  const toPlan = overview.rows.filter((row) => row.plan.needsPlanning).length
 
   const cards: Card[] = [
     {
@@ -48,10 +43,10 @@ export async function Greeting({ payload }: { payload: Payload }) {
       href: '/admin/collections/rcstest?where[status][equals]=contact',
     },
     {
-      count: next?.sendAt ? shortDate.format(new Date(next.sendAt)).split(' ')[0] : '–',
-      title: next?.sendAt ? `Nästa kampanj ${shortDate.format(new Date(next.sendAt))}` : 'Ingen kampanj planerad',
-      text: next ? [next.name, next.customer].filter(Boolean).join(', ') : 'lägg till en under Kampanjer',
-      href: next ? `/admin/collections/kampanjer/${next.id}` : '/admin/kampanjkalender',
+      count: String(toPlan),
+      title: toPlan === 1 ? '1 kund att planera' : `${toPlan} kunder att planera`,
+      text: toPlan ? 'har ingen kampanj på väg' : 'alla har en kampanj på väg',
+      href: '/admin/kundoversikt',
     },
   ]
 
