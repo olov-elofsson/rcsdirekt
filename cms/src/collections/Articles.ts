@@ -16,11 +16,11 @@ export const Articles: CollectionConfig = {
   slug: 'artiklar',
   labels: { singular: 'Artikel', plural: 'Artiklar' },
   admin: {
-    group: 'Kunskapsbank',
+    group: 'Sajten',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'published', 'slug'],
     listSearchableFields: ['title', 'slug', 'description'],
-    description: 'Artiklar och begrepp under Insikter (rcsdirekt.se/blogg).',
+    description: 'Artiklarna under Insikter (rcsdirekt.se/blogg). Källorna läggs till i varje avsnitt.',
   },
   orderable: true,
   access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },

@@ -537,3 +537,9 @@ h1, h2, h3, h4, .doc-header__title, .list-header__title {
   .rd-calendar__day { min-height: 72px; }
   .rd-calendar__item { font-size: 11px; padding: 2px 4px; }
 }
+
+// Sources are added from inside each article, so they have no item of their own in the menu or on
+// the dashboard (the collection and its address stay). The dashboard shows only the greeting's
+// cards, not a second copy of the menu.
+#nav-kallor { display: none; }
+.dashboard .collections { display: none; }

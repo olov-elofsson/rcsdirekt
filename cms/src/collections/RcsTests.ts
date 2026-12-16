@@ -6,13 +6,13 @@ import { loggedIn } from '../lib/access'
 // and updates the rows through /api/rcs-test/* (cms/src/lib/rcstest.ts); nobody creates them by hand.
 export const RcsTests: CollectionConfig = {
   slug: 'rcstest',
-  labels: { singular: 'RCS-test', plural: 'RCS-test' },
+  labels: { singular: 'Test från startsidan', plural: 'Tester från startsidan' },
   admin: {
     group: 'Kunder',
     useAsTitle: 'phone',
     defaultColumns: ['phone', 'status', 'lastReplyAt', 'createdAt'],
     description:
-      'Nummer som har bett om testmeddelandet på startsidan, med det de har svarat. "Vill bli kontaktad" betyder att någon väntar på att ni hör av er.',
+      'Nummer som har provat RCS på startsidan. "Vill bli kontaktad" betyder att personen har tryckt på Kontakta mig och väntar på att ni hör av er.',
   },
   defaultSort: '-updatedAt',
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },

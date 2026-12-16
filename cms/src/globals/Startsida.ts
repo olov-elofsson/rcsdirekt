@@ -8,7 +8,7 @@ import { loggedIn } from '../lib/access'
 export const Startsida: GlobalConfig = {
   slug: 'startsida',
   label: 'Startsida',
-  admin: { group: 'Sidor' },
+  admin: { group: 'Sajten' },
   access: { read: loggedIn, update: loggedIn },
   fields: [
     {

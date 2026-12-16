@@ -12,7 +12,7 @@ export const Inquiries: CollectionConfig = {
     group: 'Kunder',
     useAsTitle: 'name',
     defaultColumns: ['name', 'company', 'type', 'status', 'owner', 'followUp', 'createdAt'],
-    description: 'Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Sätt status, ansvarig och ett datum att följa upp, och skriv anteckningar om vad som har sagts.',
+    description: 'Det som kommer in från sajten: kontakt, nya konton, webinaranmälningar och uppstartsguiden. Sätt status och ansvarig, och ett datum om någon ska höra av sig igen.',
   },
   defaultSort: '-createdAt',
   access: { read: loggedIn, create: () => false, update: loggedIn, delete: loggedIn },

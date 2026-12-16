@@ -12,7 +12,7 @@ export const Campaigns: CollectionConfig = {
     group: 'Kunder',
     useAsTitle: 'name',
     defaultColumns: ['name', 'customer', 'sendAt', 'status', 'messageType', 'owner'],
-    description: 'Planerade RCS-utskick. Själva utskicket görs i portalen. Se dem per dag i Kampanjkalendern.',
+    description: 'Kundernas planerade utskick. De skickas i portalen. Kampanjkalendern visar dem per dag.',
   },
   defaultSort: 'sendAt',
   access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },

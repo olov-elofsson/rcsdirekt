@@ -5,7 +5,7 @@ import { loggedIn } from '../lib/access'
 export const Media: CollectionConfig = {
   slug: 'media',
   labels: { singular: 'Bild', plural: 'Bilder' },
-  admin: { group: 'Innehåll', useAsTitle: 'alt' },
+  admin: { group: 'Sajten', useAsTitle: 'alt' },
   access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
   upload: {
     mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml', 'image/gif'],

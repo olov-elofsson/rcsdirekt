@@ -28,8 +28,8 @@ const page = (name: string, label: string): Field => ({
 
 export const Juridiskt: GlobalConfig = {
   slug: 'juridiskt',
-  label: 'Juridiskt',
-  admin: { group: 'Sidor', description: 'Integritetspolicyn (/integritetspolicy) och villkoren (/villkor).' },
+  label: 'Integritet och villkor',
+  admin: { group: 'Sajten', description: 'Integritetspolicyn (/integritetspolicy) och villkoren (/villkor).' },
   access: { read: loggedIn, update: loggedIn },
   fields: [
     { type: 'tabs', tabs: [

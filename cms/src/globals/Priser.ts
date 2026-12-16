@@ -22,8 +22,8 @@ const availability = (name: string, label: string, codeLabel: string): ArrayFiel
 
 export const Priser: GlobalConfig = {
   slug: 'priser',
-  label: 'Prissida',
-  admin: { group: 'Sidor' },
+  label: 'Priser',
+  admin: { group: 'Sajten' },
   access: { read: loggedIn, update: loggedIn },
   fields: [
     {

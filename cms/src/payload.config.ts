@@ -107,16 +107,17 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
   },
   i18n: { supportedLanguages: { sv, en }, fallbackLanguage: 'sv' },
+  // The order is the menu's: customers first, then what the website shows, then settings.
   collections: [
-    Users,
-    publishing(Media),
+    Inquiries,
+    Campaigns,
+    RcsTests,
+    Underlag,
     publishing(Articles),
     publishing(Sources),
+    publishing(Media),
     publishing(Webinars),
-    Inquiries,
-    RcsTests,
-    Campaigns,
-    Underlag,
+    Users,
   ],
   globals: [publishingGlobal(Startsida), publishingGlobal(Priser), publishingGlobal(Juridiskt)],
   endpoints: [

@@ -9,18 +9,24 @@ type Card = { count: string; title: string; text: string; href: string }
 
 export async function Greeting({ payload }: { payload: Payload }) {
   const now = new Date()
-  const [newInquiries, articles, webinars] = await Promise.all([
+  // End of today in Sweden, so a follow-up dated today counts as due all day.
+  const endOfToday = new Date(`${new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' }).format(now)}T23:59:59+01:00`)
+  const [newInquiries, followUps, contactWishes, campaigns] = await Promise.all([
     payload.count({ collection: 'forfragningar', where: { status: { equals: 'new' } } }),
-    payload.count({ collection: 'artiklar', where: { archived: { not_equals: true } } }),
+    payload.count({
+      collection: 'forfragningar',
+      where: { and: [{ followUp: { less_than_equal: endOfToday.toISOString() } }, { status: { not_in: ['customer', 'lost', 'done'] } }] },
+    }),
+    payload.count({ collection: 'rcstest', where: { status: { equals: 'contact' } } }),
     payload.find({
-      collection: 'webinarer',
-      where: { and: [{ visible: { equals: true } }, { startsAt: { greater_than_equal: now.toISOString() } }] },
-      sort: 'startsAt',
+      collection: 'kampanjer',
+      where: { and: [{ sendAt: { greater_than_equal: now.toISOString() } }, { status: { not_in: ['sent', 'cancelled'] } }] },
+      sort: 'sendAt',
       limit: 1,
       depth: 0,
     }),
   ])
-  const next = webinars.docs[0] as { startsAt?: string; title?: string } | undefined
+  const next = campaigns.docs[0] as { id: number; sendAt?: string; name?: string; customer?: string } | undefined
 
   const cards: Card[] = [
     {
@@ -30,16 +36,22 @@ export async function Greeting({ payload }: { payload: Payload }) {
       href: '/admin/collections/forfragningar?where[status][equals]=new',
     },
     {
-      count: next?.startsAt ? shortDate.format(new Date(next.startsAt)).split(' ')[0] : '–',
-      title: next?.startsAt ? `Webinar ${shortDate.format(new Date(next.startsAt))}` : 'Inget webinar inplanerat',
-      text: next?.title ?? 'lägg till ett under Webinarer',
-      href: '/admin/collections/webinarer',
+      count: String(followUps.totalDocs),
+      title: followUps.totalDocs === 1 ? '1 att följa upp' : `${followUps.totalDocs} att följa upp`,
+      text: followUps.totalDocs ? 'i dag eller tidigare' : 'inget som väntar',
+      href: '/admin/collections/forfragningar?sort=followUp',
     },
     {
-      count: String(articles.totalDocs),
-      title: `${articles.totalDocs} artiklar på sajten`,
-      text: 'i bloggen och läslistan',
-      href: '/admin/collections/artiklar',
+      count: String(contactWishes.totalDocs),
+      title: contactWishes.totalDocs === 1 ? '1 vill bli kontaktad' : `${contactWishes.totalDocs} vill bli kontaktade`,
+      text: 'efter testet på startsidan',
+      href: '/admin/collections/rcstest?where[status][equals]=contact',
+    },
+    {
+      count: next?.sendAt ? shortDate.format(new Date(next.sendAt)).split(' ')[0] : '–',
+      title: next?.sendAt ? `Nästa kampanj ${shortDate.format(new Date(next.sendAt))}` : 'Ingen kampanj planerad',
+      text: next ? [next.name, next.customer].filter(Boolean).join(', ') : 'lägg till en under Kampanjer',
+      href: next ? `/admin/collections/kampanjer/${next.id}` : '/admin/kampanjkalender',
     },
   ]
 

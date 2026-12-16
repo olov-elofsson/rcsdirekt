@@ -6,7 +6,7 @@ export const Sources: CollectionConfig = {
   slug: 'kallor',
   labels: { singular: 'Källa', plural: 'Källor' },
   admin: {
-    group: 'Kunskapsbank',
+    group: 'Sajten',
     useAsTitle: 'title',
     defaultColumns: ['title', 'sourceId', 'url'],
     description: 'Källor som artiklar och begrepp hänvisar till.',

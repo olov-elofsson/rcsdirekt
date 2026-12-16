@@ -7,7 +7,7 @@ export const Webinars: CollectionConfig = {
   slug: 'webinarer',
   labels: { singular: 'Webinar', plural: 'Webinar' },
   admin: {
-    group: 'Innehåll',
+    group: 'Sajten',
     useAsTitle: 'title',
     defaultColumns: ['title', 'startsAt', 'visible'],
     description: 'Startsidan visar nästa webinar som inte har slutat. Anmälningar hamnar under Förfrågningar.',

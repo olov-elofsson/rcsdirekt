@@ -67,15 +67,15 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
+    forfragningar: Forfragningar;
+    kampanjer: Kampanjer;
+    rcstest: Rcstest;
+    underlag: Underlag;
     artiklar: Artiklar;
     kallor: Kallor;
+    media: Media;
     webinarer: Webinarer;
-    forfragningar: Forfragningar;
-    rcstest: Rcstest;
-    kampanjer: Kampanjer;
-    underlag: Underlag;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -83,15 +83,15 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
+    forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
+    kampanjer: KampanjerSelect<false> | KampanjerSelect<true>;
+    rcstest: RcstestSelect<false> | RcstestSelect<true>;
+    underlag: UnderlagSelect<false> | UnderlagSelect<true>;
     artiklar: ArtiklarSelect<false> | ArtiklarSelect<true>;
     kallor: KallorSelect<false> | KallorSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
     webinarer: WebinarerSelect<false> | WebinarerSelect<true>;
-    forfragningar: ForfragningarSelect<false> | ForfragningarSelect<true>;
-    rcstest: RcstestSelect<false> | RcstestSelect<true>;
-    kampanjer: KampanjerSelect<false> | KampanjerSelect<true>;
-    underlag: UnderlagSelect<false> | UnderlagSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -140,6 +140,34 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Det som kommer in från sajten: kontakt, nya konton, webinaranmälningar och uppstartsguiden. Sätt status och ansvarig, och ett datum om någon ska höra av sig igen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forfragningar".
+ */
+export interface Forfragningar {
+  id: number;
+  type: 'contact' | 'signup' | 'webinar' | 'onboarding';
+  status: 'new' | 'contacted' | 'ongoing' | 'customer' | 'lost' | 'done';
+  owner?: (number | null) | User;
+  /**
+   * Dagen då någon ska höra av sig igen.
+   */
+  followUp?: string | null;
+  name: string;
+  company?: string | null;
+  email: string;
+  phone?: string | null;
+  message?: string | null;
+  files?: (number | Underlag)[] | null;
+  /**
+   * Syns bara här i CMS:et.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -167,15 +195,14 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Logotyper, bilder och filer från kunderna, från uppstartsguiden eller till en kampanj. De publiceras aldrig på sajten.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "underlag".
  */
-export interface Media {
+export interface Underlag {
   id: number;
-  /**
-   * Beskriv bilden för den som inte kan se den, till exempel företagsnamnet för en logotyp.
-   */
-  alt: string;
+  purpose?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -187,19 +214,78 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
-  sizes?: {
-    card?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-    };
-  };
 }
 /**
- * Artiklar och begrepp under Insikter (rcsdirekt.se/blogg).
+ * Kundernas planerade utskick. De skickas i portalen. Kampanjkalendern visar dem per dag.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "kampanjer".
+ */
+export interface Kampanjer {
+  id: number;
+  name: string;
+  customer: string;
+  /**
+   * Förfrågan som kampanjen hör till, om det finns en.
+   */
+  contact?: (number | null) | Forfragningar;
+  sendAt?: string | null;
+  status: 'idea' | 'draft' | 'review' | 'approved' | 'sent' | 'cancelled';
+  messageType?: ('basic' | 'single' | 'conversation') | null;
+  owner?: (number | null) | User;
+  /**
+   * Vilken lista eller grupp, i ord.
+   */
+  audience?: string | null;
+  recipients?: number | null;
+  text?: string | null;
+  image?: (number | null) | Underlag;
+  buttons?:
+    | {
+        label: string;
+        /**
+         * Länk, telefonnummer eller svar.
+         */
+        action?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Går som SMS till dem som inte kan ta emot RCS.
+   */
+  fallback?: string | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Nummer som har provat RCS på startsidan. "Vill bli kontaktad" betyder att personen har tryckt på Kontakta mig och väntar på att ni hör av er.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rcstest".
+ */
+export interface Rcstest {
+  id: number;
+  phone: string;
+  status: 'sent' | 'replied' | 'contact' | 'done' | 'stopped' | 'failed';
+  lastSentAt?: string | null;
+  lastReplyAt?: string | null;
+  remind?: boolean | null;
+  remindedAt?: string | null;
+  textReplies?: number | null;
+  /**
+   * Det som har skickats och det kunden har svarat, äldst först.
+   */
+  log?: string | null;
+  /**
+   * Syns bara här i CMS:et.
+   */
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Artiklarna under Insikter (rcsdirekt.se/blogg). Källorna läggs till i varje avsnitt.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "artiklar".
@@ -271,6 +357,38 @@ export interface Artiklar {
   createdAt: string;
 }
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Beskriv bilden för den som inte kan se den, till exempel företagsnamnet för en logotyp.
+   */
+  alt: string;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
  * Källor som artiklar och begrepp hänvisar till.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -320,124 +438,6 @@ export interface Webinarer {
   createdAt: string;
 }
 /**
- * Meddelanden från kontaktformuläret, kontoförfrågningar, webinaranmälningar och svar från uppstartsguiden på rcsdirekt.se. Sätt status, ansvarig och ett datum att följa upp, och skriv anteckningar om vad som har sagts.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "forfragningar".
- */
-export interface Forfragningar {
-  id: number;
-  type: 'contact' | 'signup' | 'webinar' | 'onboarding';
-  status: 'new' | 'contacted' | 'ongoing' | 'customer' | 'lost' | 'done';
-  owner?: (number | null) | User;
-  /**
-   * Dagen då någon ska höra av sig igen.
-   */
-  followUp?: string | null;
-  name: string;
-  company?: string | null;
-  email: string;
-  phone?: string | null;
-  message?: string | null;
-  files?: (number | Underlag)[] | null;
-  /**
-   * Syns bara här i CMS:et.
-   */
-  note?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Filer från uppstartsguiden och material till planerade kampanjer. De publiceras aldrig på sajten.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "underlag".
- */
-export interface Underlag {
-  id: number;
-  purpose?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  focalX?: number | null;
-  focalY?: number | null;
-}
-/**
- * Nummer som har bett om testmeddelandet på startsidan, med det de har svarat. "Vill bli kontaktad" betyder att någon väntar på att ni hör av er.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "rcstest".
- */
-export interface Rcstest {
-  id: number;
-  phone: string;
-  status: 'sent' | 'replied' | 'contact' | 'done' | 'stopped' | 'failed';
-  lastSentAt?: string | null;
-  lastReplyAt?: string | null;
-  remind?: boolean | null;
-  remindedAt?: string | null;
-  textReplies?: number | null;
-  /**
-   * Det som har skickats och det kunden har svarat, äldst först.
-   */
-  log?: string | null;
-  /**
-   * Syns bara här i CMS:et.
-   */
-  note?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * Planerade RCS-utskick. Själva utskicket görs i portalen. Se dem per dag i Kampanjkalendern.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "kampanjer".
- */
-export interface Kampanjer {
-  id: number;
-  name: string;
-  customer: string;
-  /**
-   * Förfrågan som kampanjen hör till, om det finns en.
-   */
-  contact?: (number | null) | Forfragningar;
-  sendAt?: string | null;
-  status: 'idea' | 'draft' | 'review' | 'approved' | 'sent' | 'cancelled';
-  messageType?: ('basic' | 'single' | 'conversation') | null;
-  owner?: (number | null) | User;
-  /**
-   * Vilken lista eller grupp, i ord.
-   */
-  audience?: string | null;
-  recipients?: number | null;
-  text?: string | null;
-  image?: (number | null) | Underlag;
-  buttons?:
-    | {
-        label: string;
-        /**
-         * Länk, telefonnummer eller svar.
-         */
-        action?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Går som SMS till dem som inte kan ta emot RCS.
-   */
-  fallback?: string | null;
-  note?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -462,12 +462,20 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'forfragningar';
+        value: number | Forfragningar;
       } | null)
     | ({
-        relationTo: 'media';
-        value: number | Media;
+        relationTo: 'kampanjer';
+        value: number | Kampanjer;
+      } | null)
+    | ({
+        relationTo: 'rcstest';
+        value: number | Rcstest;
+      } | null)
+    | ({
+        relationTo: 'underlag';
+        value: number | Underlag;
       } | null)
     | ({
         relationTo: 'artiklar';
@@ -478,24 +486,16 @@ export interface PayloadLockedDocument {
         value: number | Kallor;
       } | null)
     | ({
+        relationTo: 'media';
+        value: number | Media;
+      } | null)
+    | ({
         relationTo: 'webinarer';
         value: number | Webinarer;
       } | null)
     | ({
-        relationTo: 'forfragningar';
-        value: number | Forfragningar;
-      } | null)
-    | ({
-        relationTo: 'rcstest';
-        value: number | Rcstest;
-      } | null)
-    | ({
-        relationTo: 'kampanjer';
-        value: number | Kampanjer;
-      } | null)
-    | ({
-        relationTo: 'underlag';
-        value: number | Underlag;
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -541,34 +541,74 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "forfragningar_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface ForfragningarSelect<T extends boolean = true> {
+  type?: T;
+  status?: T;
+  owner?: T;
+  followUp?: T;
   name?: T;
+  company?: T;
+  email?: T;
+  phone?: T;
+  message?: T;
+  files?: T;
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
+ * via the `definition` "kampanjer_select".
  */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
+export interface KampanjerSelect<T extends boolean = true> {
+  name?: T;
+  customer?: T;
+  contact?: T;
+  sendAt?: T;
+  status?: T;
+  messageType?: T;
+  owner?: T;
+  audience?: T;
+  recipients?: T;
+  text?: T;
+  image?: T;
+  buttons?:
+    | T
+    | {
+        label?: T;
+        action?: T;
+        id?: T;
+      };
+  fallback?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rcstest_select".
+ */
+export interface RcstestSelect<T extends boolean = true> {
+  phone?: T;
+  status?: T;
+  lastSentAt?: T;
+  lastReplyAt?: T;
+  remind?: T;
+  remindedAt?: T;
+  textReplies?: T;
+  log?: T;
+  note?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "underlag_select".
+ */
+export interface UnderlagSelect<T extends boolean = true> {
+  purpose?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -580,20 +620,6 @@ export interface MediaSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
-  sizes?:
-    | T
-    | {
-        card?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -655,6 +681,38 @@ export interface KallorSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "webinarer_select".
  */
 export interface WebinarerSelect<T extends boolean = true> {
@@ -669,85 +727,27 @@ export interface WebinarerSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "forfragningar_select".
+ * via the `definition` "users_select".
  */
-export interface ForfragningarSelect<T extends boolean = true> {
-  type?: T;
-  status?: T;
-  owner?: T;
-  followUp?: T;
+export interface UsersSelect<T extends boolean = true> {
   name?: T;
-  company?: T;
+  updatedAt?: T;
+  createdAt?: T;
   email?: T;
-  phone?: T;
-  message?: T;
-  files?: T;
-  note?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "rcstest_select".
- */
-export interface RcstestSelect<T extends boolean = true> {
-  phone?: T;
-  status?: T;
-  lastSentAt?: T;
-  lastReplyAt?: T;
-  remind?: T;
-  remindedAt?: T;
-  textReplies?: T;
-  log?: T;
-  note?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "kampanjer_select".
- */
-export interface KampanjerSelect<T extends boolean = true> {
-  name?: T;
-  customer?: T;
-  contact?: T;
-  sendAt?: T;
-  status?: T;
-  messageType?: T;
-  owner?: T;
-  audience?: T;
-  recipients?: T;
-  text?: T;
-  image?: T;
-  buttons?:
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
     | T
     | {
-        label?: T;
-        action?: T;
         id?: T;
+        createdAt?: T;
+        expiresAt?: T;
       };
-  fallback?: T;
-  note?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "underlag_select".
- */
-export interface UnderlagSelect<T extends boolean = true> {
-  purpose?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

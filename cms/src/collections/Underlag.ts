@@ -8,12 +8,12 @@ import { loggedIn } from '../lib/access'
 // users who attach material to a planned campaign (Kampanjer).
 export const Underlag: CollectionConfig = {
   slug: 'underlag',
-  labels: { singular: 'Underlag', plural: 'Underlag' },
+  labels: { singular: 'Kundfil', plural: 'Kundfiler' },
   admin: {
     group: 'Kunder',
     useAsTitle: 'filename',
     defaultColumns: ['filename', 'purpose', 'createdAt'],
-    description: 'Filer från uppstartsguiden och material till planerade kampanjer. De publiceras aldrig på sajten.',
+    description: 'Logotyper, bilder och filer från kunderna, från uppstartsguiden eller till en kampanj. De publiceras aldrig på sajten.',
   },
   defaultSort: '-createdAt',
   access: { read: loggedIn, create: loggedIn, update: loggedIn, delete: loggedIn },
