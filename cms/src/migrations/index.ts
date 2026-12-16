@@ -80,6 +80,7 @@ import * as migration_20261205_130000_apple_messages from './20261205_130000_app
 import * as migration_20261209_114548_rcs_test from './20261209_114548_rcs_test';
 import * as migration_20261209_150000_test_help from './20261209_150000_test_help';
 import * as migration_20261214_100000_home_copy from './20261214_100000_home_copy';
+import * as migration_20261216_130000_home_copy_revert from './20261216_130000_home_copy_revert';
 
 export const migrations = [
   {
@@ -493,5 +494,10 @@ export const migrations = [
     up: migration_20261214_100000_home_copy.up,
     down: migration_20261214_100000_home_copy.down,
     name: '20261214_100000_home_copy',
+  },
+  {
+    up: migration_20261216_130000_home_copy_revert.up,
+    down: migration_20261216_130000_home_copy_revert.down,
+    name: '20261216_130000_home_copy_revert',
   },
 ];

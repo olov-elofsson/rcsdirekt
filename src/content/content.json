@@ -3,12 +3,12 @@
   "startsida": {
     "seo": {
       "title": "RCS för företag i Sverige | rcsdirekt.se",
-      "description": "Skicka RCS till kunder i Sverige från webben eller via API, med bilder, knappar och verifierad avsändare. Från 0,316 SEK per meddelande och utan månadsavgift."
+      "description": "Skicka RCS från webben eller via API, med bilder, knappar och verifierad avsändare. Från 0,316 SEK per meddelande och utan månadsavgift."
     },
     "hero": {
-      "title": "Ert namn",
-      "highlight": "i stället för ett nummer",
-      "description": "Skicka RCS till kunder i Sverige från webben eller via API, med bilder, knappar och verifierad avsändare. Från 0,316 SEK per meddelande och utan månadsavgift."
+      "title": "RCS för företag",
+      "highlight": "i Sverige",
+      "description": "Skicka RCS från webben eller via API, med bilder, knappar och verifierad avsändare. Från 0,316 SEK per meddelande och utan månadsavgift."
     }
   },
   "priser": {
@@ -190,10 +190,6 @@
       {
         "question": "Vad kostar det när kunden skriver först?",
         "answer": "Samma pris som när ni startar samtalet. RCS Conversation har samma listpris oavsett vem som skriver först."
-      },
-      {
-        "question": "Vad händer om mottagaren inte har RCS?",
-        "answer": "Ni kan lägga till en reservtext som skickas som SMS till telefoner som inte tar emot RCS. Utan reservtext får de inget meddelande. Innan ni skickar ser ni hur många som får RCS och hur många som får SMS. [Läs mer om mottagare utan RCS](/blogg/mottagare-utan-rcs)"
       }
     ],
     "volumeText": "Skickar ni stora volymer?",
