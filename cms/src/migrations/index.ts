@@ -83,6 +83,7 @@ import * as migration_20261214_100000_home_copy from './20261214_100000_home_cop
 import * as migration_20261216_130000_home_copy_revert from './20261216_130000_home_copy_revert';
 import * as migration_20261216_141259_crm_campaigns from './20261216_141259_crm_campaigns';
 import * as migration_20261216_143045_crm_customers from './20261216_143045_crm_customers';
+import * as migration_20261217_090000_infobip_customers from './20261217_090000_infobip_customers';
 
 export const migrations = [
   {
@@ -511,5 +512,10 @@ export const migrations = [
     up: migration_20261216_143045_crm_customers.up,
     down: migration_20261216_143045_crm_customers.down,
     name: '20261216_143045_crm_customers',
+  },
+  {
+    up: migration_20261217_090000_infobip_customers.up,
+    down: migration_20261217_090000_infobip_customers.down,
+    name: '20261217_090000_infobip_customers',
   },
 ];
