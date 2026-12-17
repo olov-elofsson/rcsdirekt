@@ -19,7 +19,7 @@ const CUSTOMERS = [
 ] as const
 
 export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  for (const { sent, ...customer } of CUSTOMERS as any[]) {
+  for (const { sent, ...customer } of CUSTOMERS as readonly any[]) {
     const found = await payload.find({ collection: 'kunder', where: { name: { equals: customer.name } }, limit: 1, depth: 0, req })
     if (found.docs.length) continue
     const created = await payload.create({ collection: 'kunder', data: customer, req })
