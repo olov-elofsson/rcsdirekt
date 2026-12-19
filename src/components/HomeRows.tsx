@@ -20,7 +20,7 @@ export function CtaBox() {
   return (
     <section id="starta" className="scroll-mt-24 bg-background">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div data-reveal className="flex flex-col items-center rounded-3xl bg-ink pixel-grid px-6 py-16 text-center sm:py-20">
+        <div data-reveal className="flex flex-col items-center rounded-3xl bg-ink px-6 py-16 text-center sm:py-20">
           <h2 className="max-w-3xl text-[2rem] font-extrabold leading-[1.1] text-balance text-ink-foreground sm:text-[2.6rem]">Skicka ert första RCS-meddelande</h2>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-pretty text-ink-muted sm:text-[17px]">Skapa ett konto, så hjälper vi er med avsändaren.</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
@@ -129,7 +129,7 @@ export function Steps() {
   ];
   return (
     // The one Marin band between the hero and the closing box, so the page has a pause mid-way.
-    <section id="kom-igang" className="scroll-mt-24 bg-ink pixel-grid text-ink-foreground">
+    <section id="kom-igang" className="scroll-mt-24 bg-ink text-ink-foreground">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHead dark title="Igång i tre steg" intro="Vi hjälper er med avsändaren." />
         <ol className="grid gap-4 sm:gap-6 lg:grid-cols-3">

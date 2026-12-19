@@ -234,7 +234,7 @@ export function PricingPage() {
           </div>
         </section>
 
-        <section className="bg-ink pixel-grid py-16 text-ink-foreground sm:py-20">
+        <section className="bg-ink py-16 text-ink-foreground sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <h2 className={sectionTitle}>{page.includedHeading}</h2>
             <ul className="mt-8 grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">

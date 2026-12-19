@@ -348,7 +348,7 @@ export function SiteFooter() {
   return (
     <>
     <MobileSignupBar />
-    <footer className="bg-ink pixel-grid pt-16 pb-8 text-ink-foreground sm:pt-20">
+    <footer className="bg-ink pt-16 pb-8 text-ink-foreground sm:pt-20">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         {/* The logo on the left, the link columns on the right. */}
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,4fr)] lg:gap-16">

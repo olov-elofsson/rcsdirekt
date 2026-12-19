@@ -8,7 +8,6 @@ import { CustomerExamples } from "@/components/CustomerExamples";
 import { RCS_TEST_OVERHANG, RcsTestCard } from "@/components/RcsTest";
 import { CtaBox, Difference, Entrances, Plans, Steps } from "@/components/HomeRows";
 import { FaqSection } from "@/components/HomepageSections";
-import { PixelField } from "@/components/PixelField";
 import { useReveal } from "@/hooks/use-reveal";
 import { startsida } from "@/content/startsida";
 
@@ -39,11 +38,9 @@ function HeroFirst() {
   return (
     <>
     {/* Marin, centred, with one action, as Fortnox's hero; pulled up under the floating header. */}
-    <section id="top" className="relative -mt-[4.75rem] bg-ink text-ink-foreground">
-      {/* wigo.se's pixel grid behind the text; clipped here so the test card can still hang below. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden"><PixelField /></div>
+    <section id="top" className="-mt-[4.75rem] bg-ink text-ink-foreground">
       {/* With the test card under it the hero is lower, so the card is in view without scrolling. */}
-      <div className={cn("relative mx-auto flex max-w-4xl flex-col items-center px-5 text-center lg:px-8", rcsTest ? "pt-32 pb-12 sm:pt-40 sm:pb-14" : "pt-36 pb-14 sm:pt-44 sm:pb-[4.5rem]")}>
+      <div className={cn("mx-auto flex max-w-4xl flex-col items-center px-5 text-center lg:px-8", rcsTest ? "pt-32 pb-12 sm:pt-40 sm:pb-14" : "pt-36 pb-14 sm:pt-44 sm:pb-[4.5rem]")}>
         {/* One line on where RCS stands, leading to the article with each operator's status. */}
         <p className="mb-7">
           <Link to="/blogg/$slug" params={{ slug: NEWS_SLUG }} className={labelLink}>
