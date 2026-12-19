@@ -61,8 +61,8 @@ function HeroFirst() {
       {/* The test hangs over the hero's lower edge; without it the hero keeps its own bottom space. */}
       {rcsTest ? <RcsTestCard /> : <div aria-hidden className="h-6 sm:h-10" />}
     </section>
-    {/* White room for the part of the card that hangs below the hero. */}
-    {rcsTest ? <div aria-hidden className="bg-background" style={{ height: RCS_TEST_OVERHANG }} /> : null}
+    {/* White room for the part of the card that hangs below the hero; relative, so it paints over the hero (also relative) as before. */}
+    {rcsTest ? <div aria-hidden className="relative bg-background" style={{ height: RCS_TEST_OVERHANG }} /> : null}
     </>
   );
 }
