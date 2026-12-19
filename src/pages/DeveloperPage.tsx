@@ -88,7 +88,7 @@ export function DeveloperPage() {
 
         <ApiReference />
 
-        <section className="bg-ink py-16 text-ink-foreground sm:py-20">
+        <section className="bg-ink pixel-grid py-16 text-ink-foreground sm:py-20">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <h2 className={sectionTitle}>Det en integration behöver hantera</h2>
             <p className={cn(sectionIntro, "text-ink-muted")}>Händelser från webhooks kommer inte alltid en gång och i rätt ordning. Här är det som brukar ställa till det.</p>
