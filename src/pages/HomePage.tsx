@@ -49,7 +49,7 @@ function HeroFirst() {
             <ArrowRight aria-hidden className="hidden size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5 sm:block" />
           </Link>
         </p>
-        <h1 className="text-[2.5rem] font-medium tracking-[-0.025em] [word-spacing:0.12em] leading-[1.02] text-balance text-ink-foreground sm:text-6xl lg:text-[4.75rem]">
+        <h1 className="text-[2.5rem] font-extrabold leading-[1.05] text-balance text-ink-foreground sm:text-6xl lg:text-[4.25rem]">
           {home.hero.title} <span className="sm:block">{home.hero.highlight}</span>
         </h1>
         <p className={cn("max-w-2xl text-lg leading-relaxed text-pretty text-ink-muted sm:text-xl", rcsTest ? "mt-6" : "mt-7")}>{home.hero.description}</p>

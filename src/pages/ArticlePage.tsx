@@ -98,7 +98,7 @@ export function ArticlePage({
           >
             {isLegalArticle(article.slug) ? "Regler för RCS-utskick" : article.category}
           </Link>
-          <h1 className="mt-5 max-w-4xl text-4xl font-medium tracking-[-0.025em] [word-spacing:0.12em] leading-[1.05] text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
             {article.title}
           </h1>
           <p className="mt-6 flex flex-wrap items-center gap-y-2 text-sm tracking-[0.04em] text-muted-foreground uppercase gap-x-6">

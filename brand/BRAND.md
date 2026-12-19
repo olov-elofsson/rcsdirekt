@@ -43,7 +43,7 @@ Sidans tokens i `src/styles.css` (`--primary`, `--primary-soft`, `--muted` och s
 
 ## Typsnitt
 
-- Rubriker: **Archivo** 600–800. De stora rubrikerna (hjälten, sidrubrikerna, sektionsrubrikerna, slutrutan och artikelrubriken) har vikt 500 med spärrning -0,025em, i tieto.coms anda (ägarens val, december 2026).
+- Rubriker: **Archivo** 600–800.
 - Brödtext: **Hind** 400–700.
 
 Båda laddas från Google Fonts i `src/routes/__root.tsx`.
